@@ -1,0 +1,17 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Jupyter Notebook checkpoints
+.ipynb_checkpoints/
+
+# Large database dumps (>100MB exceeds GitHub push limit)
+db4hls.sql
+db4hls_extracted.db
+
+# Environments
+.env
+.venv/
+env/
+venv/
