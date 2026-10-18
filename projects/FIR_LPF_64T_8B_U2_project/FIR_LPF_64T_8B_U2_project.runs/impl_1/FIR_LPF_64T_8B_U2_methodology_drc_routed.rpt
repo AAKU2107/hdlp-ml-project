@@ -1,0 +1,2252 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2026.1 (win64) Build 6511674 Tue Jun 16 11:02:23 MDT 2026
+| Date         : Sat Oct 17 03:26:43 2026
+| Host         : device149 running 64-bit major release  (build 9200)
+| Command      : report_methodology -file FIR_LPF_64T_8B_U2_methodology_drc_routed.rpt -pb FIR_LPF_64T_8B_U2_methodology_drc_routed.pb -rpx FIR_LPF_64T_8B_U2_methodology_drc_routed.rpx
+| Design       : FIR_LPF_64T_8B_U2
+| Device       : xc7vx690tffg1761-2
+| Speed File   : -2
+| Design State : Fully Routed
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Report Methodology
+
+Table of Contents
+-----------------
+1. REPORT SUMMARY
+2. REPORT DETAILS
+
+1. REPORT SUMMARY
+-----------------
+            Netlist: netlist
+          Floorplan: design_1
+      Design limits: <entire design considered>
+             Max checks: <unlimited>
+             Checks found: 443
++-----------+----------+-------------------------------+--------+
+| Rule      | Severity | Description                   | Checks |
++-----------+----------+-------------------------------+--------+
+| SYNTH-9   | Warning  | Small multiplier              | 416    |
+| TIMING-16 | Warning  | Large setup violation         | 8      |
+| TIMING-18 | Warning  | Missing input or output delay | 19     |
++-----------+----------+-------------------------------+--------+
+
+2. REPORT DETAILS
+-----------------
+SYNTH-9#1 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[2]_i_10 of size 8x4, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#2 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[2]_i_16 of size 8x4, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#3 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[2]_i_17 of size 8x4, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#4 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[2]_i_22 of size 8x4, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#5 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[2]_i_9 of size 8x4, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#6 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_1002 of size 8x7, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#7 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_1007 of size 8x7, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#8 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_103 of size 8x4, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#9 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_1045 of size 8x7, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#10 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_1051 of size 8x7, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#11 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_1056 of size 8x7, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#12 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_1059 of size 8x7, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#13 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_1065 of size 8x7, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#14 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_1070 of size 8x7, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#15 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_1072 of size 8x7, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#16 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_1076 of size 8x7, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#17 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_1078 of size 8x7, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#18 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_1083 of size 8x7, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#19 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_1096 of size 8x7, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#20 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_1102 of size 8x7, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#21 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_1107 of size 8x7, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#22 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_1109 of size 8x7, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#23 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_1113 of size 8x7, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#24 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_1142 of size 8x7, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#25 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_1156 of size 8x7, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#26 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_1162 of size 8x7, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#27 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_1167 of size 8x7, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#28 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_1175 of size 8x7, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#29 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_1191 of size 8x7, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#30 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_1195 of size 8x7, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#31 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_1208 of size 8x7, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#32 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_1214 of size 8x7, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#33 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_1219 of size 8x7, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#34 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_122 of size 8x5, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#35 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_1234 of size 8x7, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#36 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_1235 of size 8x7, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#37 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_1250 of size 8x7, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#38 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_1256 of size 8x7, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#39 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_1261 of size 8x7, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#40 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_1266 of size 8x7, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#41 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_1271 of size 8x7, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#42 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_1272 of size 8x7, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#43 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_128 of size 8x5, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#44 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_1286 of size 8x7, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#45 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_1299 of size 8x7, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#46 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_1305 of size 8x7, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#47 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_1310 of size 8x7, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#48 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_1315 of size 8x7, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#49 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_1320 of size 8x7, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#50 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_1323 of size 8x7, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#51 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_1358 of size 8x7, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#52 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_1364 of size 8x7, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#53 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_137 of size 8x5, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#54 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_1376 of size 8x7, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#55 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_1381 of size 8x7, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#56 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_1384 of size 8x7, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#57 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_1393 of size 8x7, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#58 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_1403 of size 8x7, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#59 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_1408 of size 8x7, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#60 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_1421 of size 8x7, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#61 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_1427 of size 8x7, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#62 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_143 of size 8x5, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#63 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_1433 of size 8x7, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#64 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_1435 of size 8x7, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#65 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_1436 of size 8x7, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#66 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_1444 of size 8x7, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#67 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_1449 of size 8x7, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#68 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_1450 of size 8x7, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#69 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_1451 of size 8x7, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#70 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_1452 of size 8x7, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#71 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_1462 of size 8x7, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#72 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_148 of size 8x5, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#73 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_1486 of size 8x7, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#74 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_1492 of size 8x7, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#75 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_1497 of size 8x7, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#76 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_1502 of size 8x7, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#77 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_1507 of size 8x7, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#78 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_1515 of size 8x7, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#79 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_1540 of size 8x7, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#80 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_1541 of size 8x7, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#81 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_1542 of size 8x7, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#82 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_1555 of size 8x7, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#83 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_1561 of size 8x7, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#84 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_1566 of size 8x7, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#85 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_1571 of size 8x7, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#86 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_1578 of size 8x7, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#87 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_1579 of size 8x7, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#88 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_1586 of size 8x7, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#89 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_1615 of size 8x7, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#90 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_1621 of size 8x7, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#91 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_1634 of size 8x7, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#92 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_1635 of size 8x7, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#93 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_1642 of size 8x7, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#94 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_1643 of size 8x7, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#95 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_1650 of size 8x7, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#96 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_1651 of size 8x7, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#97 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_1663 of size 8x7, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#98 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_167 of size 8x6, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#99 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_1676 of size 8x7, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#100 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_1682 of size 8x7, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#101 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_1695 of size 8x7, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#102 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_1697 of size 8x7, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#103 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_1704 of size 8x7, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#104 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_1705 of size 8x7, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#105 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_1710 of size 8x7, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#106 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_1711 of size 8x7, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#107 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_1717 of size 8x7, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#108 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_173 of size 8x5, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#109 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_1742 of size 8x7, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#110 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_1748 of size 8x7, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#111 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_1753 of size 8x7, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#112 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_1758 of size 8x7, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#113 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_1760 of size 8x7, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#114 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_1767 of size 8x7, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#115 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_1768 of size 8x7, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#116 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_1773 of size 8x7, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#117 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_1774 of size 8x7, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#118 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_1776 of size 8x7, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#119 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_178 of size 8x5, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#120 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_1785 of size 8x7, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#121 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_1810 of size 8x7, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#122 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_1816 of size 8x7, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#123 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_1821 of size 8x7, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#124 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_1826 of size 8x7, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#125 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_1828 of size 8x7, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#126 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_183 of size 8x5, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#127 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_1835 of size 8x7, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#128 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_1836 of size 8x7, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#129 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_1843 of size 8x7, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#130 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_1844 of size 8x7, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#131 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_1853 of size 8x7, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#132 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_1881 of size 8x7, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#133 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_1887 of size 8x7, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#134 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_189 of size 8x5, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#135 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_1893 of size 8x7, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#136 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_1895 of size 8x7, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#137 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_1897 of size 8x7, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#138 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_1904 of size 8x7, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#139 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_1905 of size 8x7, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#140 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_1912 of size 8x7, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#141 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_1913 of size 8x7, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#142 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_1922 of size 8x7, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#143 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_194 of size 8x5, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#144 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_1947 of size 8x7, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#145 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_195 of size 8x5, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#146 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_1953 of size 8x7, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#147 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_1966 of size 8x7, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#148 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_1971 of size 8x7, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#149 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_1979 of size 8x7, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#150 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_1988 of size 8x7, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#151 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_2014 of size 8x7, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#152 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_2020 of size 8x7, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#153 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_2025 of size 8x7, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#154 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_2031 of size 8x7, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#155 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_2039 of size 8x7, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#156 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_2044 of size 8x7, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#157 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_2045 of size 8x7, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#158 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_2046 of size 8x7, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#159 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_2055 of size 8x7, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#160 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_2075 of size 8x7, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#161 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_2081 of size 8x7, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#162 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_2086 of size 8x7, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#163 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_2092 of size 8x7, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#164 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_2097 of size 8x7, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#165 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_2100 of size 8x7, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#166 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_2109 of size 8x7, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#167 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_2114 of size 8x7, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#168 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_2145 of size 8x7, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#169 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_2151 of size 8x7, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#170 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_2156 of size 8x7, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#171 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_2160 of size 8x7, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#172 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_2165 of size 8x7, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#173 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_2168 of size 8x7, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#174 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_217 of size 8x6, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#175 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_2177 of size 8x7, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#176 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_2182 of size 8x7, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#177 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_2192 of size 8x7, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#178 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_2212 of size 8x7, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#179 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_2218 of size 8x7, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#180 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_2223 of size 8x7, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#181 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_223 of size 8x6, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#182 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_2231 of size 8x7, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#183 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_2233 of size 8x7, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#184 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_2238 of size 8x7, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#185 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_2239 of size 8x7, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#186 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_2247 of size 8x7, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#187 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_2252 of size 8x7, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#188 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_2262 of size 8x7, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#189 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_2283 of size 8x7, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#190 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_2289 of size 8x7, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#191 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_2294 of size 8x7, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#192 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_2296 of size 8x7, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#193 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_2300 of size 8x7, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#194 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_2302 of size 8x7, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#195 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_2309 of size 8x7, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#196 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_2310 of size 8x7, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#197 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_2317 of size 8x7, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#198 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_2318 of size 8x7, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#199 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_232 of size 8x5, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#200 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_2353 of size 8x7, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#201 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_2359 of size 8x7, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#202 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_2364 of size 8x7, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#203 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_2366 of size 8x7, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#204 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_2370 of size 8x7, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#205 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_2372 of size 8x7, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#206 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_2379 of size 8x7, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#207 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_238 of size 8x5, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#208 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_2380 of size 8x7, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#209 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_2390 of size 8x7, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#210 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_2391 of size 8x7, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#211 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_2423 of size 8x7, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#212 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_2428 of size 8x7, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#213 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_2431 of size 8x7, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#214 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_2438 of size 8x7, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#215 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_2439 of size 8x7, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#216 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_2449 of size 8x7, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#217 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_245 of size 8x5, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#218 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_2450 of size 8x7, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#219 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_2472 of size 8x7, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#220 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_2473 of size 8x7, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#221 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_2486 of size 8x7, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#222 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_2494 of size 8x7, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#223 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_2499 of size 8x7, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#224 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_2502 of size 8x7, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#225 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_2508 of size 8x7, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#226 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_2531 of size 8x7, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#227 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_2532 of size 8x7, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#228 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_2537 of size 8x7, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#229 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_2547 of size 8x7, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#230 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_2553 of size 8x7, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#231 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_2558 of size 8x7, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#232 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_2564 of size 8x7, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#233 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_2604 of size 8x7, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#234 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_2612 of size 8x7, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#235 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_2620 of size 8x7, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#236 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_2632 of size 8x7, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#237 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_2638 of size 8x6, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#238 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_2639 of size 8x6, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#239 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_2653 of size 8x7, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#240 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_2666 of size 8x7, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#241 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_2680 of size 8x7, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#242 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_269 of size 8x6, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#243 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_2709 of size 8x6, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#244 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_2724 of size 8x7, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#245 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_2742 of size 8x6, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#246 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_275 of size 8x6, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#247 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_2750 of size 8x6, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#248 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_2751 of size 8x6, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#249 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_2752 of size 8x6, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#250 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_2788 of size 8x6, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#251 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_28 of size 8x5, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#252 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_2807 of size 8x6, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#253 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_2821 of size 8x6, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#254 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_2822 of size 8x6, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#255 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_2830 of size 8x6, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#256 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_2835 of size 8x6, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#257 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_2836 of size 8x6, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#258 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_2837 of size 8x6, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#259 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_2838 of size 8x6, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#260 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_2843 of size 8x6, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#261 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_2844 of size 8x6, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#262 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_2850 of size 8x6, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#263 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_2859 of size 8x6, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#264 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_287 of size 8x6, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#265 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_2872 of size 8x6, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#266 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_2880 of size 8x6, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#267 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_2887 of size 8x6, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#268 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_2888 of size 8x6, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#269 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_2893 of size 8x6, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#270 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_2922 of size 8x6, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#271 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_2929 of size 8x6, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#272 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_2948 of size 8x6, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#273 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_2955 of size 8x6, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#274 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_2958 of size 8x6, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#275 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_2971 of size 8x6, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#276 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_2976 of size 8x6, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#277 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_2978 of size 8x6, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#278 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_2980 of size 8x6, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#279 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_2983 of size 8x6, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#280 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_2994 of size 8x5, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#281 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_2995 of size 8x5, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#282 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_3009 of size 8x6, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#283 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_301 of size 8x5, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#284 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_3016 of size 8x6, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#285 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_3037 of size 8x6, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#286 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_3042 of size 8x6, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#287 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_3084 of size 8x6, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#288 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_3090 of size 8x6, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#289 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_3104 of size 8x6, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#290 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_3116 of size 8x6, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#291 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_3125 of size 8x6, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#292 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_3130 of size 8x5, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#293 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_3131 of size 8x5, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#294 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_3132 of size 8x5, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#295 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_3145 of size 8x6, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#296 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_3151 of size 8x6, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#297 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_3167 of size 8x6, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#298 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_3182 of size 8x6, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#299 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_3208 of size 8x5, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#300 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_3214 of size 8x6, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#301 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_3235 of size 8x6, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#302 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_324 of size 8x6, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#303 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_3243 of size 8x5, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#304 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_3244 of size 8x5, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#305 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_3245 of size 8x5, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#306 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_3255 of size 8x5, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#307 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_3261 of size 8x5, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#308 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_3266 of size 8x5, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#309 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_330 of size 8x6, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#310 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_3301 of size 8x5, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#311 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_3308 of size 8x5, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#312 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_3327 of size 8x5, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#313 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_3328 of size 8x5, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#314 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_3335 of size 8x5, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#315 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_3343 of size 8x5, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#316 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_3359 of size 8x5, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#317 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_3379 of size 8x5, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#318 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_3390 of size 8x5, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#319 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_3392 of size 8x4, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#320 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_34 of size 8x4, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#321 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_3408 of size 8x4, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#322 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_3409 of size 8x4, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#323 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_342 of size 8x6, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#324 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_3424 of size 8x4, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#325 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_3430 of size 8x4, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#326 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_3434 of size 8x4, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#327 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_3435 of size 8x4, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#328 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_3441 of size 8x4, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#329 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_3453 of size 8x4, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#330 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_3458 of size 8x4, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#331 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_3463 of size 8x3, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#332 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_3478 of size 8x3, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#333 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_3485 of size 8x3, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#334 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_3486 of size 8x3, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#335 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_3495 of size 8x3, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#336 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_35 of size 8x4, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#337 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_3501 of size 8x3, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#338 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_356 of size 8x6, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#339 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_376 of size 8x6, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#340 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_383 of size 8x6, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#341 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_384 of size 8x6, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#342 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_397 of size 8x6, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#343 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_411 of size 8x6, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#344 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_412 of size 8x6, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#345 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_418 of size 8x6, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#346 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_433 of size 8x6, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#347 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_441 of size 8x6, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#348 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_455 of size 8x6, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#349 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_460 of size 8x6, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#350 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_462 of size 8x6, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#351 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_465 of size 8x6, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#352 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_466 of size 8x6, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#353 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_475 of size 8x6, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#354 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_48 of size 8x5, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#355 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_497 of size 8x6, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#356 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_502 of size 8x6, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#357 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_504 of size 8x6, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#358 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_513 of size 8x6, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#359 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_515 of size 8x6, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#360 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_54 of size 8x5, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#361 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_549 of size 8x6, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#362 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_550 of size 8x6, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#363 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_558 of size 8x6, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#364 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_564 of size 8x6, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#365 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_576 of size 8x6, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#366 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_591 of size 8x7, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#367 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_592 of size 8x7, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#368 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_605 of size 8x6, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#369 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_61 of size 8x4, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#370 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_610 of size 8x6, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#371 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_618 of size 8x6, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#372 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_637 of size 8x6, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#373 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_643 of size 8x6, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#374 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_656 of size 8x7, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#375 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_67 of size 8x4, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#376 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_672 of size 8x7, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#377 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_678 of size 8x6, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#378 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_685 of size 8x6, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#379 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_690 of size 8x6, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#380 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_694 of size 8x6, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#381 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_713 of size 8x7, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#382 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_718 of size 8x6, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#383 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_719 of size 8x6, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#384 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_720 of size 8x6, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#385 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_730 of size 8x7, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#386 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_731 of size 8x7, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#387 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_732 of size 8x7, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#388 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_744 of size 8x7, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#389 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_765 of size 8x6, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#390 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_770 of size 8x6, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#391 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_771 of size 8x6, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#392 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_78 of size 8x5, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#393 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_780 of size 8x7, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#394 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_810 of size 8x7, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#395 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_824 of size 8x7, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#396 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_831 of size 8x7, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#397 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_84 of size 8x5, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#398 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_859 of size 8x7, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#399 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_868 of size 8x7, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#400 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_869 of size 8x7, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#401 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_870 of size 8x7, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#402 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_892 of size 8x7, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#403 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_897 of size 8x7, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#404 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_915 of size 8x7, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#405 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_925 of size 8x7, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#406 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_926 of size 8x7, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#407 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_93 of size 8x5, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#408 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_939 of size 8x7, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#409 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_946 of size 8x7, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#410 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_958 of size 8x7, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#411 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_963 of size 8x7, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#412 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_972 of size 8x7, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#413 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_978 of size 8x7, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#414 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_979 of size 8x7, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#415 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_984 of size 8x7, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+SYNTH-9#416 Warning
+Small multiplier  
+Detected multiplier at data_out_reg[6]_i_995 of size 8x7, it is implemented as LUTs due to its small size. To force the multiplier onto a DSP block, use the USE_DSP48 attribute.
+Related violations: <none>
+
+TIMING-16#1 Warning
+Large setup violation  
+There is a large setup violation of -28.428 ns between shift_reg_reg[0][0]/C (clocked by clk) and data_out_reg[0]/D (clocked by clk). Large setup violations at the end of those stages might be difficult to fix during the post-placement implementation flow and could be the result of non-optimal XDC constraints or non-optimal design architecture
+Related violations: <none>
+
+TIMING-16#2 Warning
+Large setup violation  
+There is a large setup violation of -29.044 ns between shift_reg_reg[0][0]/C (clocked by clk) and data_out_reg[1]/D (clocked by clk). Large setup violations at the end of those stages might be difficult to fix during the post-placement implementation flow and could be the result of non-optimal XDC constraints or non-optimal design architecture
+Related violations: <none>
+
+TIMING-16#3 Warning
+Large setup violation  
+There is a large setup violation of -29.733 ns between shift_reg_reg[0][0]/C (clocked by clk) and data_out_reg[2]/D (clocked by clk). Large setup violations at the end of those stages might be difficult to fix during the post-placement implementation flow and could be the result of non-optimal XDC constraints or non-optimal design architecture
+Related violations: <none>
+
+TIMING-16#4 Warning
+Large setup violation  
+There is a large setup violation of -30.308 ns between shift_reg_reg[0][0]/C (clocked by clk) and data_out_reg[3]/D (clocked by clk). Large setup violations at the end of those stages might be difficult to fix during the post-placement implementation flow and could be the result of non-optimal XDC constraints or non-optimal design architecture
+Related violations: <none>
+
+TIMING-16#5 Warning
+Large setup violation  
+There is a large setup violation of -30.501 ns between shift_reg_reg[0][0]/C (clocked by clk) and data_out_reg[4]/D (clocked by clk). Large setup violations at the end of those stages might be difficult to fix during the post-placement implementation flow and could be the result of non-optimal XDC constraints or non-optimal design architecture
+Related violations: <none>
+
+TIMING-16#6 Warning
+Large setup violation  
+There is a large setup violation of -30.805 ns between shift_reg_reg[0][0]/C (clocked by clk) and data_out_reg[5]/D (clocked by clk). Large setup violations at the end of those stages might be difficult to fix during the post-placement implementation flow and could be the result of non-optimal XDC constraints or non-optimal design architecture
+Related violations: <none>
+
+TIMING-16#7 Warning
+Large setup violation  
+There is a large setup violation of -30.863 ns between shift_reg_reg[0][0]/C (clocked by clk) and data_out_reg[6]/D (clocked by clk). Large setup violations at the end of those stages might be difficult to fix during the post-placement implementation flow and could be the result of non-optimal XDC constraints or non-optimal design architecture
+Related violations: <none>
+
+TIMING-16#8 Warning
+Large setup violation  
+There is a large setup violation of -30.991 ns between shift_reg_reg[0][0]/C (clocked by clk) and data_out_reg[7]/D (clocked by clk). Large setup violations at the end of those stages might be difficult to fix during the post-placement implementation flow and could be the result of non-optimal XDC constraints or non-optimal design architecture
+Related violations: <none>
+
+TIMING-18#1 Warning
+Missing input or output delay  
+An input delay is missing on data_in[0] relative to the rising and/or falling clock edge(s) of clk.
+Related violations: <none>
+
+TIMING-18#2 Warning
+Missing input or output delay  
+An input delay is missing on data_in[1] relative to the rising and/or falling clock edge(s) of clk.
+Related violations: <none>
+
+TIMING-18#3 Warning
+Missing input or output delay  
+An input delay is missing on data_in[2] relative to the rising and/or falling clock edge(s) of clk.
+Related violations: <none>
+
+TIMING-18#4 Warning
+Missing input or output delay  
+An input delay is missing on data_in[3] relative to the rising and/or falling clock edge(s) of clk.
+Related violations: <none>
+
+TIMING-18#5 Warning
+Missing input or output delay  
+An input delay is missing on data_in[4] relative to the rising and/or falling clock edge(s) of clk.
+Related violations: <none>
+
+TIMING-18#6 Warning
+Missing input or output delay  
+An input delay is missing on data_in[5] relative to the rising and/or falling clock edge(s) of clk.
+Related violations: <none>
+
+TIMING-18#7 Warning
+Missing input or output delay  
+An input delay is missing on data_in[6] relative to the rising and/or falling clock edge(s) of clk.
+Related violations: <none>
+
+TIMING-18#8 Warning
+Missing input or output delay  
+An input delay is missing on data_in[7] relative to the rising and/or falling clock edge(s) of clk.
+Related violations: <none>
+
+TIMING-18#9 Warning
+Missing input or output delay  
+An input delay is missing on rst_n relative to the rising and/or falling clock edge(s) of clk.
+Related violations: <none>
+
+TIMING-18#10 Warning
+Missing input or output delay  
+An input delay is missing on valid_in relative to the rising and/or falling clock edge(s) of clk.
+Related violations: <none>
+
+TIMING-18#11 Warning
+Missing input or output delay  
+An output delay is missing on data_out[0] relative to the rising and/or falling clock edge(s) of clk.
+Related violations: <none>
+
+TIMING-18#12 Warning
+Missing input or output delay  
+An output delay is missing on data_out[1] relative to the rising and/or falling clock edge(s) of clk.
+Related violations: <none>
+
+TIMING-18#13 Warning
+Missing input or output delay  
+An output delay is missing on data_out[2] relative to the rising and/or falling clock edge(s) of clk.
+Related violations: <none>
+
+TIMING-18#14 Warning
+Missing input or output delay  
+An output delay is missing on data_out[3] relative to the rising and/or falling clock edge(s) of clk.
+Related violations: <none>
+
+TIMING-18#15 Warning
+Missing input or output delay  
+An output delay is missing on data_out[4] relative to the rising and/or falling clock edge(s) of clk.
+Related violations: <none>
+
+TIMING-18#16 Warning
+Missing input or output delay  
+An output delay is missing on data_out[5] relative to the rising and/or falling clock edge(s) of clk.
+Related violations: <none>
+
+TIMING-18#17 Warning
+Missing input or output delay  
+An output delay is missing on data_out[6] relative to the rising and/or falling clock edge(s) of clk.
+Related violations: <none>
+
+TIMING-18#18 Warning
+Missing input or output delay  
+An output delay is missing on data_out[7] relative to the rising and/or falling clock edge(s) of clk.
+Related violations: <none>
+
+TIMING-18#19 Warning
+Missing input or output delay  
+An output delay is missing on valid_out relative to the rising and/or falling clock edge(s) of clk.
+Related violations: <none>
+
+

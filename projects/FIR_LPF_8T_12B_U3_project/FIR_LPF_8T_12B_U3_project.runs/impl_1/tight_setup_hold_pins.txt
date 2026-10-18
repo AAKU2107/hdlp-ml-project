@@ -1,0 +1,9 @@
++====================+===================+===================+
+| Launch Setup Clock | Launch Hold Clock | Pin               |
++====================+===================+===================+
+| clk                | clk               | data_out_reg[5]/D |
+| clk                | clk               | data_out_reg[6]/D |
+| clk                | clk               | data_out_reg[4]/D |
+| clk                | clk               | data_out_reg[2]/D |
+| clk                | clk               | data_out_reg[0]/D |
++--------------------+-------------------+-------------------+

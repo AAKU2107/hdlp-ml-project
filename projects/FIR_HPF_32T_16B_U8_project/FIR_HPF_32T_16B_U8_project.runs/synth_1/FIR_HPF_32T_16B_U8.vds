@@ -1,0 +1,84 @@
+INFO: [Common 17-3922] A valid Vivado Design Suite BASIC license has been detected. Your current license is active and will expire on 15-oct-2027.
+#-----------------------------------------------------------
+# Vivado v2026.1 (64-bit)
+# SW Build 6511674 on Tue Jun 16 11:02:23 MDT 2026
+# IP Build 6504888 on Tue Jun 09 09:05:25 MDT 2026
+# SharedData Build 6501428 on Mon Jun 08 17:34:18 MDT 2026
+# Start of session at: Sat Oct 17 05:09:56 2026
+# Process ID         : 25956
+# Current directory  : C:/Users/AASHAY KULAKRNI/Downloads/HDLP Project new/projects/FIR_HPF_32T_16B_U8_project/FIR_HPF_32T_16B_U8_project.runs/synth_1
+# Command line       : vivado.exe -log FIR_HPF_32T_16B_U8.vds -product Vivado -mode batch -messageDb vivado.pb -notrace -source FIR_HPF_32T_16B_U8.tcl
+# Log file           : C:/Users/AASHAY KULAKRNI/Downloads/HDLP Project new/projects/FIR_HPF_32T_16B_U8_project/FIR_HPF_32T_16B_U8_project.runs/synth_1/FIR_HPF_32T_16B_U8.vds
+# Journal file       : C:/Users/AASHAY KULAKRNI/Downloads/HDLP Project new/projects/FIR_HPF_32T_16B_U8_project/FIR_HPF_32T_16B_U8_project.runs/synth_1\vivado.jou
+# Running On         : device149
+# Platform           : Windows 11
+# Operating System   : 26300
+# Processor Detail   : AMD Ryzen 5 7235HS                             
+# CPU Frequency      : 3194 MHz
+# CPU Physical cores : 4
+# CPU Logical cores  : 8
+# Host memory        : 25439 MB
+# Swap memory        : 3396 MB
+# Total Virtual      : 28835 MB
+# Available Virtual  : 12385 MB
+#-----------------------------------------------------------
+source FIR_HPF_32T_16B_U8.tcl -notrace
+create_project: Time (s): cpu = 00:00:09 ; elapsed = 00:00:07 . Memory (MB): peak = 588.398 ; gain = 270.059
+Command: synth_design -top FIR_HPF_32T_16B_U8 -part xc7vx690tffg1761-2
+Starting synth_design
+Attempting to get a license for feature 'Vivado_Synthesis' and/or device 'xc7vx690t'
+INFO: [Common 17-349] Got license for feature 'Vivado_Synthesis' and/or device 'xc7vx690t'
+INFO: [Device 21-403] Loading part xc7vx690tffg1761-2
+INFO: [Designutils 20-5008] Incremental synthesis strategy default
+INFO: [Synth 8-7079] Multithreading enabled for synth_design using a maximum of 2 processes.
+INFO: [Synth 8-7078] Launching helper process for spawning children vivado processes
+INFO: [Synth 8-7075] Helper process launched with PID 18208
+---------------------------------------------------------------------------------
+Starting RTL Elaboration : Time (s): cpu = 00:00:05 ; elapsed = 00:00:06 . Memory (MB): peak = 1707.492 ; gain = 576.555
+---------------------------------------------------------------------------------
+ERROR: [Synth 8-2716] syntax error near '-' [C:/Users/AASHAY KULAKRNI/Downloads/HDLP Project new/output_verilog/FIR_HPF_32T_16B_U8.v:24]
+WARNING: [Synth 8-10714] extra semicolon is not allowed here in this dialect; use SystemVerilog mode instead [C:/Users/AASHAY KULAKRNI/Downloads/HDLP Project new/output_verilog/FIR_HPF_32T_16B_U8.v:24]
+ERROR: [Synth 8-2716] syntax error near '-' [C:/Users/AASHAY KULAKRNI/Downloads/HDLP Project new/output_verilog/FIR_HPF_32T_16B_U8.v:26]
+WARNING: [Synth 8-10714] extra semicolon is not allowed here in this dialect; use SystemVerilog mode instead [C:/Users/AASHAY KULAKRNI/Downloads/HDLP Project new/output_verilog/FIR_HPF_32T_16B_U8.v:26]
+ERROR: [Synth 8-2716] syntax error near '-' [C:/Users/AASHAY KULAKRNI/Downloads/HDLP Project new/output_verilog/FIR_HPF_32T_16B_U8.v:28]
+WARNING: [Synth 8-10714] extra semicolon is not allowed here in this dialect; use SystemVerilog mode instead [C:/Users/AASHAY KULAKRNI/Downloads/HDLP Project new/output_verilog/FIR_HPF_32T_16B_U8.v:28]
+ERROR: [Synth 8-2716] syntax error near '-' [C:/Users/AASHAY KULAKRNI/Downloads/HDLP Project new/output_verilog/FIR_HPF_32T_16B_U8.v:30]
+WARNING: [Synth 8-10714] extra semicolon is not allowed here in this dialect; use SystemVerilog mode instead [C:/Users/AASHAY KULAKRNI/Downloads/HDLP Project new/output_verilog/FIR_HPF_32T_16B_U8.v:30]
+ERROR: [Synth 8-2716] syntax error near '-' [C:/Users/AASHAY KULAKRNI/Downloads/HDLP Project new/output_verilog/FIR_HPF_32T_16B_U8.v:32]
+WARNING: [Synth 8-10714] extra semicolon is not allowed here in this dialect; use SystemVerilog mode instead [C:/Users/AASHAY KULAKRNI/Downloads/HDLP Project new/output_verilog/FIR_HPF_32T_16B_U8.v:32]
+ERROR: [Synth 8-2716] syntax error near '-' [C:/Users/AASHAY KULAKRNI/Downloads/HDLP Project new/output_verilog/FIR_HPF_32T_16B_U8.v:34]
+WARNING: [Synth 8-10714] extra semicolon is not allowed here in this dialect; use SystemVerilog mode instead [C:/Users/AASHAY KULAKRNI/Downloads/HDLP Project new/output_verilog/FIR_HPF_32T_16B_U8.v:34]
+ERROR: [Synth 8-2716] syntax error near '-' [C:/Users/AASHAY KULAKRNI/Downloads/HDLP Project new/output_verilog/FIR_HPF_32T_16B_U8.v:36]
+WARNING: [Synth 8-10714] extra semicolon is not allowed here in this dialect; use SystemVerilog mode instead [C:/Users/AASHAY KULAKRNI/Downloads/HDLP Project new/output_verilog/FIR_HPF_32T_16B_U8.v:36]
+ERROR: [Synth 8-2716] syntax error near '-' [C:/Users/AASHAY KULAKRNI/Downloads/HDLP Project new/output_verilog/FIR_HPF_32T_16B_U8.v:38]
+WARNING: [Synth 8-10714] extra semicolon is not allowed here in this dialect; use SystemVerilog mode instead [C:/Users/AASHAY KULAKRNI/Downloads/HDLP Project new/output_verilog/FIR_HPF_32T_16B_U8.v:38]
+ERROR: [Synth 8-2716] syntax error near '-' [C:/Users/AASHAY KULAKRNI/Downloads/HDLP Project new/output_verilog/FIR_HPF_32T_16B_U8.v:40]
+WARNING: [Synth 8-10714] extra semicolon is not allowed here in this dialect; use SystemVerilog mode instead [C:/Users/AASHAY KULAKRNI/Downloads/HDLP Project new/output_verilog/FIR_HPF_32T_16B_U8.v:40]
+ERROR: [Synth 8-2716] syntax error near '-' [C:/Users/AASHAY KULAKRNI/Downloads/HDLP Project new/output_verilog/FIR_HPF_32T_16B_U8.v:42]
+WARNING: [Synth 8-10714] extra semicolon is not allowed here in this dialect; use SystemVerilog mode instead [C:/Users/AASHAY KULAKRNI/Downloads/HDLP Project new/output_verilog/FIR_HPF_32T_16B_U8.v:42]
+ERROR: [Synth 8-2716] syntax error near '-' [C:/Users/AASHAY KULAKRNI/Downloads/HDLP Project new/output_verilog/FIR_HPF_32T_16B_U8.v:44]
+WARNING: [Synth 8-10714] extra semicolon is not allowed here in this dialect; use SystemVerilog mode instead [C:/Users/AASHAY KULAKRNI/Downloads/HDLP Project new/output_verilog/FIR_HPF_32T_16B_U8.v:44]
+ERROR: [Synth 8-2716] syntax error near '-' [C:/Users/AASHAY KULAKRNI/Downloads/HDLP Project new/output_verilog/FIR_HPF_32T_16B_U8.v:46]
+WARNING: [Synth 8-10714] extra semicolon is not allowed here in this dialect; use SystemVerilog mode instead [C:/Users/AASHAY KULAKRNI/Downloads/HDLP Project new/output_verilog/FIR_HPF_32T_16B_U8.v:46]
+ERROR: [Synth 8-2716] syntax error near '-' [C:/Users/AASHAY KULAKRNI/Downloads/HDLP Project new/output_verilog/FIR_HPF_32T_16B_U8.v:48]
+WARNING: [Synth 8-10714] extra semicolon is not allowed here in this dialect; use SystemVerilog mode instead [C:/Users/AASHAY KULAKRNI/Downloads/HDLP Project new/output_verilog/FIR_HPF_32T_16B_U8.v:48]
+ERROR: [Synth 8-2716] syntax error near '-' [C:/Users/AASHAY KULAKRNI/Downloads/HDLP Project new/output_verilog/FIR_HPF_32T_16B_U8.v:50]
+WARNING: [Synth 8-10714] extra semicolon is not allowed here in this dialect; use SystemVerilog mode instead [C:/Users/AASHAY KULAKRNI/Downloads/HDLP Project new/output_verilog/FIR_HPF_32T_16B_U8.v:50]
+ERROR: [Synth 8-2716] syntax error near '-' [C:/Users/AASHAY KULAKRNI/Downloads/HDLP Project new/output_verilog/FIR_HPF_32T_16B_U8.v:52]
+WARNING: [Synth 8-10714] extra semicolon is not allowed here in this dialect; use SystemVerilog mode instead [C:/Users/AASHAY KULAKRNI/Downloads/HDLP Project new/output_verilog/FIR_HPF_32T_16B_U8.v:52]
+ERROR: [Synth 8-2716] syntax error near '-' [C:/Users/AASHAY KULAKRNI/Downloads/HDLP Project new/output_verilog/FIR_HPF_32T_16B_U8.v:54]
+WARNING: [Synth 8-10714] extra semicolon is not allowed here in this dialect; use SystemVerilog mode instead [C:/Users/AASHAY KULAKRNI/Downloads/HDLP Project new/output_verilog/FIR_HPF_32T_16B_U8.v:54]
+ERROR: [Synth 8-36] 'COEFF_1' is not declared [C:/Users/AASHAY KULAKRNI/Downloads/HDLP Project new/output_verilog/FIR_HPF_32T_16B_U8.v:82]
+ERROR: [Synth 8-36] 'COEFF_3' is not declared [C:/Users/AASHAY KULAKRNI/Downloads/HDLP Project new/output_verilog/FIR_HPF_32T_16B_U8.v:84]
+ERROR: [Synth 8-36] 'COEFF_5' is not declared [C:/Users/AASHAY KULAKRNI/Downloads/HDLP Project new/output_verilog/FIR_HPF_32T_16B_U8.v:86]
+ERROR: [Synth 8-12188] Failed to read verilog 'C:/Users/AASHAY KULAKRNI/Downloads/HDLP Project new/output_verilog/FIR_HPF_32T_16B_U8.v'
+---------------------------------------------------------------------------------
+Finished RTL Elaboration : Time (s): cpu = 00:00:07 ; elapsed = 00:00:08 . Memory (MB): peak = 1819.750 ; gain = 688.812
+---------------------------------------------------------------------------------
+RTL Elaboration failed
+INFO: [Common 17-83] Releasing license: Vivado_Synthesis
+7 Infos, 16 Warnings, 0 Critical Warnings and 21 Errors encountered.
+synth_design failed
+synth_design: Time (s): cpu = 00:00:14 ; elapsed = 00:00:16 . Memory (MB): peak = 1819.750 ; gain = 1231.352
+ERROR: [Common 17-69] Command failed: Synthesis failed - please see the console or run log file for details
+INFO: [Common 17-206] Exiting Vivado at Sat Oct 17 05:10:23 2026...

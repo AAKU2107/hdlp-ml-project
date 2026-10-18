@@ -1,0 +1,631 @@
+
+*** Running vivado
+    with args -log FIR_LPF_64T_16B_U4.vds -m64 -product Vivado -mode batch -messageDb vivado.pb -notrace -source FIR_LPF_64T_16B_U4.tcl
+
+
+INFO: [Common 17-3922] A valid Vivado Design Suite BASIC license has been detected. Your current license is active and will expire on 15-oct-2027.
+#-----------------------------------------------------------
+# Vivado v2026.1 (64-bit)
+# SW Build 6511674 on Tue Jun 16 11:02:23 MDT 2026
+# IP Build 6504888 on Tue Jun 09 09:05:25 MDT 2026
+# SharedData Build 6501428 on Mon Jun 08 17:34:18 MDT 2026
+# Start of session at: Sat Oct 17 03:49:28 2026
+# Process ID         : 11420
+# Current directory  : C:/Users/AASHAY KULAKRNI/Downloads/HDLP Project new/projects/FIR_LPF_64T_16B_U4_project/FIR_LPF_64T_16B_U4_project.runs/synth_1
+# Command line       : vivado.exe -log FIR_LPF_64T_16B_U4.vds -product Vivado -mode batch -messageDb vivado.pb -notrace -source FIR_LPF_64T_16B_U4.tcl
+# Log file           : C:/Users/AASHAY KULAKRNI/Downloads/HDLP Project new/projects/FIR_LPF_64T_16B_U4_project/FIR_LPF_64T_16B_U4_project.runs/synth_1/FIR_LPF_64T_16B_U4.vds
+# Journal file       : C:/Users/AASHAY KULAKRNI/Downloads/HDLP Project new/projects/FIR_LPF_64T_16B_U4_project/FIR_LPF_64T_16B_U4_project.runs/synth_1\vivado.jou
+# Running On         : device149
+# Platform           : Windows 11
+# Operating System   : 26300
+# Processor Detail   : AMD Ryzen 5 7235HS                             
+# CPU Frequency      : 3194 MHz
+# CPU Physical cores : 4
+# CPU Logical cores  : 8
+# Host memory        : 25439 MB
+# Swap memory        : 3396 MB
+# Total Virtual      : 28835 MB
+# Available Virtual  : 12223 MB
+#-----------------------------------------------------------
+
+****** Vivado v2026.1 (64-bit)
+  **** SW Build 6511674 on Tue Jun 16 11:02:23 MDT 2026
+  **** IP Build 6504888 on Tue Jun 09 09:05:25 MDT 2026
+  **** SharedData Build 6501428 on Mon Jun 08 17:34:18 MDT 2026
+  **** Start of session at: Sat Oct 17 03:49:28 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source FIR_LPF_64T_16B_U4.tcl -notrace
+create_project: Time (s): cpu = 00:00:10 ; elapsed = 00:00:07 . Memory (MB): peak = 585.922 ; gain = 268.121
+Command: synth_design -top FIR_LPF_64T_16B_U4 -part xc7vx690tffg1761-2
+Starting synth_design
+Attempting to get a license for feature 'Vivado_Synthesis' and/or device 'xc7vx690t'
+INFO: [Common 17-349] Got license for feature 'Vivado_Synthesis' and/or device 'xc7vx690t'
+INFO: [Device 21-403] Loading part xc7vx690tffg1761-2
+INFO: [Designutils 20-5008] Incremental synthesis strategy default
+INFO: [Synth 8-7079] Multithreading enabled for synth_design using a maximum of 2 processes.
+INFO: [Synth 8-7078] Launching helper process for spawning children vivado processes
+INFO: [Synth 8-7075] Helper process launched with PID 26428
+---------------------------------------------------------------------------------
+Starting RTL Elaboration : Time (s): cpu = 00:00:05 ; elapsed = 00:00:06 . Memory (MB): peak = 1704.586 ; gain = 577.215
+---------------------------------------------------------------------------------
+INFO: [Synth 8-6157] synthesizing module 'FIR_LPF_64T_16B_U4' [C:/Users/AASHAY KULAKRNI/Downloads/HDLP Project new/output_verilog/FIR_LPF_64T_16B_U4.v:13]
+INFO: [Synth 8-6155] done synthesizing module 'FIR_LPF_64T_16B_U4' (0#1) [C:/Users/AASHAY KULAKRNI/Downloads/HDLP Project new/output_verilog/FIR_LPF_64T_16B_U4.v:13]
+---------------------------------------------------------------------------------
+Finished RTL Elaboration : Time (s): cpu = 00:00:07 ; elapsed = 00:00:08 . Memory (MB): peak = 1827.918 ; gain = 700.547
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Handling Custom Attributes
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Handling Custom Attributes : Time (s): cpu = 00:00:07 ; elapsed = 00:00:08 . Memory (MB): peak = 1827.918 ; gain = 700.547
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished RTL Optimization Phase 1 : Time (s): cpu = 00:00:07 ; elapsed = 00:00:08 . Memory (MB): peak = 1827.918 ; gain = 700.547
+---------------------------------------------------------------------------------
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.012 . Memory (MB): peak = 1827.918 ; gain = 0.000
+INFO: [Project 1-570] Preparing netlist for logic optimization
+
+Processing XDC Constraints
+Initializing timing engine
+Parsing XDC File [C:/Users/AASHAY KULAKRNI/Downloads/HDLP Project new/xdc/FIR_LPF_64T_16B_U4.xdc]
+Finished Parsing XDC File [C:/Users/AASHAY KULAKRNI/Downloads/HDLP Project new/xdc/FIR_LPF_64T_16B_U4.xdc]
+Completed Processing XDC Constraints
+
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.001 . Memory (MB): peak = 1921.684 ; gain = 0.000
+INFO: [Project 1-111] Unisim Transformation Summary:
+No Unisim elements were transformed.
+
+Constraint Validation Runtime : Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.024 . Memory (MB): peak = 1922.070 ; gain = 0.000
+---------------------------------------------------------------------------------
+Finished Constraint Validation : Time (s): cpu = 00:00:19 ; elapsed = 00:00:20 . Memory (MB): peak = 1922.070 ; gain = 794.699
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Loading Part and Timing Information
+---------------------------------------------------------------------------------
+Loading part: xc7vx690tffg1761-2
+---------------------------------------------------------------------------------
+Finished Loading Part and Timing Information : Time (s): cpu = 00:00:19 ; elapsed = 00:00:20 . Memory (MB): peak = 1922.070 ; gain = 794.699
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Applying 'set_property' XDC Constraints
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished applying 'set_property' XDC Constraints : Time (s): cpu = 00:00:19 ; elapsed = 00:00:20 . Memory (MB): peak = 1922.070 ; gain = 794.699
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished RTL Optimization Phase 2 : Time (s): cpu = 00:00:19 ; elapsed = 00:00:20 . Memory (MB): peak = 1922.070 ; gain = 794.699
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start RTL Component Statistics 
+---------------------------------------------------------------------------------
+Detailed RTL Component Info : 
++---Registers : 
+	               16 Bit    Registers := 65    
+	                1 Bit    Registers := 2     
+---------------------------------------------------------------------------------
+Finished RTL Component Statistics 
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Part Resource Summary
+---------------------------------------------------------------------------------
+Part Resources:
+DSPs: 3600 (col length:200)
+BRAMs: 2940 (col length: RAMB18 200 RAMB36 100)
+---------------------------------------------------------------------------------
+Finished Part Resource Summary
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Cross Boundary and Area Optimization
+---------------------------------------------------------------------------------
+DSP Report: Generating DSP data_out1, operation Mode is: A*(B:0x2e9).
+DSP Report: operator data_out1 is absorbed into DSP data_out1.
+DSP Report: Generating DSP data_out0, operation Mode is: PCIN+A*(B:0x2e9).
+DSP Report: operator data_out0 is absorbed into DSP data_out0.
+DSP Report: operator data_out63 is absorbed into DSP data_out0.
+DSP Report: Generating DSP data_out0, operation Mode is: PCIN+A*(B:0x4da).
+DSP Report: operator data_out0 is absorbed into DSP data_out0.
+DSP Report: operator data_out2 is absorbed into DSP data_out0.
+DSP Report: Generating DSP data_out0, operation Mode is: PCIN+A*(B:0x6ca).
+DSP Report: operator data_out0 is absorbed into DSP data_out0.
+DSP Report: operator data_out3 is absorbed into DSP data_out0.
+DSP Report: Generating DSP data_out0, operation Mode is: PCIN+A*(B:0x8bb).
+DSP Report: operator data_out0 is absorbed into DSP data_out0.
+DSP Report: operator data_out4 is absorbed into DSP data_out0.
+DSP Report: Generating DSP data_out0, operation Mode is: PCIN+A*(B:0xaab).
+DSP Report: operator data_out0 is absorbed into DSP data_out0.
+DSP Report: operator data_out5 is absorbed into DSP data_out0.
+DSP Report: Generating DSP data_out0, operation Mode is: PCIN+A*(B:0xc9b).
+DSP Report: operator data_out0 is absorbed into DSP data_out0.
+DSP Report: operator data_out6 is absorbed into DSP data_out0.
+DSP Report: Generating DSP data_out0, operation Mode is: PCIN+A*(B:0xe8c).
+DSP Report: operator data_out0 is absorbed into DSP data_out0.
+DSP Report: operator data_out7 is absorbed into DSP data_out0.
+DSP Report: Generating DSP data_out0, operation Mode is: PCIN+A*(B:0x107c).
+DSP Report: operator data_out0 is absorbed into DSP data_out0.
+DSP Report: operator data_out8 is absorbed into DSP data_out0.
+DSP Report: Generating DSP data_out0, operation Mode is: PCIN+A*(B:0x126d).
+DSP Report: operator data_out0 is absorbed into DSP data_out0.
+DSP Report: operator data_out9 is absorbed into DSP data_out0.
+DSP Report: Generating DSP data_out0, operation Mode is: PCIN+A*(B:0x145d).
+DSP Report: operator data_out0 is absorbed into DSP data_out0.
+DSP Report: operator data_out10 is absorbed into DSP data_out0.
+DSP Report: Generating DSP data_out0, operation Mode is: PCIN+A*(B:0x164e).
+DSP Report: operator data_out0 is absorbed into DSP data_out0.
+DSP Report: operator data_out11 is absorbed into DSP data_out0.
+DSP Report: Generating DSP data_out0, operation Mode is: PCIN+A*(B:0x183e).
+DSP Report: operator data_out0 is absorbed into DSP data_out0.
+DSP Report: operator data_out12 is absorbed into DSP data_out0.
+DSP Report: Generating DSP data_out0, operation Mode is: PCIN+A*(B:0x1a2f).
+DSP Report: operator data_out0 is absorbed into DSP data_out0.
+DSP Report: operator data_out13 is absorbed into DSP data_out0.
+DSP Report: Generating DSP data_out0, operation Mode is: PCIN+A*(B:0x1c1f).
+DSP Report: operator data_out0 is absorbed into DSP data_out0.
+DSP Report: operator data_out14 is absorbed into DSP data_out0.
+DSP Report: Generating DSP data_out0, operation Mode is: PCIN+A*(B:0x1e10).
+DSP Report: operator data_out0 is absorbed into DSP data_out0.
+DSP Report: operator data_out15 is absorbed into DSP data_out0.
+DSP Report: Generating DSP data_out0, operation Mode is: C+A*(B:0x21f0).
+DSP Report: operator data_out0 is absorbed into DSP data_out0.
+DSP Report: operator data_out17 is absorbed into DSP data_out0.
+DSP Report: Generating DSP data_out0, operation Mode is: PCIN+A*(B:0x23e1).
+DSP Report: operator data_out0 is absorbed into DSP data_out0.
+DSP Report: operator data_out18 is absorbed into DSP data_out0.
+DSP Report: Generating DSP data_out0, operation Mode is: PCIN+A*(B:0x25d1).
+DSP Report: operator data_out0 is absorbed into DSP data_out0.
+DSP Report: operator data_out19 is absorbed into DSP data_out0.
+DSP Report: Generating DSP data_out0, operation Mode is: PCIN+A*(B:0x27c2).
+DSP Report: operator data_out0 is absorbed into DSP data_out0.
+DSP Report: operator data_out20 is absorbed into DSP data_out0.
+DSP Report: Generating DSP data_out0, operation Mode is: PCIN+A*(B:0x29b2).
+DSP Report: operator data_out0 is absorbed into DSP data_out0.
+DSP Report: operator data_out21 is absorbed into DSP data_out0.
+DSP Report: Generating DSP data_out0, operation Mode is: PCIN+A*(B:0x2ba3).
+DSP Report: operator data_out0 is absorbed into DSP data_out0.
+DSP Report: operator data_out22 is absorbed into DSP data_out0.
+DSP Report: Generating DSP data_out0, operation Mode is: PCIN+A*(B:0x2d93).
+DSP Report: operator data_out0 is absorbed into DSP data_out0.
+DSP Report: operator data_out23 is absorbed into DSP data_out0.
+DSP Report: Generating DSP data_out0, operation Mode is: PCIN+A*(B:0x2f84).
+DSP Report: operator data_out0 is absorbed into DSP data_out0.
+DSP Report: operator data_out24 is absorbed into DSP data_out0.
+DSP Report: Generating DSP data_out0, operation Mode is: PCIN+A*(B:0x3174).
+DSP Report: operator data_out0 is absorbed into DSP data_out0.
+DSP Report: operator data_out25 is absorbed into DSP data_out0.
+DSP Report: Generating DSP data_out0, operation Mode is: PCIN+A*(B:0x3365).
+DSP Report: operator data_out0 is absorbed into DSP data_out0.
+DSP Report: operator data_out26 is absorbed into DSP data_out0.
+DSP Report: Generating DSP data_out0, operation Mode is: PCIN+A*(B:0x3555).
+DSP Report: operator data_out0 is absorbed into DSP data_out0.
+DSP Report: operator data_out27 is absorbed into DSP data_out0.
+DSP Report: Generating DSP data_out0, operation Mode is: PCIN+A*(B:0x3745).
+DSP Report: operator data_out0 is absorbed into DSP data_out0.
+DSP Report: operator data_out28 is absorbed into DSP data_out0.
+DSP Report: Generating DSP data_out0, operation Mode is: PCIN+A*(B:0x3936).
+DSP Report: operator data_out0 is absorbed into DSP data_out0.
+DSP Report: operator data_out29 is absorbed into DSP data_out0.
+DSP Report: Generating DSP data_out0, operation Mode is: PCIN+A*(B:0x3b26).
+DSP Report: operator data_out0 is absorbed into DSP data_out0.
+DSP Report: operator data_out30 is absorbed into DSP data_out0.
+DSP Report: Generating DSP data_out0, operation Mode is: PCIN+A*(B:0x3d17).
+DSP Report: operator data_out0 is absorbed into DSP data_out0.
+DSP Report: operator data_out31 is absorbed into DSP data_out0.
+DSP Report: Generating DSP data_out0, operation Mode is: PCIN+A*(B:0x3f07).
+DSP Report: operator data_out0 is absorbed into DSP data_out0.
+DSP Report: operator data_out32 is absorbed into DSP data_out0.
+DSP Report: Generating DSP data_out0, operation Mode is: PCIN+A*(B:0x3f07).
+DSP Report: operator data_out0 is absorbed into DSP data_out0.
+DSP Report: operator data_out33 is absorbed into DSP data_out0.
+DSP Report: Generating DSP data_out0, operation Mode is: PCIN+A*(B:0x3d17).
+DSP Report: operator data_out0 is absorbed into DSP data_out0.
+DSP Report: operator data_out34 is absorbed into DSP data_out0.
+DSP Report: Generating DSP data_out0, operation Mode is: PCIN+A*(B:0x3b26).
+DSP Report: operator data_out0 is absorbed into DSP data_out0.
+DSP Report: operator data_out35 is absorbed into DSP data_out0.
+DSP Report: Generating DSP data_out0, operation Mode is: PCIN+A*(B:0x3936).
+DSP Report: operator data_out0 is absorbed into DSP data_out0.
+DSP Report: operator data_out36 is absorbed into DSP data_out0.
+DSP Report: Generating DSP data_out0, operation Mode is: PCIN+A*(B:0x3745).
+DSP Report: operator data_out0 is absorbed into DSP data_out0.
+DSP Report: operator data_out37 is absorbed into DSP data_out0.
+DSP Report: Generating DSP data_out0, operation Mode is: PCIN+A*(B:0x3555).
+DSP Report: operator data_out0 is absorbed into DSP data_out0.
+DSP Report: operator data_out38 is absorbed into DSP data_out0.
+DSP Report: Generating DSP data_out0, operation Mode is: PCIN+A*(B:0x3365).
+DSP Report: operator data_out0 is absorbed into DSP data_out0.
+DSP Report: operator data_out39 is absorbed into DSP data_out0.
+DSP Report: Generating DSP data_out0, operation Mode is: PCIN+A*(B:0x3174).
+DSP Report: operator data_out0 is absorbed into DSP data_out0.
+DSP Report: operator data_out40 is absorbed into DSP data_out0.
+DSP Report: Generating DSP data_out0, operation Mode is: PCIN+A*(B:0x2f84).
+DSP Report: operator data_out0 is absorbed into DSP data_out0.
+DSP Report: operator data_out41 is absorbed into DSP data_out0.
+DSP Report: Generating DSP data_out0, operation Mode is: PCIN+A*(B:0x2d93).
+DSP Report: operator data_out0 is absorbed into DSP data_out0.
+DSP Report: operator data_out42 is absorbed into DSP data_out0.
+DSP Report: Generating DSP data_out0, operation Mode is: PCIN+A*(B:0x2ba3).
+DSP Report: operator data_out0 is absorbed into DSP data_out0.
+DSP Report: operator data_out43 is absorbed into DSP data_out0.
+DSP Report: Generating DSP data_out0, operation Mode is: PCIN+A*(B:0x29b2).
+DSP Report: operator data_out0 is absorbed into DSP data_out0.
+DSP Report: operator data_out44 is absorbed into DSP data_out0.
+DSP Report: Generating DSP data_out0, operation Mode is: PCIN+A*(B:0x27c2).
+DSP Report: operator data_out0 is absorbed into DSP data_out0.
+DSP Report: operator data_out45 is absorbed into DSP data_out0.
+DSP Report: Generating DSP data_out0, operation Mode is: PCIN+A*(B:0x25d1).
+DSP Report: operator data_out0 is absorbed into DSP data_out0.
+DSP Report: operator data_out46 is absorbed into DSP data_out0.
+DSP Report: Generating DSP data_out0, operation Mode is: PCIN+A*(B:0x23e1).
+DSP Report: operator data_out0 is absorbed into DSP data_out0.
+DSP Report: operator data_out47 is absorbed into DSP data_out0.
+DSP Report: Generating DSP data_out0, operation Mode is: PCIN+A*(B:0x21f0).
+DSP Report: operator data_out0 is absorbed into DSP data_out0.
+DSP Report: operator data_out48 is absorbed into DSP data_out0.
+DSP Report: Generating DSP data_out0, operation Mode is: C+A*(B:0x1e10).
+DSP Report: operator data_out0 is absorbed into DSP data_out0.
+DSP Report: operator data_out50 is absorbed into DSP data_out0.
+DSP Report: Generating DSP data_out0, operation Mode is: PCIN+A*(B:0x1c1f).
+DSP Report: operator data_out0 is absorbed into DSP data_out0.
+DSP Report: operator data_out51 is absorbed into DSP data_out0.
+DSP Report: Generating DSP data_out0, operation Mode is: PCIN+A*(B:0x1a2f).
+DSP Report: operator data_out0 is absorbed into DSP data_out0.
+DSP Report: operator data_out52 is absorbed into DSP data_out0.
+DSP Report: Generating DSP data_out0, operation Mode is: PCIN+A*(B:0x183e).
+DSP Report: operator data_out0 is absorbed into DSP data_out0.
+DSP Report: operator data_out53 is absorbed into DSP data_out0.
+DSP Report: Generating DSP data_out0, operation Mode is: PCIN+A*(B:0x164e).
+DSP Report: operator data_out0 is absorbed into DSP data_out0.
+DSP Report: operator data_out54 is absorbed into DSP data_out0.
+DSP Report: Generating DSP data_out0, operation Mode is: PCIN+A*(B:0x145d).
+DSP Report: operator data_out0 is absorbed into DSP data_out0.
+DSP Report: operator data_out55 is absorbed into DSP data_out0.
+DSP Report: Generating DSP data_out0, operation Mode is: PCIN+A*(B:0x126d).
+DSP Report: operator data_out0 is absorbed into DSP data_out0.
+DSP Report: operator data_out56 is absorbed into DSP data_out0.
+DSP Report: Generating DSP data_out0, operation Mode is: PCIN+A*(B:0x107c).
+DSP Report: operator data_out0 is absorbed into DSP data_out0.
+DSP Report: operator data_out57 is absorbed into DSP data_out0.
+DSP Report: Generating DSP data_out0, operation Mode is: PCIN+A*(B:0xe8c).
+DSP Report: operator data_out0 is absorbed into DSP data_out0.
+DSP Report: operator data_out58 is absorbed into DSP data_out0.
+DSP Report: Generating DSP data_out0, operation Mode is: PCIN+A*(B:0xc9b).
+DSP Report: operator data_out0 is absorbed into DSP data_out0.
+DSP Report: operator data_out59 is absorbed into DSP data_out0.
+DSP Report: Generating DSP data_out0, operation Mode is: PCIN+A*(B:0xaab).
+DSP Report: operator data_out0 is absorbed into DSP data_out0.
+DSP Report: operator data_out60 is absorbed into DSP data_out0.
+DSP Report: Generating DSP data_out0, operation Mode is: PCIN+A*(B:0x8bb).
+DSP Report: operator data_out0 is absorbed into DSP data_out0.
+DSP Report: operator data_out61 is absorbed into DSP data_out0.
+DSP Report: Generating DSP data_out0, operation Mode is: PCIN+A*(B:0x6ca).
+DSP Report: operator data_out0 is absorbed into DSP data_out0.
+DSP Report: operator data_out62 is absorbed into DSP data_out0.
+DSP Report: Generating DSP data_out0, operation Mode is: PCIN+A*(B:0x4da).
+DSP Report: operator data_out0 is absorbed into DSP data_out0.
+DSP Report: operator data_out63 is absorbed into DSP data_out0.
+---------------------------------------------------------------------------------
+Finished Cross Boundary and Area Optimization : Time (s): cpu = 00:00:22 ; elapsed = 00:00:23 . Memory (MB): peak = 1922.070 ; gain = 794.699
+---------------------------------------------------------------------------------
+ Sort Area is  data_out0_6 : 0 0 : 783 36154 : Used 1 time 0
+ Sort Area is  data_out0_6 : 0 1 : 1141 36154 : Used 1 time 0
+ Sort Area is  data_out0_6 : 0 2 : 1141 36154 : Used 1 time 0
+ Sort Area is  data_out0_6 : 0 3 : 1141 36154 : Used 1 time 0
+ Sort Area is  data_out0_6 : 0 4 : 1141 36154 : Used 1 time 0
+ Sort Area is  data_out0_6 : 0 5 : 1141 36154 : Used 1 time 0
+ Sort Area is  data_out0_6 : 0 6 : 1141 36154 : Used 1 time 0
+ Sort Area is  data_out0_6 : 0 7 : 1141 36154 : Used 1 time 0
+ Sort Area is  data_out0_6 : 0 8 : 1141 36154 : Used 1 time 0
+ Sort Area is  data_out0_6 : 0 9 : 1141 36154 : Used 1 time 0
+ Sort Area is  data_out0_6 : 0 10 : 1141 36154 : Used 1 time 0
+ Sort Area is  data_out0_6 : 0 11 : 1141 36154 : Used 1 time 0
+ Sort Area is  data_out0_6 : 0 12 : 1141 36154 : Used 1 time 0
+ Sort Area is  data_out0_6 : 0 13 : 1141 36154 : Used 1 time 0
+ Sort Area is  data_out0_6 : 0 14 : 1141 36154 : Used 1 time 0
+ Sort Area is  data_out0_6 : 0 15 : 1141 36154 : Used 1 time 0
+ Sort Area is  data_out0_6 : 0 16 : 1141 36154 : Used 1 time 0
+ Sort Area is  data_out0_6 : 0 17 : 1141 36154 : Used 1 time 0
+ Sort Area is  data_out0_6 : 0 18 : 1141 36154 : Used 1 time 0
+ Sort Area is  data_out0_6 : 0 19 : 1141 36154 : Used 1 time 0
+ Sort Area is  data_out0_6 : 0 20 : 1141 36154 : Used 1 time 0
+ Sort Area is  data_out0_6 : 0 21 : 1141 36154 : Used 1 time 0
+ Sort Area is  data_out0_6 : 0 22 : 1141 36154 : Used 1 time 0
+ Sort Area is  data_out0_6 : 0 23 : 1141 36154 : Used 1 time 0
+ Sort Area is  data_out0_6 : 0 24 : 1141 36154 : Used 1 time 0
+ Sort Area is  data_out0_6 : 0 25 : 1141 36154 : Used 1 time 0
+ Sort Area is  data_out0_6 : 0 26 : 1141 36154 : Used 1 time 0
+ Sort Area is  data_out0_6 : 0 27 : 1141 36154 : Used 1 time 0
+ Sort Area is  data_out0_6 : 0 28 : 1141 36154 : Used 1 time 0
+ Sort Area is  data_out0_6 : 0 29 : 1141 36154 : Used 1 time 0
+ Sort Area is  data_out0_6 : 0 30 : 1141 36154 : Used 1 time 0
+ Sort Area is  data_out0_6 : 0 31 : 1141 36154 : Used 1 time 0
+ Sort Area is  data_out1_0 : 0 0 : 697 13804 : Used 1 time 0
+ Sort Area is  data_out1_0 : 0 1 : 809 13804 : Used 1 time 0
+ Sort Area is  data_out1_0 : 0 2 : 831 13804 : Used 1 time 0
+ Sort Area is  data_out1_0 : 0 3 : 831 13804 : Used 1 time 0
+ Sort Area is  data_out1_0 : 0 4 : 955 13804 : Used 1 time 0
+ Sort Area is  data_out1_0 : 0 5 : 955 13804 : Used 1 time 0
+ Sort Area is  data_out1_0 : 0 6 : 955 13804 : Used 1 time 0
+ Sort Area is  data_out1_0 : 0 7 : 955 13804 : Used 1 time 0
+ Sort Area is  data_out1_0 : 0 8 : 852 13804 : Used 1 time 0
+ Sort Area is  data_out1_0 : 0 9 : 852 13804 : Used 1 time 0
+ Sort Area is  data_out1_0 : 0 10 : 852 13804 : Used 1 time 0
+ Sort Area is  data_out1_0 : 0 11 : 852 13804 : Used 1 time 0
+ Sort Area is  data_out1_0 : 0 12 : 852 13804 : Used 1 time 0
+ Sort Area is  data_out1_0 : 0 13 : 852 13804 : Used 1 time 0
+ Sort Area is  data_out1_0 : 0 14 : 852 13804 : Used 1 time 0
+ Sort Area is  data_out1_0 : 0 15 : 852 13804 : Used 1 time 0
+ Sort Area is  data_out0_9 : 0 0 : 746 12192 : Used 1 time 0
+ Sort Area is  data_out0_9 : 0 1 : 852 12192 : Used 1 time 0
+ Sort Area is  data_out0_9 : 0 2 : 852 12192 : Used 1 time 0
+ Sort Area is  data_out0_9 : 0 3 : 852 12192 : Used 1 time 0
+ Sort Area is  data_out0_9 : 0 4 : 852 12192 : Used 1 time 0
+ Sort Area is  data_out0_9 : 0 5 : 852 12192 : Used 1 time 0
+ Sort Area is  data_out0_9 : 0 6 : 852 12192 : Used 1 time 0
+ Sort Area is  data_out0_9 : 0 7 : 852 12192 : Used 1 time 0
+ Sort Area is  data_out0_9 : 0 8 : 955 12192 : Used 1 time 0
+ Sort Area is  data_out0_9 : 0 9 : 955 12192 : Used 1 time 0
+ Sort Area is  data_out0_9 : 0 10 : 955 12192 : Used 1 time 0
+ Sort Area is  data_out0_9 : 0 11 : 955 12192 : Used 1 time 0
+ Sort Area is  data_out0_9 : 0 12 : 831 12192 : Used 1 time 0
+ Sort Area is  data_out0_9 : 0 13 : 831 12192 : Used 1 time 0
+---------------------------------------------------------------------------------
+Start ROM, RAM, DSP, Shift Register and Retiming Reporting
+---------------------------------------------------------------------------------
+
+DSP: Preliminary Mapping Report (see note below. The ' indicates corresponding REG is set)
++-------------------+-------------------+--------+--------+--------+--------+--------+------+------+------+------+-------+------+------+
+|Module Name        | DSP Mapping       | A Size | B Size | C Size | D Size | P Size | AREG | BREG | CREG | DREG | ADREG | MREG | PREG | 
++-------------------+-------------------+--------+--------+--------+--------+--------+------+------+------+------+-------+------+------+
+|FIR_LPF_64T_16B_U4 | A*(B:0x2e9)       | 16     | 11     | -      | -      | 28     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|FIR_LPF_64T_16B_U4 | PCIN+A*(B:0x2e9)  | 16     | 11     | -      | -      | 37     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|FIR_LPF_64T_16B_U4 | PCIN+A*(B:0x4da)  | 16     | 12     | -      | -      | 37     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|FIR_LPF_64T_16B_U4 | PCIN+A*(B:0x6ca)  | 16     | 12     | -      | -      | 37     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|FIR_LPF_64T_16B_U4 | PCIN+A*(B:0x8bb)  | 16     | 13     | -      | -      | 37     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|FIR_LPF_64T_16B_U4 | PCIN+A*(B:0xaab)  | 16     | 13     | -      | -      | 37     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|FIR_LPF_64T_16B_U4 | PCIN+A*(B:0xc9b)  | 16     | 13     | -      | -      | 37     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|FIR_LPF_64T_16B_U4 | PCIN+A*(B:0xe8c)  | 16     | 13     | -      | -      | 37     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|FIR_LPF_64T_16B_U4 | PCIN+A*(B:0x107c) | 16     | 14     | -      | -      | 37     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|FIR_LPF_64T_16B_U4 | PCIN+A*(B:0x126d) | 16     | 14     | -      | -      | 37     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|FIR_LPF_64T_16B_U4 | PCIN+A*(B:0x145d) | 16     | 14     | -      | -      | 37     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|FIR_LPF_64T_16B_U4 | PCIN+A*(B:0x164e) | 16     | 14     | -      | -      | 37     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|FIR_LPF_64T_16B_U4 | PCIN+A*(B:0x183e) | 16     | 14     | -      | -      | 37     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|FIR_LPF_64T_16B_U4 | PCIN+A*(B:0x1a2f) | 16     | 14     | -      | -      | 37     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|FIR_LPF_64T_16B_U4 | PCIN+A*(B:0x1c1f) | 16     | 14     | -      | -      | 37     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|FIR_LPF_64T_16B_U4 | PCIN+A*(B:0x1e10) | 16     | 14     | -      | -      | 37     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|FIR_LPF_64T_16B_U4 | C+A*(B:0x21f0)    | 16     | 15     | 37     | -      | 37     | 0    | 0    | 0    | -    | -     | 0    | 0    | 
+|FIR_LPF_64T_16B_U4 | PCIN+A*(B:0x23e1) | 16     | 15     | -      | -      | 37     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|FIR_LPF_64T_16B_U4 | PCIN+A*(B:0x25d1) | 16     | 15     | -      | -      | 37     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|FIR_LPF_64T_16B_U4 | PCIN+A*(B:0x27c2) | 16     | 15     | -      | -      | 37     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|FIR_LPF_64T_16B_U4 | PCIN+A*(B:0x29b2) | 16     | 15     | -      | -      | 37     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|FIR_LPF_64T_16B_U4 | PCIN+A*(B:0x2ba3) | 16     | 15     | -      | -      | 37     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|FIR_LPF_64T_16B_U4 | PCIN+A*(B:0x2d93) | 16     | 15     | -      | -      | 37     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|FIR_LPF_64T_16B_U4 | PCIN+A*(B:0x2f84) | 16     | 15     | -      | -      | 37     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|FIR_LPF_64T_16B_U4 | PCIN+A*(B:0x3174) | 16     | 15     | -      | -      | 37     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|FIR_LPF_64T_16B_U4 | PCIN+A*(B:0x3365) | 16     | 15     | -      | -      | 37     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|FIR_LPF_64T_16B_U4 | PCIN+A*(B:0x3555) | 16     | 15     | -      | -      | 37     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|FIR_LPF_64T_16B_U4 | PCIN+A*(B:0x3745) | 16     | 15     | -      | -      | 37     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|FIR_LPF_64T_16B_U4 | PCIN+A*(B:0x3936) | 16     | 15     | -      | -      | 37     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|FIR_LPF_64T_16B_U4 | PCIN+A*(B:0x3b26) | 16     | 15     | -      | -      | 37     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|FIR_LPF_64T_16B_U4 | PCIN+A*(B:0x3d17) | 16     | 15     | -      | -      | 37     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|FIR_LPF_64T_16B_U4 | PCIN+A*(B:0x3f07) | 16     | 15     | -      | -      | 37     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|FIR_LPF_64T_16B_U4 | PCIN+A*(B:0x3f07) | 16     | 15     | -      | -      | 37     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|FIR_LPF_64T_16B_U4 | PCIN+A*(B:0x3d17) | 16     | 15     | -      | -      | 37     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|FIR_LPF_64T_16B_U4 | PCIN+A*(B:0x3b26) | 16     | 15     | -      | -      | 37     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|FIR_LPF_64T_16B_U4 | PCIN+A*(B:0x3936) | 16     | 15     | -      | -      | 37     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|FIR_LPF_64T_16B_U4 | PCIN+A*(B:0x3745) | 16     | 15     | -      | -      | 37     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|FIR_LPF_64T_16B_U4 | PCIN+A*(B:0x3555) | 16     | 15     | -      | -      | 37     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|FIR_LPF_64T_16B_U4 | PCIN+A*(B:0x3365) | 16     | 15     | -      | -      | 37     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|FIR_LPF_64T_16B_U4 | PCIN+A*(B:0x3174) | 16     | 15     | -      | -      | 37     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|FIR_LPF_64T_16B_U4 | PCIN+A*(B:0x2f84) | 16     | 15     | -      | -      | 37     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|FIR_LPF_64T_16B_U4 | PCIN+A*(B:0x2d93) | 16     | 15     | -      | -      | 37     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|FIR_LPF_64T_16B_U4 | PCIN+A*(B:0x2ba3) | 16     | 15     | -      | -      | 37     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|FIR_LPF_64T_16B_U4 | PCIN+A*(B:0x29b2) | 16     | 15     | -      | -      | 37     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|FIR_LPF_64T_16B_U4 | PCIN+A*(B:0x27c2) | 16     | 15     | -      | -      | 37     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|FIR_LPF_64T_16B_U4 | PCIN+A*(B:0x25d1) | 16     | 15     | -      | -      | 37     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|FIR_LPF_64T_16B_U4 | PCIN+A*(B:0x23e1) | 16     | 15     | -      | -      | 37     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|FIR_LPF_64T_16B_U4 | PCIN+A*(B:0x21f0) | 16     | 15     | -      | -      | 37     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|FIR_LPF_64T_16B_U4 | C+A*(B:0x1e10)    | 16     | 14     | 37     | -      | 37     | 0    | 0    | 0    | -    | -     | 0    | 0    | 
+|FIR_LPF_64T_16B_U4 | PCIN+A*(B:0x1c1f) | 16     | 14     | -      | -      | 37     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|FIR_LPF_64T_16B_U4 | PCIN+A*(B:0x1a2f) | 16     | 14     | -      | -      | 37     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|FIR_LPF_64T_16B_U4 | PCIN+A*(B:0x183e) | 16     | 14     | -      | -      | 37     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|FIR_LPF_64T_16B_U4 | PCIN+A*(B:0x164e) | 16     | 14     | -      | -      | 37     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|FIR_LPF_64T_16B_U4 | PCIN+A*(B:0x145d) | 16     | 14     | -      | -      | 37     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|FIR_LPF_64T_16B_U4 | PCIN+A*(B:0x126d) | 16     | 14     | -      | -      | 37     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|FIR_LPF_64T_16B_U4 | PCIN+A*(B:0x107c) | 16     | 14     | -      | -      | 37     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|FIR_LPF_64T_16B_U4 | PCIN+A*(B:0xe8c)  | 16     | 13     | -      | -      | 37     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|FIR_LPF_64T_16B_U4 | PCIN+A*(B:0xc9b)  | 16     | 13     | -      | -      | 37     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|FIR_LPF_64T_16B_U4 | PCIN+A*(B:0xaab)  | 16     | 13     | -      | -      | 37     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|FIR_LPF_64T_16B_U4 | PCIN+A*(B:0x8bb)  | 16     | 13     | -      | -      | 37     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|FIR_LPF_64T_16B_U4 | PCIN+A*(B:0x6ca)  | 16     | 12     | -      | -      | 37     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|FIR_LPF_64T_16B_U4 | PCIN+A*(B:0x4da)  | 16     | 12     | -      | -      | 37     | 0    | 0    | -    | -    | -     | 0    | 0    | 
++-------------------+-------------------+--------+--------+--------+--------+--------+------+------+------+------+-------+------+------+
+
+Note: The table above is a preliminary report that shows the DSPs inferred at the current stage of the synthesis flow. Some DSP may be reimplemented as non DSP primitives later in the synthesis flow. Multiple instantiated DSPs are reported only once.
+---------------------------------------------------------------------------------
+Finished ROM, RAM, DSP, Shift Register and Retiming Reporting
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Applying XDC Timing Constraints
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Applying XDC Timing Constraints : Time (s): cpu = 00:00:31 ; elapsed = 00:00:32 . Memory (MB): peak = 2102.738 ; gain = 975.367
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Timing Optimization
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Timing Optimization : Time (s): cpu = 00:00:32 ; elapsed = 00:00:34 . Memory (MB): peak = 2119.430 ; gain = 992.059
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Technology Mapping
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Technology Mapping : Time (s): cpu = 00:00:34 ; elapsed = 00:00:35 . Memory (MB): peak = 2135.336 ; gain = 1007.965
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Flattening Before IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Flattening Before IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Final Netlist Cleanup
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Final Netlist Cleanup
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished IO Insertion : Time (s): cpu = 00:00:38 ; elapsed = 00:00:40 . Memory (MB): peak = 2406.328 ; gain = 1278.957
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Instances
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Instances : Time (s): cpu = 00:00:38 ; elapsed = 00:00:40 . Memory (MB): peak = 2406.328 ; gain = 1278.957
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Rebuilding User Hierarchy
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Rebuilding User Hierarchy : Time (s): cpu = 00:00:39 ; elapsed = 00:00:41 . Memory (MB): peak = 2406.328 ; gain = 1278.957
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Ports
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Ports : Time (s): cpu = 00:00:39 ; elapsed = 00:00:41 . Memory (MB): peak = 2406.328 ; gain = 1278.957
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Handling Custom Attributes
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Handling Custom Attributes : Time (s): cpu = 00:00:39 ; elapsed = 00:00:41 . Memory (MB): peak = 2406.328 ; gain = 1278.957
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Nets
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Nets : Time (s): cpu = 00:00:39 ; elapsed = 00:00:41 . Memory (MB): peak = 2406.328 ; gain = 1278.957
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Writing Synthesis Report
+---------------------------------------------------------------------------------
+
+DSP Final Report (the ' indicates corresponding REG is set)
++-------------------+-------------+--------+--------+--------+--------+--------+------+------+------+------+-------+------+------+
+|Module Name        | DSP Mapping | A Size | B Size | C Size | D Size | P Size | AREG | BREG | CREG | DREG | ADREG | MREG | PREG | 
++-------------------+-------------+--------+--------+--------+--------+--------+------+------+------+------+-------+------+------+
+|FIR_LPF_64T_16B_U4 | A*B         | 30     | 10     | -      | -      | 28     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|FIR_LPF_64T_16B_U4 | PCIN+A*B    | 30     | 0      | -      | -      | 37     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|FIR_LPF_64T_16B_U4 | PCIN+A*B    | 30     | 11     | -      | -      | 37     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|FIR_LPF_64T_16B_U4 | PCIN+A*B    | 30     | 11     | -      | -      | 37     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|FIR_LPF_64T_16B_U4 | PCIN+A*B    | 30     | 12     | -      | -      | 37     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|FIR_LPF_64T_16B_U4 | PCIN+A*B    | 30     | 12     | -      | -      | 37     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|FIR_LPF_64T_16B_U4 | PCIN+A*B    | 30     | 12     | -      | -      | 37     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|FIR_LPF_64T_16B_U4 | PCIN+A*B    | 30     | 12     | -      | -      | 37     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|FIR_LPF_64T_16B_U4 | PCIN+A*B    | 30     | 13     | -      | -      | 37     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|FIR_LPF_64T_16B_U4 | PCIN+A*B    | 30     | 13     | -      | -      | 37     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|FIR_LPF_64T_16B_U4 | PCIN+A*B    | 30     | 13     | -      | -      | 37     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|FIR_LPF_64T_16B_U4 | PCIN+A*B    | 30     | 13     | -      | -      | 37     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|FIR_LPF_64T_16B_U4 | PCIN+A*B    | 30     | 13     | -      | -      | 37     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|FIR_LPF_64T_16B_U4 | PCIN+A*B    | 30     | 13     | -      | -      | 37     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|FIR_LPF_64T_16B_U4 | PCIN+A*B    | 30     | 13     | -      | -      | 37     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|FIR_LPF_64T_16B_U4 | PCIN+A*B    | 30     | 13     | -      | -      | 37     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|FIR_LPF_64T_16B_U4 | C+A*B       | 30     | 14     | 48     | -      | 37     | 0    | 0    | 0    | -    | -     | 0    | 0    | 
+|FIR_LPF_64T_16B_U4 | PCIN+A*B    | 30     | 14     | -      | -      | 37     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|FIR_LPF_64T_16B_U4 | PCIN+A*B    | 30     | 14     | -      | -      | 37     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|FIR_LPF_64T_16B_U4 | PCIN+A*B    | 30     | 14     | -      | -      | 37     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|FIR_LPF_64T_16B_U4 | PCIN+A*B    | 30     | 14     | -      | -      | 37     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|FIR_LPF_64T_16B_U4 | PCIN+A*B    | 30     | 14     | -      | -      | 37     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|FIR_LPF_64T_16B_U4 | PCIN+A*B    | 30     | 14     | -      | -      | 37     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|FIR_LPF_64T_16B_U4 | PCIN+A*B    | 30     | 14     | -      | -      | 37     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|FIR_LPF_64T_16B_U4 | PCIN+A*B    | 30     | 14     | -      | -      | 37     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|FIR_LPF_64T_16B_U4 | PCIN+A*B    | 30     | 14     | -      | -      | 37     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|FIR_LPF_64T_16B_U4 | PCIN+A*B    | 30     | 14     | -      | -      | 37     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|FIR_LPF_64T_16B_U4 | PCIN+A*B    | 30     | 14     | -      | -      | 37     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|FIR_LPF_64T_16B_U4 | PCIN+A*B    | 30     | 14     | -      | -      | 37     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|FIR_LPF_64T_16B_U4 | PCIN+A*B    | 30     | 14     | -      | -      | 37     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|FIR_LPF_64T_16B_U4 | PCIN+A*B    | 30     | 14     | -      | -      | 37     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|FIR_LPF_64T_16B_U4 | PCIN+A*B    | 30     | 14     | -      | -      | 37     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|FIR_LPF_64T_16B_U4 | PCIN+A*B    | 30     | 0      | -      | -      | 37     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|FIR_LPF_64T_16B_U4 | PCIN+A*B    | 30     | 14     | -      | -      | 37     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|FIR_LPF_64T_16B_U4 | PCIN+A*B    | 30     | 14     | -      | -      | 37     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|FIR_LPF_64T_16B_U4 | PCIN+A*B    | 30     | 14     | -      | -      | 37     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|FIR_LPF_64T_16B_U4 | PCIN+A*B    | 30     | 14     | -      | -      | 37     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|FIR_LPF_64T_16B_U4 | PCIN+A*B    | 30     | 14     | -      | -      | 37     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|FIR_LPF_64T_16B_U4 | PCIN+A*B    | 30     | 14     | -      | -      | 37     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|FIR_LPF_64T_16B_U4 | PCIN+A*B    | 30     | 14     | -      | -      | 37     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|FIR_LPF_64T_16B_U4 | PCIN+A*B    | 30     | 14     | -      | -      | 37     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|FIR_LPF_64T_16B_U4 | PCIN+A*B    | 30     | 14     | -      | -      | 37     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|FIR_LPF_64T_16B_U4 | PCIN+A*B    | 30     | 14     | -      | -      | 37     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|FIR_LPF_64T_16B_U4 | PCIN+A*B    | 30     | 14     | -      | -      | 37     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|FIR_LPF_64T_16B_U4 | PCIN+A*B    | 30     | 14     | -      | -      | 37     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|FIR_LPF_64T_16B_U4 | PCIN+A*B    | 30     | 14     | -      | -      | 37     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|FIR_LPF_64T_16B_U4 | PCIN+A*B    | 30     | 14     | -      | -      | 37     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|FIR_LPF_64T_16B_U4 | PCIN+A*B    | 30     | 14     | -      | -      | 37     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|FIR_LPF_64T_16B_U4 | C+A*B       | 30     | 13     | 48     | -      | 37     | 0    | 0    | 0    | -    | -     | 0    | 0    | 
+|FIR_LPF_64T_16B_U4 | PCIN+A*B    | 30     | 13     | -      | -      | 37     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|FIR_LPF_64T_16B_U4 | PCIN+A*B    | 30     | 13     | -      | -      | 37     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|FIR_LPF_64T_16B_U4 | PCIN+A*B    | 30     | 13     | -      | -      | 37     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|FIR_LPF_64T_16B_U4 | PCIN+A*B    | 30     | 13     | -      | -      | 37     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|FIR_LPF_64T_16B_U4 | PCIN+A*B    | 30     | 13     | -      | -      | 37     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|FIR_LPF_64T_16B_U4 | PCIN+A*B    | 30     | 13     | -      | -      | 37     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|FIR_LPF_64T_16B_U4 | PCIN+A*B    | 30     | 13     | -      | -      | 37     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|FIR_LPF_64T_16B_U4 | PCIN+A*B    | 30     | 12     | -      | -      | 37     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|FIR_LPF_64T_16B_U4 | PCIN+A*B    | 30     | 12     | -      | -      | 37     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|FIR_LPF_64T_16B_U4 | PCIN+A*B    | 30     | 12     | -      | -      | 37     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|FIR_LPF_64T_16B_U4 | PCIN+A*B    | 30     | 12     | -      | -      | 37     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|FIR_LPF_64T_16B_U4 | PCIN+A*B    | 30     | 11     | -      | -      | 37     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|FIR_LPF_64T_16B_U4 | (PCIN+A*B)' | 30     | 11     | -      | -      | 37     | 0    | 0    | -    | -    | -     | 0    | 1    | 
++-------------------+-------------+--------+--------+--------+--------+--------+------+------+------+------+-------+------+------+
+
+
+Report BlackBoxes: 
++-+--------------+----------+
+| |BlackBox name |Instances |
++-+--------------+----------+
++-+--------------+----------+
+
+Report Cell Usage: 
++------+--------+------+
+|      |Cell    |Count |
++------+--------+------+
+|1     |BUFG    |     1|
+|2     |CARRY4  |    14|
+|3     |DSP48E1 |    62|
+|6     |LUT1    |     3|
+|7     |LUT2    |    64|
+|8     |FDCE    |  1027|
+|9     |IBUF    |    19|
+|10    |OBUF    |    17|
++------+--------+------+
+---------------------------------------------------------------------------------
+Finished Writing Synthesis Report : Time (s): cpu = 00:00:39 ; elapsed = 00:00:41 . Memory (MB): peak = 2406.328 ; gain = 1278.957
+---------------------------------------------------------------------------------
+Synthesis finished with 0 errors, 0 critical warnings and 0 warnings.
+Synthesis Optimization Runtime : Time (s): cpu = 00:00:28 ; elapsed = 00:00:36 . Memory (MB): peak = 2406.328 ; gain = 1184.805
+Synthesis Optimization Complete : Time (s): cpu = 00:00:40 ; elapsed = 00:00:41 . Memory (MB): peak = 2406.328 ; gain = 1278.957
+INFO: [Project 1-571] Translating synthesized netlist
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.020 . Memory (MB): peak = 2415.504 ; gain = 0.000
+INFO: [Netlist 29-17] Analyzing 76 Unisim elements for replacement
+INFO: [Netlist 29-28] Unisim Transformation completed in 0 CPU seconds
+WARNING: [Netlist 29-101] Netlist 'FIR_LPF_64T_16B_U4' is not ideal for floorplanning, since the cellview 'FIR_LPF_64T_16B_U4' contains a large number of primitives.  Please consider enabling hierarchy in synthesis if you want to do floorplanning.
+INFO: [Project 1-570] Preparing netlist for logic optimization
+INFO: [Opt 31-138] Pushed 0 inverter(s) to 0 load pin(s).
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 2431.004 ; gain = 0.000
+INFO: [Project 1-111] Unisim Transformation Summary:
+No Unisim elements were transformed.
+
+Synth Design complete | Checksum: d70ccee8
+INFO: [Common 17-83] Releasing license: Vivado_Synthesis
+17 Infos, 1 Warnings, 0 Critical Warnings and 0 Errors encountered.
+synth_design completed successfully
+synth_design: Time (s): cpu = 00:00:51 ; elapsed = 00:00:56 . Memory (MB): peak = 2431.023 ; gain = 1845.102
+Write ShapeDB Complete: Time (s): cpu = 00:00:01 ; elapsed = 00:00:00.002 . Memory (MB): peak = 2431.023 ; gain = 0.000
+INFO: [Common 17-1381] The checkpoint 'C:/Users/AASHAY KULAKRNI/Downloads/HDLP Project new/projects/FIR_LPF_64T_16B_U4_project/FIR_LPF_64T_16B_U4_project.runs/synth_1/FIR_LPF_64T_16B_U4.dcp' has been generated.
+INFO: [Vivado 12-24828] Executing command : report_utilization -file FIR_LPF_64T_16B_U4_utilization_synth.rpt -pb FIR_LPF_64T_16B_U4_utilization_synth.pb
+INFO: [Common 17-206] Exiting Vivado at Sat Oct 17 03:50:35 2026...

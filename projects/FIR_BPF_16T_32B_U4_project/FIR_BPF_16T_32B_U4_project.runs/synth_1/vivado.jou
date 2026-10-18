@@ -1,0 +1,24 @@
+#-----------------------------------------------------------
+# Vivado v2026.1 (64-bit)
+# SW Build 6511674 on Tue Jun 16 11:02:23 MDT 2026
+# IP Build 6504888 on Tue Jun 09 09:05:25 MDT 2026
+# SharedData Build 6501428 on Mon Jun 08 17:34:18 MDT 2026
+# Start of session at: Sat Oct 17 05:37:29 2026
+# Process ID         : 25820
+# Current directory  : C:/Users/AASHAY KULAKRNI/Downloads/HDLP Project new/projects/FIR_BPF_16T_32B_U4_project/FIR_BPF_16T_32B_U4_project.runs/synth_1
+# Command line       : vivado.exe -log FIR_BPF_16T_32B_U4.vds -product Vivado -mode batch -messageDb vivado.pb -notrace -source FIR_BPF_16T_32B_U4.tcl
+# Log file           : C:/Users/AASHAY KULAKRNI/Downloads/HDLP Project new/projects/FIR_BPF_16T_32B_U4_project/FIR_BPF_16T_32B_U4_project.runs/synth_1/FIR_BPF_16T_32B_U4.vds
+# Journal file       : C:/Users/AASHAY KULAKRNI/Downloads/HDLP Project new/projects/FIR_BPF_16T_32B_U4_project/FIR_BPF_16T_32B_U4_project.runs/synth_1\vivado.jou
+# Running On         : device149
+# Platform           : Windows 11
+# Operating System   : 26300
+# Processor Detail   : AMD Ryzen 5 7235HS                             
+# CPU Frequency      : 3194 MHz
+# CPU Physical cores : 4
+# CPU Logical cores  : 8
+# Host memory        : 25439 MB
+# Swap memory        : 3396 MB
+# Total Virtual      : 28835 MB
+# Available Virtual  : 12410 MB
+#-----------------------------------------------------------
+source FIR_BPF_16T_32B_U4.tcl -notrace

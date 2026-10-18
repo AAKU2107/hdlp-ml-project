@@ -1,0 +1,424 @@
+INFO: [Common 17-3922] A valid Vivado Design Suite BASIC license has been detected. Your current license is active and will expire on 15-oct-2027.
+#-----------------------------------------------------------
+# Vivado v2026.1 (64-bit)
+# SW Build 6511674 on Tue Jun 16 11:02:23 MDT 2026
+# IP Build 6504888 on Tue Jun 09 09:05:25 MDT 2026
+# SharedData Build 6501428 on Mon Jun 08 17:34:18 MDT 2026
+# Start of session at: Sat Oct 17 15:06:01 2026
+# Process ID         : 5408
+# Current directory  : C:/Users/AASHAY KULAKRNI/Downloads/HDLP Project new/projects/FIR_LPF_32T_12B_U2_project/FIR_LPF_32T_12B_U2_project.runs/synth_1
+# Command line       : vivado.exe -log FIR_LPF_32T_12B_U2.vds -product Vivado -mode batch -messageDb vivado.pb -notrace -source FIR_LPF_32T_12B_U2.tcl
+# Log file           : C:/Users/AASHAY KULAKRNI/Downloads/HDLP Project new/projects/FIR_LPF_32T_12B_U2_project/FIR_LPF_32T_12B_U2_project.runs/synth_1/FIR_LPF_32T_12B_U2.vds
+# Journal file       : C:/Users/AASHAY KULAKRNI/Downloads/HDLP Project new/projects/FIR_LPF_32T_12B_U2_project/FIR_LPF_32T_12B_U2_project.runs/synth_1\vivado.jou
+# Running On         : device149
+# Platform           : Windows 11
+# Operating System   : 26300
+# Processor Detail   : AMD Ryzen 5 7235HS                             
+# CPU Frequency      : 3194 MHz
+# CPU Physical cores : 4
+# CPU Logical cores  : 8
+# Host memory        : 25439 MB
+# Swap memory        : 2818 MB
+# Total Virtual      : 28257 MB
+# Available Virtual  : 5275 MB
+#-----------------------------------------------------------
+source FIR_LPF_32T_12B_U2.tcl -notrace
+create_project: Time (s): cpu = 00:00:10 ; elapsed = 00:00:07 . Memory (MB): peak = 585.105 ; gain = 265.613
+Command: synth_design -top FIR_LPF_32T_12B_U2 -part xc7vx690tffg1761-2
+Starting synth_design
+Attempting to get a license for feature 'Vivado_Synthesis' and/or device 'xc7vx690t'
+INFO: [Common 17-349] Got license for feature 'Vivado_Synthesis' and/or device 'xc7vx690t'
+INFO: [Device 21-403] Loading part xc7vx690tffg1761-2
+INFO: [Designutils 20-5008] Incremental synthesis strategy default
+INFO: [Synth 8-7079] Multithreading enabled for synth_design using a maximum of 2 processes.
+INFO: [Synth 8-7078] Launching helper process for spawning children vivado processes
+INFO: [Synth 8-7075] Helper process launched with PID 3368
+---------------------------------------------------------------------------------
+Starting RTL Elaboration : Time (s): cpu = 00:00:06 ; elapsed = 00:00:06 . Memory (MB): peak = 1704.020 ; gain = 577.594
+---------------------------------------------------------------------------------
+INFO: [Synth 8-6157] synthesizing module 'FIR_LPF_32T_12B_U2' [C:/Users/AASHAY KULAKRNI/Downloads/HDLP Project new/output_verilog/FIR_LPF_32T_12B_U2.v:13]
+INFO: [Synth 8-6155] done synthesizing module 'FIR_LPF_32T_12B_U2' (0#1) [C:/Users/AASHAY KULAKRNI/Downloads/HDLP Project new/output_verilog/FIR_LPF_32T_12B_U2.v:13]
+---------------------------------------------------------------------------------
+Finished RTL Elaboration : Time (s): cpu = 00:00:08 ; elapsed = 00:00:08 . Memory (MB): peak = 1825.438 ; gain = 699.012
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Handling Custom Attributes
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Handling Custom Attributes : Time (s): cpu = 00:00:08 ; elapsed = 00:00:09 . Memory (MB): peak = 1825.438 ; gain = 699.012
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished RTL Optimization Phase 1 : Time (s): cpu = 00:00:08 ; elapsed = 00:00:09 . Memory (MB): peak = 1825.438 ; gain = 699.012
+---------------------------------------------------------------------------------
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.004 . Memory (MB): peak = 1825.438 ; gain = 0.000
+INFO: [Project 1-570] Preparing netlist for logic optimization
+
+Processing XDC Constraints
+Initializing timing engine
+Parsing XDC File [C:/Users/AASHAY KULAKRNI/Downloads/HDLP Project new/xdc/FIR_LPF_32T_12B_U2.xdc]
+Finished Parsing XDC File [C:/Users/AASHAY KULAKRNI/Downloads/HDLP Project new/xdc/FIR_LPF_32T_12B_U2.xdc]
+Completed Processing XDC Constraints
+
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 1924.273 ; gain = 0.000
+INFO: [Project 1-111] Unisim Transformation Summary:
+No Unisim elements were transformed.
+
+Constraint Validation Runtime : Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.013 . Memory (MB): peak = 1925.430 ; gain = 0.000
+---------------------------------------------------------------------------------
+Finished Constraint Validation : Time (s): cpu = 00:00:20 ; elapsed = 00:00:21 . Memory (MB): peak = 1925.430 ; gain = 799.004
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Loading Part and Timing Information
+---------------------------------------------------------------------------------
+Loading part: xc7vx690tffg1761-2
+---------------------------------------------------------------------------------
+Finished Loading Part and Timing Information : Time (s): cpu = 00:00:20 ; elapsed = 00:00:21 . Memory (MB): peak = 1925.430 ; gain = 799.004
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Applying 'set_property' XDC Constraints
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished applying 'set_property' XDC Constraints : Time (s): cpu = 00:00:20 ; elapsed = 00:00:21 . Memory (MB): peak = 1925.430 ; gain = 799.004
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished RTL Optimization Phase 2 : Time (s): cpu = 00:00:21 ; elapsed = 00:00:21 . Memory (MB): peak = 1925.430 ; gain = 799.004
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start RTL Component Statistics 
+---------------------------------------------------------------------------------
+Detailed RTL Component Info : 
++---Registers : 
+	               12 Bit    Registers := 33    
+	                1 Bit    Registers := 2     
+---------------------------------------------------------------------------------
+Finished RTL Component Statistics 
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Part Resource Summary
+---------------------------------------------------------------------------------
+Part Resources:
+DSPs: 3600 (col length:200)
+BRAMs: 2940 (col length: RAMB18 200 RAMB36 100)
+---------------------------------------------------------------------------------
+Finished Part Resource Summary
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Cross Boundary and Area Optimization
+---------------------------------------------------------------------------------
+DSP Report: Generating DSP data_out1, operation Mode is: A*(B:0x5a).
+DSP Report: operator data_out1 is absorbed into DSP data_out1.
+DSP Report: Generating DSP data_out0, operation Mode is: PCIN+A*(B:0x5a).
+DSP Report: operator data_out0 is absorbed into DSP data_out0.
+DSP Report: operator data_out31 is absorbed into DSP data_out0.
+DSP Report: Generating DSP data_out0, operation Mode is: PCIN+A*(B:0x97).
+DSP Report: operator data_out0 is absorbed into DSP data_out0.
+DSP Report: operator data_out2 is absorbed into DSP data_out0.
+DSP Report: Generating DSP data_out0, operation Mode is: PCIN+A*(B:0xd3).
+DSP Report: operator data_out0 is absorbed into DSP data_out0.
+DSP Report: operator data_out3 is absorbed into DSP data_out0.
+DSP Report: Generating DSP data_out0, operation Mode is: PCIN+A*(B:0x10f).
+DSP Report: operator data_out0 is absorbed into DSP data_out0.
+DSP Report: operator data_out4 is absorbed into DSP data_out0.
+DSP Report: Generating DSP data_out0, operation Mode is: PCIN+A*(B:0x14b).
+DSP Report: operator data_out0 is absorbed into DSP data_out0.
+DSP Report: operator data_out5 is absorbed into DSP data_out0.
+DSP Report: Generating DSP data_out0, operation Mode is: PCIN+A*(B:0x188).
+DSP Report: operator data_out0 is absorbed into DSP data_out0.
+DSP Report: operator data_out6 is absorbed into DSP data_out0.
+DSP Report: Generating DSP data_out0, operation Mode is: PCIN+A*(B:0x1c4).
+DSP Report: operator data_out0 is absorbed into DSP data_out0.
+DSP Report: operator data_out7 is absorbed into DSP data_out0.
+DSP Report: Generating DSP data_out0, operation Mode is: C+A*(B:0x23c).
+DSP Report: operator data_out0 is absorbed into DSP data_out0.
+DSP Report: operator data_out9 is absorbed into DSP data_out0.
+DSP Report: Generating DSP data_out0, operation Mode is: PCIN+A*(B:0x278).
+DSP Report: operator data_out0 is absorbed into DSP data_out0.
+DSP Report: operator data_out10 is absorbed into DSP data_out0.
+DSP Report: Generating DSP data_out0, operation Mode is: PCIN+A*(B:0x2b5).
+DSP Report: operator data_out0 is absorbed into DSP data_out0.
+DSP Report: operator data_out11 is absorbed into DSP data_out0.
+DSP Report: Generating DSP data_out0, operation Mode is: PCIN+A*(B:0x2f1).
+DSP Report: operator data_out0 is absorbed into DSP data_out0.
+DSP Report: operator data_out12 is absorbed into DSP data_out0.
+DSP Report: Generating DSP data_out0, operation Mode is: PCIN+A*(B:0x32d).
+DSP Report: operator data_out0 is absorbed into DSP data_out0.
+DSP Report: operator data_out13 is absorbed into DSP data_out0.
+DSP Report: Generating DSP data_out0, operation Mode is: PCIN+A*(B:0x369).
+DSP Report: operator data_out0 is absorbed into DSP data_out0.
+DSP Report: operator data_out14 is absorbed into DSP data_out0.
+DSP Report: Generating DSP data_out0, operation Mode is: PCIN+A*(B:0x3a6).
+DSP Report: operator data_out0 is absorbed into DSP data_out0.
+DSP Report: operator data_out15 is absorbed into DSP data_out0.
+DSP Report: Generating DSP data_out0, operation Mode is: PCIN+A*(B:0x3e2).
+DSP Report: operator data_out0 is absorbed into DSP data_out0.
+DSP Report: operator data_out16 is absorbed into DSP data_out0.
+DSP Report: Generating DSP data_out0, operation Mode is: PCIN+A*(B:0x3e2).
+DSP Report: operator data_out0 is absorbed into DSP data_out0.
+DSP Report: operator data_out17 is absorbed into DSP data_out0.
+DSP Report: Generating DSP data_out0, operation Mode is: PCIN+A*(B:0x3a6).
+DSP Report: operator data_out0 is absorbed into DSP data_out0.
+DSP Report: operator data_out18 is absorbed into DSP data_out0.
+DSP Report: Generating DSP data_out0, operation Mode is: PCIN+A*(B:0x369).
+DSP Report: operator data_out0 is absorbed into DSP data_out0.
+DSP Report: operator data_out19 is absorbed into DSP data_out0.
+DSP Report: Generating DSP data_out0, operation Mode is: PCIN+A*(B:0x32d).
+DSP Report: operator data_out0 is absorbed into DSP data_out0.
+DSP Report: operator data_out20 is absorbed into DSP data_out0.
+DSP Report: Generating DSP data_out0, operation Mode is: PCIN+A*(B:0x2f1).
+DSP Report: operator data_out0 is absorbed into DSP data_out0.
+DSP Report: operator data_out21 is absorbed into DSP data_out0.
+DSP Report: Generating DSP data_out0, operation Mode is: PCIN+A*(B:0x2b5).
+DSP Report: operator data_out0 is absorbed into DSP data_out0.
+DSP Report: operator data_out22 is absorbed into DSP data_out0.
+DSP Report: Generating DSP data_out0, operation Mode is: PCIN+A*(B:0x278).
+DSP Report: operator data_out0 is absorbed into DSP data_out0.
+DSP Report: operator data_out23 is absorbed into DSP data_out0.
+DSP Report: Generating DSP data_out0, operation Mode is: PCIN+A*(B:0x23c).
+DSP Report: operator data_out0 is absorbed into DSP data_out0.
+DSP Report: operator data_out24 is absorbed into DSP data_out0.
+DSP Report: Generating DSP data_out0, operation Mode is: C+A*(B:0x1c4).
+DSP Report: operator data_out0 is absorbed into DSP data_out0.
+DSP Report: operator data_out26 is absorbed into DSP data_out0.
+DSP Report: Generating DSP data_out0, operation Mode is: PCIN+A*(B:0x188).
+DSP Report: operator data_out0 is absorbed into DSP data_out0.
+DSP Report: operator data_out27 is absorbed into DSP data_out0.
+DSP Report: Generating DSP data_out0, operation Mode is: PCIN+A*(B:0x14b).
+DSP Report: operator data_out0 is absorbed into DSP data_out0.
+DSP Report: operator data_out28 is absorbed into DSP data_out0.
+DSP Report: Generating DSP data_out0, operation Mode is: PCIN+A*(B:0x10f).
+DSP Report: operator data_out0 is absorbed into DSP data_out0.
+DSP Report: operator data_out29 is absorbed into DSP data_out0.
+DSP Report: Generating DSP data_out0, operation Mode is: PCIN+A*(B:0xd3).
+DSP Report: operator data_out0 is absorbed into DSP data_out0.
+DSP Report: operator data_out30 is absorbed into DSP data_out0.
+DSP Report: Generating DSP data_out0, operation Mode is: PCIN+A*(B:0x97).
+DSP Report: operator data_out0 is absorbed into DSP data_out0.
+DSP Report: operator data_out31 is absorbed into DSP data_out0.
+---------------------------------------------------------------------------------
+Finished Cross Boundary and Area Optimization : Time (s): cpu = 00:00:23 ; elapsed = 00:00:24 . Memory (MB): peak = 1925.430 ; gain = 799.004
+---------------------------------------------------------------------------------
+ Sort Area is  data_out0_5 : 0 0 : 515 8420 : Used 1 time 0
+ Sort Area is  data_out0_5 : 0 1 : 527 8420 : Used 1 time 0
+ Sort Area is  data_out0_5 : 0 2 : 527 8420 : Used 1 time 0
+ Sort Area is  data_out0_5 : 0 3 : 527 8420 : Used 1 time 0
+ Sort Area is  data_out0_5 : 0 4 : 527 8420 : Used 1 time 0
+ Sort Area is  data_out0_5 : 0 5 : 527 8420 : Used 1 time 0
+ Sort Area is  data_out0_5 : 0 6 : 527 8420 : Used 1 time 0
+ Sort Area is  data_out0_5 : 0 7 : 527 8420 : Used 1 time 0
+ Sort Area is  data_out0_5 : 0 8 : 527 8420 : Used 1 time 0
+ Sort Area is  data_out0_5 : 0 9 : 527 8420 : Used 1 time 0
+ Sort Area is  data_out0_5 : 0 10 : 527 8420 : Used 1 time 0
+ Sort Area is  data_out0_5 : 0 11 : 527 8420 : Used 1 time 0
+ Sort Area is  data_out0_5 : 0 12 : 527 8420 : Used 1 time 0
+ Sort Area is  data_out0_5 : 0 13 : 527 8420 : Used 1 time 0
+ Sort Area is  data_out0_5 : 0 14 : 527 8420 : Used 1 time 0
+ Sort Area is  data_out0_5 : 0 15 : 527 8420 : Used 1 time 0
+ Sort Area is  data_out1_0 : 0 0 : 362 4021 : Used 1 time 0
+ Sort Area is  data_out1_0 : 0 1 : 447 4021 : Used 1 time 0
+ Sort Area is  data_out1_0 : 0 2 : 498 4021 : Used 1 time 0
+ Sort Area is  data_out1_0 : 0 3 : 498 4021 : Used 1 time 0
+ Sort Area is  data_out1_0 : 0 4 : 554 4021 : Used 1 time 0
+ Sort Area is  data_out1_0 : 0 5 : 554 4021 : Used 1 time 0
+ Sort Area is  data_out1_0 : 0 6 : 554 4021 : Used 1 time 0
+ Sort Area is  data_out1_0 : 0 7 : 554 4021 : Used 1 time 0
+ Sort Area is  data_out0_8 : 0 0 : 392 3050 : Used 1 time 0
+ Sort Area is  data_out0_8 : 0 1 : 554 3050 : Used 1 time 0
+ Sort Area is  data_out0_8 : 0 2 : 554 3050 : Used 1 time 0
+ Sort Area is  data_out0_8 : 0 3 : 554 3050 : Used 1 time 0
+ Sort Area is  data_out0_8 : 0 4 : 498 3050 : Used 1 time 0
+ Sort Area is  data_out0_8 : 0 5 : 498 3050 : Used 1 time 0
+---------------------------------------------------------------------------------
+Start ROM, RAM, DSP, Shift Register and Retiming Reporting
+---------------------------------------------------------------------------------
+
+DSP: Preliminary Mapping Report (see note below. The ' indicates corresponding REG is set)
++-------------------+------------------+--------+--------+--------+--------+--------+------+------+------+------+-------+------+------+
+|Module Name        | DSP Mapping      | A Size | B Size | C Size | D Size | P Size | AREG | BREG | CREG | DREG | ADREG | MREG | PREG | 
++-------------------+------------------+--------+--------+--------+--------+--------+------+------+------+------+-------+------+------+
+|FIR_LPF_32T_12B_U2 | A*(B:0x5a)       | 12     | 8      | -      | -      | 21     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|FIR_LPF_32T_12B_U2 | PCIN+A*(B:0x5a)  | 12     | 8      | -      | -      | 28     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|FIR_LPF_32T_12B_U2 | PCIN+A*(B:0x97)  | 12     | 9      | -      | -      | 28     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|FIR_LPF_32T_12B_U2 | PCIN+A*(B:0xd3)  | 12     | 9      | -      | -      | 28     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|FIR_LPF_32T_12B_U2 | PCIN+A*(B:0x10f) | 12     | 10     | -      | -      | 28     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|FIR_LPF_32T_12B_U2 | PCIN+A*(B:0x14b) | 12     | 10     | -      | -      | 28     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|FIR_LPF_32T_12B_U2 | PCIN+A*(B:0x188) | 12     | 10     | -      | -      | 28     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|FIR_LPF_32T_12B_U2 | PCIN+A*(B:0x1c4) | 12     | 10     | -      | -      | 28     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|FIR_LPF_32T_12B_U2 | C+A*(B:0x23c)    | 12     | 11     | 28     | -      | 28     | 0    | 0    | 0    | -    | -     | 0    | 0    | 
+|FIR_LPF_32T_12B_U2 | PCIN+A*(B:0x278) | 12     | 11     | -      | -      | 28     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|FIR_LPF_32T_12B_U2 | PCIN+A*(B:0x2b5) | 12     | 11     | -      | -      | 28     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|FIR_LPF_32T_12B_U2 | PCIN+A*(B:0x2f1) | 12     | 11     | -      | -      | 28     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|FIR_LPF_32T_12B_U2 | PCIN+A*(B:0x32d) | 12     | 11     | -      | -      | 28     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|FIR_LPF_32T_12B_U2 | PCIN+A*(B:0x369) | 12     | 11     | -      | -      | 28     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|FIR_LPF_32T_12B_U2 | PCIN+A*(B:0x3a6) | 12     | 11     | -      | -      | 28     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|FIR_LPF_32T_12B_U2 | PCIN+A*(B:0x3e2) | 12     | 11     | -      | -      | 28     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|FIR_LPF_32T_12B_U2 | PCIN+A*(B:0x3e2) | 12     | 11     | -      | -      | 28     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|FIR_LPF_32T_12B_U2 | PCIN+A*(B:0x3a6) | 12     | 11     | -      | -      | 28     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|FIR_LPF_32T_12B_U2 | PCIN+A*(B:0x369) | 12     | 11     | -      | -      | 28     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|FIR_LPF_32T_12B_U2 | PCIN+A*(B:0x32d) | 12     | 11     | -      | -      | 28     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|FIR_LPF_32T_12B_U2 | PCIN+A*(B:0x2f1) | 12     | 11     | -      | -      | 28     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|FIR_LPF_32T_12B_U2 | PCIN+A*(B:0x2b5) | 12     | 11     | -      | -      | 28     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|FIR_LPF_32T_12B_U2 | PCIN+A*(B:0x278) | 12     | 11     | -      | -      | 28     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|FIR_LPF_32T_12B_U2 | PCIN+A*(B:0x23c) | 12     | 11     | -      | -      | 28     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|FIR_LPF_32T_12B_U2 | C+A*(B:0x1c4)    | 12     | 10     | 28     | -      | 28     | 0    | 0    | 0    | -    | -     | 0    | 0    | 
+|FIR_LPF_32T_12B_U2 | PCIN+A*(B:0x188) | 12     | 10     | -      | -      | 28     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|FIR_LPF_32T_12B_U2 | PCIN+A*(B:0x14b) | 12     | 10     | -      | -      | 28     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|FIR_LPF_32T_12B_U2 | PCIN+A*(B:0x10f) | 12     | 10     | -      | -      | 28     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|FIR_LPF_32T_12B_U2 | PCIN+A*(B:0xd3)  | 12     | 9      | -      | -      | 28     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|FIR_LPF_32T_12B_U2 | PCIN+A*(B:0x97)  | 12     | 9      | -      | -      | 28     | 0    | 0    | -    | -    | -     | 0    | 0    | 
++-------------------+------------------+--------+--------+--------+--------+--------+------+------+------+------+-------+------+------+
+
+Note: The table above is a preliminary report that shows the DSPs inferred at the current stage of the synthesis flow. Some DSP may be reimplemented as non DSP primitives later in the synthesis flow. Multiple instantiated DSPs are reported only once.
+---------------------------------------------------------------------------------
+Finished ROM, RAM, DSP, Shift Register and Retiming Reporting
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Applying XDC Timing Constraints
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Applying XDC Timing Constraints : Time (s): cpu = 00:00:33 ; elapsed = 00:00:33 . Memory (MB): peak = 2108.477 ; gain = 982.051
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Timing Optimization
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Timing Optimization : Time (s): cpu = 00:00:34 ; elapsed = 00:00:34 . Memory (MB): peak = 2116.641 ; gain = 990.215
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Technology Mapping
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Technology Mapping : Time (s): cpu = 00:00:34 ; elapsed = 00:00:35 . Memory (MB): peak = 2130.793 ; gain = 1004.367
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Flattening Before IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Flattening Before IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Final Netlist Cleanup
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Final Netlist Cleanup
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished IO Insertion : Time (s): cpu = 00:00:40 ; elapsed = 00:00:41 . Memory (MB): peak = 2403.695 ; gain = 1277.270
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Instances
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Instances : Time (s): cpu = 00:00:40 ; elapsed = 00:00:41 . Memory (MB): peak = 2403.695 ; gain = 1277.270
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Rebuilding User Hierarchy
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Rebuilding User Hierarchy : Time (s): cpu = 00:00:40 ; elapsed = 00:00:41 . Memory (MB): peak = 2403.695 ; gain = 1277.270
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Ports
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Ports : Time (s): cpu = 00:00:40 ; elapsed = 00:00:41 . Memory (MB): peak = 2403.695 ; gain = 1277.270
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Handling Custom Attributes
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Handling Custom Attributes : Time (s): cpu = 00:00:40 ; elapsed = 00:00:41 . Memory (MB): peak = 2403.695 ; gain = 1277.270
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Nets
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Nets : Time (s): cpu = 00:00:40 ; elapsed = 00:00:41 . Memory (MB): peak = 2403.695 ; gain = 1277.270
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Writing Synthesis Report
+---------------------------------------------------------------------------------
+
+DSP Final Report (the ' indicates corresponding REG is set)
++-------------------+-------------+--------+--------+--------+--------+--------+------+------+------+------+-------+------+------+
+|Module Name        | DSP Mapping | A Size | B Size | C Size | D Size | P Size | AREG | BREG | CREG | DREG | ADREG | MREG | PREG | 
++-------------------+-------------+--------+--------+--------+--------+--------+------+------+------+------+-------+------+------+
+|FIR_LPF_32T_12B_U2 | A*B         | 30     | 7      | -      | -      | 21     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|FIR_LPF_32T_12B_U2 | PCIN+A*B    | 30     | 0      | -      | -      | 28     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|FIR_LPF_32T_12B_U2 | PCIN+A*B    | 30     | 8      | -      | -      | 28     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|FIR_LPF_32T_12B_U2 | PCIN+A*B    | 30     | 8      | -      | -      | 28     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|FIR_LPF_32T_12B_U2 | PCIN+A*B    | 30     | 9      | -      | -      | 28     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|FIR_LPF_32T_12B_U2 | PCIN+A*B    | 30     | 9      | -      | -      | 28     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|FIR_LPF_32T_12B_U2 | PCIN+A*B    | 30     | 9      | -      | -      | 28     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|FIR_LPF_32T_12B_U2 | PCIN+A*B    | 30     | 9      | -      | -      | 28     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|FIR_LPF_32T_12B_U2 | C+A*B       | 30     | 10     | 48     | -      | 28     | 0    | 0    | 0    | -    | -     | 0    | 0    | 
+|FIR_LPF_32T_12B_U2 | PCIN+A*B    | 30     | 10     | -      | -      | 28     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|FIR_LPF_32T_12B_U2 | PCIN+A*B    | 30     | 10     | -      | -      | 28     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|FIR_LPF_32T_12B_U2 | PCIN+A*B    | 30     | 10     | -      | -      | 28     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|FIR_LPF_32T_12B_U2 | PCIN+A*B    | 30     | 10     | -      | -      | 28     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|FIR_LPF_32T_12B_U2 | PCIN+A*B    | 30     | 10     | -      | -      | 28     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|FIR_LPF_32T_12B_U2 | PCIN+A*B    | 30     | 10     | -      | -      | 28     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|FIR_LPF_32T_12B_U2 | PCIN+A*B    | 30     | 10     | -      | -      | 28     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|FIR_LPF_32T_12B_U2 | PCIN+A*B    | 30     | 0      | -      | -      | 28     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|FIR_LPF_32T_12B_U2 | PCIN+A*B    | 30     | 10     | -      | -      | 28     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|FIR_LPF_32T_12B_U2 | PCIN+A*B    | 30     | 10     | -      | -      | 28     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|FIR_LPF_32T_12B_U2 | PCIN+A*B    | 30     | 10     | -      | -      | 28     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|FIR_LPF_32T_12B_U2 | PCIN+A*B    | 30     | 10     | -      | -      | 28     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|FIR_LPF_32T_12B_U2 | PCIN+A*B    | 30     | 10     | -      | -      | 28     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|FIR_LPF_32T_12B_U2 | PCIN+A*B    | 30     | 10     | -      | -      | 28     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|FIR_LPF_32T_12B_U2 | PCIN+A*B    | 30     | 10     | -      | -      | 28     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|FIR_LPF_32T_12B_U2 | C+A*B       | 30     | 9      | 48     | -      | 28     | 0    | 0    | 0    | -    | -     | 0    | 0    | 
+|FIR_LPF_32T_12B_U2 | PCIN+A*B    | 30     | 9      | -      | -      | 28     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|FIR_LPF_32T_12B_U2 | PCIN+A*B    | 30     | 9      | -      | -      | 28     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|FIR_LPF_32T_12B_U2 | PCIN+A*B    | 30     | 9      | -      | -      | 28     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|FIR_LPF_32T_12B_U2 | PCIN+A*B    | 30     | 8      | -      | -      | 28     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|FIR_LPF_32T_12B_U2 | (PCIN+A*B)' | 30     | 8      | -      | -      | 28     | 0    | 0    | -    | -    | -     | 0    | 1    | 
++-------------------+-------------+--------+--------+--------+--------+--------+------+------+------+------+-------+------+------+
+
+
+Report BlackBoxes: 
++-+--------------+----------+
+| |BlackBox name |Instances |
++-+--------------+----------+
++-+--------------+----------+
+
+Report Cell Usage: 
++------+--------+------+
+|      |Cell    |Count |
++------+--------+------+
+|1     |BUFG    |     1|
+|2     |CARRY4  |    10|
+|3     |DSP48E1 |    30|
+|6     |LUT1    |     3|
+|7     |LUT2    |    50|
+|8     |FDCE    |   387|
+|9     |IBUF    |    15|
+|10    |OBUF    |    13|
++------+--------+------+
+---------------------------------------------------------------------------------
+Finished Writing Synthesis Report : Time (s): cpu = 00:00:40 ; elapsed = 00:00:41 . Memory (MB): peak = 2403.695 ; gain = 1277.270
+---------------------------------------------------------------------------------
+Synthesis finished with 0 errors, 0 critical warnings and 0 warnings.
+Synthesis Optimization Runtime : Time (s): cpu = 00:00:28 ; elapsed = 00:00:37 . Memory (MB): peak = 2403.695 ; gain = 1177.277
+Synthesis Optimization Complete : Time (s): cpu = 00:00:41 ; elapsed = 00:00:42 . Memory (MB): peak = 2403.695 ; gain = 1277.270
+INFO: [Project 1-571] Translating synthesized netlist
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.008 . Memory (MB): peak = 2412.805 ; gain = 0.000
+INFO: [Netlist 29-17] Analyzing 40 Unisim elements for replacement
+INFO: [Netlist 29-28] Unisim Transformation completed in 0 CPU seconds
+INFO: [Project 1-570] Preparing netlist for logic optimization
+INFO: [Opt 31-138] Pushed 0 inverter(s) to 0 load pin(s).
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 2428.434 ; gain = 0.000
+INFO: [Project 1-111] Unisim Transformation Summary:
+No Unisim elements were transformed.
+
+Synth Design complete | Checksum: 3a313cce
+INFO: [Common 17-83] Releasing license: Vivado_Synthesis
+17 Infos, 0 Warnings, 0 Critical Warnings and 0 Errors encountered.
+synth_design completed successfully
+synth_design: Time (s): cpu = 00:00:53 ; elapsed = 00:00:56 . Memory (MB): peak = 2428.434 ; gain = 1843.328
+Write ShapeDB Complete: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.002 . Memory (MB): peak = 2428.434 ; gain = 0.000
+INFO: [Common 17-1381] The checkpoint 'C:/Users/AASHAY KULAKRNI/Downloads/HDLP Project new/projects/FIR_LPF_32T_12B_U2_project/FIR_LPF_32T_12B_U2_project.runs/synth_1/FIR_LPF_32T_12B_U2.dcp' has been generated.
+INFO: [Vivado 12-24828] Executing command : report_utilization -file FIR_LPF_32T_12B_U2_utilization_synth.rpt -pb FIR_LPF_32T_12B_U2_utilization_synth.pb
+INFO: [Common 17-206] Exiting Vivado at Sat Oct 17 15:07:09 2026...

@@ -1,0 +1,556 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
+---------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2026.1 (win64) Build 6511674 Tue Jun 16 11:02:23 MDT 2026
+| Date         : Sat Oct 17 03:54:42 2026
+| Host         : device149 running 64-bit major release  (build 9200)
+| Command      : report_timing_summary -file {C:/Users/AASHAY KULAKRNI/Downloads/HDLP Project new/reports/FIR_LPF_64T_16B_U4_timing.rpt}
+| Design       : FIR_LPF_64T_16B_U4
+| Device       : 7vx690t-ffg1761
+| Speed File   : -2  PRODUCTION 1.11 2014-09-11
+| Design State : Routed
+---------------------------------------------------------------------------------------------------------------------------------------------
+
+Timing Summary Report
+
+------------------------------------------------------------------------------------------------
+| Timer Settings
+| --------------
+------------------------------------------------------------------------------------------------
+
+  Enable Multi Corner Analysis               :  Yes
+  Enable Pessimism Removal                   :  Yes
+  Pessimism Removal Resolution               :  Nearest Common Node
+  Enable Input Delay Default Clock           :  No
+  Enable Preset / Clear Arcs                 :  No
+  Disable Flight Delays                      :  No
+  Ignore I/O Paths                           :  No
+  Timing Early Launch at Borrowing Latches   :  No
+  Borrow Time for Max Delay Exceptions       :  Yes
+  Merge Timing Exceptions                    :  Yes
+  Inter-SLR Compensation                     :  Conservative
+
+  Corner  Analyze    Analyze    
+  Name    Max Paths  Min Paths  
+  ------  ---------  ---------  
+  Slow    Yes        Yes        
+  Fast    Yes        Yes        
+
+
+------------------------------------------------------------------------------------------------
+| Report Methodology
+| ------------------
+------------------------------------------------------------------------------------------------
+
+Rule       Severity  Description                    Violations  
+---------  --------  -----------------------------  ----------  
+DPIR-1     Warning   Asynchronous driver check      1860        
+TIMING-16  Warning   Large setup violation          48          
+TIMING-18  Warning   Missing input or output delay  35          
+
+Note: This report is based on the most recent report_methodology run and may not be up-to-date. Run report_methodology on the current design for the latest report.
+
+
+
+check_timing report
+
+Table of Contents
+-----------------
+1. checking no_clock (0)
+2. checking constant_clock (0)
+3. checking pulse_width_clock (0)
+4. checking unconstrained_internal_endpoints (0)
+5. checking no_input_delay (18)
+6. checking no_output_delay (17)
+7. checking multiple_clock (0)
+8. checking generated_clocks (0)
+9. checking loops (0)
+10. checking partial_input_delay (0)
+11. checking partial_output_delay (0)
+12. checking latch_loops (0)
+
+1. checking no_clock (0)
+------------------------
+ There are 0 register/latch pins with no clock.
+
+
+2. checking constant_clock (0)
+------------------------------
+ There are 0 register/latch pins with constant_clock.
+
+
+3. checking pulse_width_clock (0)
+---------------------------------
+ There are 0 register/latch pins which need pulse_width check
+
+
+4. checking unconstrained_internal_endpoints (0)
+------------------------------------------------
+ There are 0 pins that are not constrained for maximum delay.
+
+ There are 0 pins that are not constrained for maximum delay due to constant clock.
+
+
+5. checking no_input_delay (18)
+-------------------------------
+ There are 18 input ports with no input delay specified. (HIGH)
+
+ There are 0 input ports with no input delay but user has a false path constraint.
+
+
+6. checking no_output_delay (17)
+--------------------------------
+ There are 17 ports with no output delay specified. (HIGH)
+
+ There are 0 ports with no output delay but user has a false path constraint
+
+ There are 0 ports with no output delay but with a timing clock defined on it or propagating through it
+
+
+7. checking multiple_clock (0)
+------------------------------
+ There are 0 register/latch pins with multiple clocks.
+
+
+8. checking generated_clocks (0)
+--------------------------------
+ There are 0 generated clocks that are not connected to a clock source.
+
+
+9. checking loops (0)
+---------------------
+ There are 0 combinational loops in the design.
+
+
+10. checking partial_input_delay (0)
+------------------------------------
+ There are 0 input ports with partial input delay specified.
+
+
+11. checking partial_output_delay (0)
+-------------------------------------
+ There are 0 ports with partial output delay specified.
+
+
+12. checking latch_loops (0)
+----------------------------
+ There are 0 combinational latch loops in the design through latch input
+
+
+
+------------------------------------------------------------------------------------------------
+| Design Timing Summary
+| ---------------------
+------------------------------------------------------------------------------------------------
+
+    WNS(ns)      TNS(ns)  TNS Failing Endpoints  TNS Total Endpoints      WHS(ns)      THS(ns)  THS Failing Endpoints  THS Total Endpoints     WPWS(ns)     TPWS(ns)  TPWS Failing Endpoints  TPWS Total Endpoints  
+    -------      -------  ---------------------  -------------------      -------      -------  ---------------------  -------------------     --------     --------  ----------------------  --------------------  
+    -71.872    -3449.877                     48                 1089        0.130        0.000                      0                 1089        4.600        0.000                       0                  1029  
+
+
+Timing constraints are not met.
+
+
+------------------------------------------------------------------------------------------------
+| Clock Summary
+| -------------
+------------------------------------------------------------------------------------------------
+
+Clock  Waveform(ns)       Period(ns)      Frequency(MHz)
+-----  ------------       ----------      --------------
+clk    {0.000 5.000}      10.000          100.000         
+
+
+------------------------------------------------------------------------------------------------
+| Intra Clock Table
+| -----------------
+------------------------------------------------------------------------------------------------
+
+Clock             WNS(ns)      TNS(ns)  TNS Failing Endpoints  TNS Total Endpoints      WHS(ns)      THS(ns)  THS Failing Endpoints  THS Total Endpoints     WPWS(ns)     TPWS(ns)  TPWS Failing Endpoints  TPWS Total Endpoints  
+-----             -------      -------  ---------------------  -------------------      -------      -------  ---------------------  -------------------     --------     --------  ----------------------  --------------------  
+clk               -71.872    -3449.877                     48                 1089        0.130        0.000                      0                 1089        4.600        0.000                       0                  1029  
+
+
+------------------------------------------------------------------------------------------------
+| Inter Clock Table
+| -----------------
+------------------------------------------------------------------------------------------------
+
+From Clock    To Clock          WNS(ns)      TNS(ns)  TNS Failing Endpoints  TNS Total Endpoints      WHS(ns)      THS(ns)  THS Failing Endpoints  THS Total Endpoints  
+----------    --------          -------      -------  ---------------------  -------------------      -------      -------  ---------------------  -------------------  
+
+
+------------------------------------------------------------------------------------------------
+| Other Path Groups Table
+| -----------------------
+------------------------------------------------------------------------------------------------
+
+Path Group    From Clock    To Clock          WNS(ns)      TNS(ns)  TNS Failing Endpoints  TNS Total Endpoints      WHS(ns)      THS(ns)  THS Failing Endpoints  THS Total Endpoints  
+----------    ----------    --------          -------      -------  ---------------------  -------------------      -------      -------  ---------------------  -------------------  
+
+
+------------------------------------------------------------------------------------------------
+| Timing Details
+| --------------
+------------------------------------------------------------------------------------------------
+
+
+---------------------------------------------------------------------------------------------------
+From Clock:  clk
+  To Clock:  clk
+
+Setup :           48  Failing Endpoints,  Worst Slack      -71.872ns,  Total Violation    -3449.877ns
+Hold  :            0  Failing Endpoints,  Worst Slack        0.130ns,  Total Violation        0.000ns
+PW    :            0  Failing Endpoints,  Worst Slack        4.600ns,  Total Violation        0.000ns
+---------------------------------------------------------------------------------------------------
+
+
+Max Delay Paths
+--------------------------------------------------------------------------------------
+Slack (VIOLATED) :        -71.872ns  (required time - arrival time)
+  Source:                 shift_reg_reg[63][15]/C
+                            (rising edge-triggered cell FDCE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            data_out0__59/PCIN[0]
+                            (rising edge-triggered cell DSP48E1 clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (clk rise@10.000ns - clk rise@0.000ns)
+  Data Path Delay:        80.432ns  (logic 77.804ns (96.733%)  route 2.628ns (3.267%))
+  Logic Levels:           75  (CARRY4=12 DSP48E1=61 LUT2=2)
+  Clock Path Skew:        -0.410ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    4.239ns = ( 14.239 - 10.000 ) 
+    Source Clock Delay      (SCD):    4.908ns
+    Clock Pessimism Removal (CPR):    0.258ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  <hidden>
+    AU28                                              0.000     0.000 r  clk
+                         net (fo=0)                   0.000     0.000    clk
+    AU28                 IBUF (Prop_ibuf_I_O)         0.628     0.628 r  clk_IBUF_inst/O
+                         net (fo=1, routed)           2.272     2.900    clk_IBUF
+    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.093     2.993 r  clk_IBUF_BUFG_inst/O
+                         net (fo=1028, routed)        1.915     4.908    clk_IBUF_BUFG
+    SLICE_X43Y52         FDCE                                         r  shift_reg_reg[63][15]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X43Y52         FDCE (Prop_fdce_C_Q)         0.223     5.131 r  shift_reg_reg[63][15]/Q
+                         net (fo=15, routed)          0.371     5.501    shift_reg_reg[63][15]
+    DSP48_X2Y20          DSP48E1 (Prop_dsp48e1_A[22]_PCOUT[47])
+                                                      2.879     8.380 r  data_out1/PCOUT[47]
+                         net (fo=1, routed)           0.000     8.380    data_out1_n_106
+    DSP48_X2Y21          DSP48E1 (Prop_dsp48e1_PCIN[47]_PCOUT[47])
+                                                      1.219     9.599 r  data_out0/PCOUT[47]
+                         net (fo=1, routed)           0.000     9.599    data_out0_n_106
+    DSP48_X2Y22          DSP48E1 (Prop_dsp48e1_PCIN[47]_PCOUT[47])
+                                                      1.219    10.818 r  data_out0__0/PCOUT[47]
+                         net (fo=1, routed)           0.000    10.818    data_out0__0_n_106
+    DSP48_X2Y23          DSP48E1 (Prop_dsp48e1_PCIN[47]_PCOUT[47])
+                                                      1.219    12.037 r  data_out0__1/PCOUT[47]
+                         net (fo=1, routed)           0.000    12.037    data_out0__1_n_106
+    DSP48_X2Y24          DSP48E1 (Prop_dsp48e1_PCIN[47]_PCOUT[47])
+                                                      1.219    13.256 r  data_out0__2/PCOUT[47]
+                         net (fo=1, routed)           0.000    13.256    data_out0__2_n_106
+    DSP48_X2Y25          DSP48E1 (Prop_dsp48e1_PCIN[47]_PCOUT[47])
+                                                      1.219    14.475 r  data_out0__3/PCOUT[47]
+                         net (fo=1, routed)           0.000    14.475    data_out0__3_n_106
+    DSP48_X2Y26          DSP48E1 (Prop_dsp48e1_PCIN[47]_PCOUT[47])
+                                                      1.219    15.694 r  data_out0__4/PCOUT[47]
+                         net (fo=1, routed)           0.000    15.694    data_out0__4_n_106
+    DSP48_X2Y27          DSP48E1 (Prop_dsp48e1_PCIN[47]_PCOUT[47])
+                                                      1.219    16.913 r  data_out0__5/PCOUT[47]
+                         net (fo=1, routed)           0.000    16.913    data_out0__5_n_106
+    DSP48_X2Y28          DSP48E1 (Prop_dsp48e1_PCIN[47]_PCOUT[47])
+                                                      1.219    18.132 r  data_out0__6/PCOUT[47]
+                         net (fo=1, routed)           0.000    18.132    data_out0__6_n_106
+    DSP48_X2Y29          DSP48E1 (Prop_dsp48e1_PCIN[47]_PCOUT[47])
+                                                      1.219    19.351 r  data_out0__7/PCOUT[47]
+                         net (fo=1, routed)           0.050    19.401    data_out0__7_n_106
+    DSP48_X2Y30          DSP48E1 (Prop_dsp48e1_PCIN[47]_PCOUT[47])
+                                                      1.219    20.620 r  data_out0__8/PCOUT[47]
+                         net (fo=1, routed)           0.000    20.620    data_out0__8_n_106
+    DSP48_X2Y31          DSP48E1 (Prop_dsp48e1_PCIN[47]_PCOUT[47])
+                                                      1.219    21.839 r  data_out0__9/PCOUT[47]
+                         net (fo=1, routed)           0.000    21.839    data_out0__9_n_106
+    DSP48_X2Y32          DSP48E1 (Prop_dsp48e1_PCIN[47]_PCOUT[47])
+                                                      1.219    23.058 r  data_out0__10/PCOUT[47]
+                         net (fo=1, routed)           0.000    23.058    data_out0__10_n_106
+    DSP48_X2Y33          DSP48E1 (Prop_dsp48e1_PCIN[47]_PCOUT[47])
+                                                      1.219    24.277 r  data_out0__11/PCOUT[47]
+                         net (fo=1, routed)           0.000    24.277    data_out0__11_n_106
+    DSP48_X2Y34          DSP48E1 (Prop_dsp48e1_PCIN[47]_PCOUT[47])
+                                                      1.219    25.496 r  data_out0__12/PCOUT[47]
+                         net (fo=1, routed)           0.000    25.496    data_out0__12_n_106
+    DSP48_X2Y35          DSP48E1 (Prop_dsp48e1_PCIN[47]_P[20])
+                                                      1.077    26.573 r  data_out0__13/P[20]
+                         net (fo=1, routed)           0.579    27.152    data_out0__13_n_85
+    SLICE_X43Y91         LUT2 (Prop_lut2_I1_O)        0.043    27.195 r  data_out0__14_i_25/O
+                         net (fo=1, routed)           0.000    27.195    data_out0__14_i_25_n_0
+    SLICE_X43Y91         CARRY4 (Prop_carry4_S[0]_CO[3])
+                                                      0.259    27.454 r  data_out0__14_i_5/CO[3]
+                         net (fo=1, routed)           0.000    27.454    data_out0__14_i_5_n_0
+    SLICE_X43Y92         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.053    27.507 r  data_out0__14_i_4/CO[3]
+                         net (fo=1, routed)           0.000    27.507    data_out0__14_i_4_n_0
+    SLICE_X43Y93         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.053    27.560 r  data_out0__14_i_3/CO[3]
+                         net (fo=1, routed)           0.000    27.560    data_out0__14_i_3_n_0
+    SLICE_X43Y94         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.053    27.613 r  data_out0__14_i_2/CO[3]
+                         net (fo=1, routed)           0.000    27.613    data_out0__14_i_2_n_0
+    SLICE_X43Y95         CARRY4 (Prop_carry4_CI_O[0])
+                                                      0.111    27.724 r  data_out0__14_i_1/O[0]
+                         net (fo=12, routed)          0.497    28.221    data_out0__14_i_1_n_7
+    DSP48_X2Y36          DSP48E1 (Prop_dsp48e1_C[43]_PCOUT[47])
+                                                      1.513    29.734 r  data_out0__14/PCOUT[47]
+                         net (fo=1, routed)           0.000    29.734    data_out0__14_n_106
+    DSP48_X2Y37          DSP48E1 (Prop_dsp48e1_PCIN[47]_PCOUT[47])
+                                                      1.219    30.953 r  data_out0__15/PCOUT[47]
+                         net (fo=1, routed)           0.000    30.953    data_out0__15_n_106
+    DSP48_X2Y38          DSP48E1 (Prop_dsp48e1_PCIN[47]_PCOUT[47])
+                                                      1.219    32.172 r  data_out0__16/PCOUT[47]
+                         net (fo=1, routed)           0.000    32.172    data_out0__16_n_106
+    DSP48_X2Y39          DSP48E1 (Prop_dsp48e1_PCIN[47]_PCOUT[47])
+                                                      1.219    33.391 r  data_out0__17/PCOUT[47]
+                         net (fo=1, routed)           0.000    33.391    data_out0__17_n_106
+    DSP48_X2Y40          DSP48E1 (Prop_dsp48e1_PCIN[47]_PCOUT[47])
+                                                      1.219    34.610 r  data_out0__18/PCOUT[47]
+                         net (fo=1, routed)           0.000    34.610    data_out0__18_n_106
+    DSP48_X2Y41          DSP48E1 (Prop_dsp48e1_PCIN[47]_PCOUT[47])
+                                                      1.219    35.829 r  data_out0__19/PCOUT[47]
+                         net (fo=1, routed)           0.000    35.829    data_out0__19_n_106
+    DSP48_X2Y42          DSP48E1 (Prop_dsp48e1_PCIN[47]_PCOUT[47])
+                                                      1.219    37.048 r  data_out0__20/PCOUT[47]
+                         net (fo=1, routed)           0.000    37.048    data_out0__20_n_106
+    DSP48_X2Y43          DSP48E1 (Prop_dsp48e1_PCIN[47]_PCOUT[47])
+                                                      1.219    38.267 r  data_out0__21/PCOUT[47]
+                         net (fo=1, routed)           0.000    38.267    data_out0__21_n_106
+    DSP48_X2Y44          DSP48E1 (Prop_dsp48e1_PCIN[47]_PCOUT[47])
+                                                      1.219    39.486 r  data_out0__22/PCOUT[47]
+                         net (fo=1, routed)           0.000    39.486    data_out0__22_n_106
+    DSP48_X2Y45          DSP48E1 (Prop_dsp48e1_PCIN[47]_PCOUT[47])
+                                                      1.219    40.705 r  data_out0__23/PCOUT[47]
+                         net (fo=1, routed)           0.000    40.705    data_out0__23_n_106
+    DSP48_X2Y46          DSP48E1 (Prop_dsp48e1_PCIN[47]_PCOUT[47])
+                                                      1.219    41.924 r  data_out0__24/PCOUT[47]
+                         net (fo=1, routed)           0.000    41.924    data_out0__24_n_106
+    DSP48_X2Y47          DSP48E1 (Prop_dsp48e1_PCIN[47]_PCOUT[47])
+                                                      1.219    43.143 r  data_out0__25/PCOUT[47]
+                         net (fo=1, routed)           0.000    43.143    data_out0__25_n_106
+    DSP48_X2Y48          DSP48E1 (Prop_dsp48e1_PCIN[47]_PCOUT[47])
+                                                      1.219    44.362 r  data_out0__26/PCOUT[47]
+                         net (fo=1, routed)           0.000    44.362    data_out0__26_n_106
+    DSP48_X2Y49          DSP48E1 (Prop_dsp48e1_PCIN[47]_PCOUT[47])
+                                                      1.219    45.581 r  data_out0__27/PCOUT[47]
+                         net (fo=1, routed)           0.050    45.630    data_out0__27_n_106
+    DSP48_X2Y50          DSP48E1 (Prop_dsp48e1_PCIN[47]_PCOUT[47])
+                                                      1.219    46.849 r  data_out0__28/PCOUT[47]
+                         net (fo=1, routed)           0.000    46.849    data_out0__28_n_106
+    DSP48_X2Y51          DSP48E1 (Prop_dsp48e1_PCIN[47]_PCOUT[47])
+                                                      1.219    48.068 r  data_out0__29/PCOUT[47]
+                         net (fo=1, routed)           0.000    48.068    data_out0__29_n_106
+    DSP48_X2Y52          DSP48E1 (Prop_dsp48e1_PCIN[47]_PCOUT[47])
+                                                      1.219    49.287 r  data_out0__30/PCOUT[47]
+                         net (fo=1, routed)           0.000    49.287    data_out0__30_n_106
+    DSP48_X2Y53          DSP48E1 (Prop_dsp48e1_PCIN[47]_PCOUT[47])
+                                                      1.219    50.506 r  data_out0__31/PCOUT[47]
+                         net (fo=1, routed)           0.000    50.506    data_out0__31_n_106
+    DSP48_X2Y54          DSP48E1 (Prop_dsp48e1_PCIN[47]_PCOUT[47])
+                                                      1.219    51.725 r  data_out0__32/PCOUT[47]
+                         net (fo=1, routed)           0.000    51.725    data_out0__32_n_106
+    DSP48_X2Y55          DSP48E1 (Prop_dsp48e1_PCIN[47]_PCOUT[47])
+                                                      1.219    52.944 r  data_out0__33/PCOUT[47]
+                         net (fo=1, routed)           0.000    52.944    data_out0__33_n_106
+    DSP48_X2Y56          DSP48E1 (Prop_dsp48e1_PCIN[47]_PCOUT[47])
+                                                      1.219    54.163 r  data_out0__34/PCOUT[47]
+                         net (fo=1, routed)           0.000    54.163    data_out0__34_n_106
+    DSP48_X2Y57          DSP48E1 (Prop_dsp48e1_PCIN[47]_PCOUT[47])
+                                                      1.219    55.382 r  data_out0__35/PCOUT[47]
+                         net (fo=1, routed)           0.000    55.382    data_out0__35_n_106
+    DSP48_X2Y58          DSP48E1 (Prop_dsp48e1_PCIN[47]_PCOUT[47])
+                                                      1.219    56.601 r  data_out0__36/PCOUT[47]
+                         net (fo=1, routed)           0.000    56.601    data_out0__36_n_106
+    DSP48_X2Y59          DSP48E1 (Prop_dsp48e1_PCIN[47]_PCOUT[47])
+                                                      1.219    57.820 r  data_out0__37/PCOUT[47]
+                         net (fo=1, routed)           0.000    57.820    data_out0__37_n_106
+    DSP48_X2Y60          DSP48E1 (Prop_dsp48e1_PCIN[47]_PCOUT[47])
+                                                      1.219    59.039 r  data_out0__38/PCOUT[47]
+                         net (fo=1, routed)           0.000    59.039    data_out0__38_n_106
+    DSP48_X2Y61          DSP48E1 (Prop_dsp48e1_PCIN[47]_PCOUT[47])
+                                                      1.219    60.258 r  data_out0__39/PCOUT[47]
+                         net (fo=1, routed)           0.000    60.258    data_out0__39_n_106
+    DSP48_X2Y62          DSP48E1 (Prop_dsp48e1_PCIN[47]_PCOUT[47])
+                                                      1.219    61.477 r  data_out0__40/PCOUT[47]
+                         net (fo=1, routed)           0.000    61.477    data_out0__40_n_106
+    DSP48_X2Y63          DSP48E1 (Prop_dsp48e1_PCIN[47]_PCOUT[47])
+                                                      1.219    62.696 r  data_out0__41/PCOUT[47]
+                         net (fo=1, routed)           0.000    62.696    data_out0__41_n_106
+    DSP48_X2Y64          DSP48E1 (Prop_dsp48e1_PCIN[47]_PCOUT[47])
+                                                      1.219    63.915 r  data_out0__42/PCOUT[47]
+                         net (fo=1, routed)           0.000    63.915    data_out0__42_n_106
+    DSP48_X2Y65          DSP48E1 (Prop_dsp48e1_PCIN[47]_PCOUT[47])
+                                                      1.219    65.134 r  data_out0__43/PCOUT[47]
+                         net (fo=1, routed)           0.000    65.134    data_out0__43_n_106
+    DSP48_X2Y66          DSP48E1 (Prop_dsp48e1_PCIN[47]_PCOUT[47])
+                                                      1.219    66.353 r  data_out0__44/PCOUT[47]
+                         net (fo=1, routed)           0.000    66.353    data_out0__44_n_106
+    DSP48_X2Y67          DSP48E1 (Prop_dsp48e1_PCIN[47]_P[13])
+                                                      1.077    67.430 r  data_out0__45/P[13]
+                         net (fo=1, routed)           0.547    67.977    data_out0__45_n_92
+    SLICE_X39Y163        LUT2 (Prop_lut2_I1_O)        0.043    68.020 r  data_out0__46_i_32/O
+                         net (fo=1, routed)           0.000    68.020    data_out0__46_i_32_n_0
+    SLICE_X39Y163        CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.267    68.287 r  data_out0__46_i_7/CO[3]
+                         net (fo=1, routed)           0.000    68.287    data_out0__46_i_7_n_0
+    SLICE_X39Y164        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.053    68.340 r  data_out0__46_i_6/CO[3]
+                         net (fo=1, routed)           0.000    68.340    data_out0__46_i_6_n_0
+    SLICE_X39Y165        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.053    68.393 r  data_out0__46_i_5/CO[3]
+                         net (fo=1, routed)           0.000    68.393    data_out0__46_i_5_n_0
+    SLICE_X39Y166        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.053    68.446 r  data_out0__46_i_4/CO[3]
+                         net (fo=1, routed)           0.000    68.446    data_out0__46_i_4_n_0
+    SLICE_X39Y167        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.053    68.499 r  data_out0__46_i_3/CO[3]
+                         net (fo=1, routed)           0.000    68.499    data_out0__46_i_3_n_0
+    SLICE_X39Y168        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.053    68.552 r  data_out0__46_i_2/CO[3]
+                         net (fo=1, routed)           0.000    68.552    data_out0__46_i_2_n_0
+    SLICE_X39Y169        CARRY4 (Prop_carry4_CI_O[0])
+                                                      0.111    68.663 r  data_out0__46_i_1/O[0]
+                         net (fo=12, routed)          0.486    69.149    C[36]
+    DSP48_X1Y66          DSP48E1 (Prop_dsp48e1_C[43]_PCOUT[47])
+                                                      1.513    70.662 r  data_out0__46/PCOUT[47]
+                         net (fo=1, routed)           0.000    70.662    data_out0__46_n_106
+    DSP48_X1Y67          DSP48E1 (Prop_dsp48e1_PCIN[47]_PCOUT[47])
+                                                      1.219    71.881 r  data_out0__47/PCOUT[47]
+                         net (fo=1, routed)           0.000    71.881    data_out0__47_n_106
+    DSP48_X1Y68          DSP48E1 (Prop_dsp48e1_PCIN[47]_PCOUT[47])
+                                                      1.219    73.100 r  data_out0__48/PCOUT[47]
+                         net (fo=1, routed)           0.000    73.100    data_out0__48_n_106
+    DSP48_X1Y69          DSP48E1 (Prop_dsp48e1_PCIN[47]_PCOUT[47])
+                                                      1.219    74.319 r  data_out0__49/PCOUT[47]
+                         net (fo=1, routed)           0.050    74.368    data_out0__49_n_106
+    DSP48_X1Y70          DSP48E1 (Prop_dsp48e1_PCIN[47]_PCOUT[47])
+                                                      1.219    75.587 r  data_out0__50/PCOUT[47]
+                         net (fo=1, routed)           0.000    75.587    data_out0__50_n_106
+    DSP48_X1Y71          DSP48E1 (Prop_dsp48e1_PCIN[47]_PCOUT[47])
+                                                      1.219    76.806 r  data_out0__51/PCOUT[47]
+                         net (fo=1, routed)           0.000    76.806    data_out0__51_n_106
+    DSP48_X1Y72          DSP48E1 (Prop_dsp48e1_PCIN[47]_PCOUT[47])
+                                                      1.219    78.025 r  data_out0__52/PCOUT[47]
+                         net (fo=1, routed)           0.000    78.025    data_out0__52_n_106
+    DSP48_X1Y73          DSP48E1 (Prop_dsp48e1_PCIN[47]_PCOUT[47])
+                                                      1.219    79.244 r  data_out0__53/PCOUT[47]
+                         net (fo=1, routed)           0.000    79.244    data_out0__53_n_106
+    DSP48_X1Y74          DSP48E1 (Prop_dsp48e1_PCIN[47]_PCOUT[47])
+                                                      1.219    80.463 r  data_out0__54/PCOUT[47]
+                         net (fo=1, routed)           0.000    80.463    data_out0__54_n_106
+    DSP48_X1Y75          DSP48E1 (Prop_dsp48e1_PCIN[47]_PCOUT[47])
+                                                      1.219    81.682 r  data_out0__55/PCOUT[47]
+                         net (fo=1, routed)           0.000    81.682    data_out0__55_n_106
+    DSP48_X1Y76          DSP48E1 (Prop_dsp48e1_PCIN[47]_PCOUT[47])
+                                                      1.219    82.901 r  data_out0__56/PCOUT[47]
+                         net (fo=1, routed)           0.000    82.901    data_out0__56_n_106
+    DSP48_X1Y77          DSP48E1 (Prop_dsp48e1_PCIN[47]_PCOUT[47])
+                                                      1.219    84.120 r  data_out0__57/PCOUT[47]
+                         net (fo=1, routed)           0.000    84.120    data_out0__57_n_106
+    DSP48_X1Y78          DSP48E1 (Prop_dsp48e1_PCIN[47]_PCOUT[0])
+                                                      1.219    85.340 r  data_out0__58/PCOUT[0]
+                         net (fo=1, routed)           0.000    85.340    data_out0__58_n_153
+    DSP48_X1Y79          DSP48E1                                      r  data_out0__59/PCIN[0]
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)       10.000    10.000 r  <hidden>
+    AU28                                              0.000    10.000 r  clk
+                         net (fo=0)                   0.000    10.000    clk
+    AU28                 IBUF (Prop_ibuf_I_O)         0.521    10.521 r  clk_IBUF_inst/O
+                         net (fo=1, routed)           2.145    12.666    clk_IBUF
+    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.083    12.749 r  clk_IBUF_BUFG_inst/O
+                         net (fo=1028, routed)        1.490    14.239    clk_IBUF_BUFG
+    DSP48_X1Y79          DSP48E1                                      r  data_out0__59/CLK
+                         clock pessimism              0.258    14.497    <hidden>
+                         clock uncertainty           -0.035    14.462    <hidden>
+    DSP48_X1Y79          DSP48E1 (Setup_dsp48e1_CLK_PCIN[0])
+                                                     -0.995    13.467    data_out0__59
+  -------------------------------------------------------------------
+                         required time                         13.467    <hidden>
+                         arrival time                         -85.339    <hidden>
+  -------------------------------------------------------------------
+                         slack                                -71.872    <hidden>
+
+
+
+
+
+Min Delay Paths
+--------------------------------------------------------------------------------------
+Slack (MET) :             0.130ns  (arrival time - required time)
+  Source:                 shift_reg_reg[2][10]/C
+                            (rising edge-triggered cell FDCE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            shift_reg_reg[3][10]/D
+                            (rising edge-triggered cell FDCE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (clk rise@0.000ns - clk rise@0.000ns)
+  Data Path Delay:        0.203ns  (logic 0.100ns (49.192%)  route 0.103ns (50.808%))
+  Logic Levels:           0  
+  Clock Path Skew:        0.014ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    2.398ns
+    Source Clock Delay      (SCD):    1.931ns
+    Clock Pessimism Removal (CPR):    0.452ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  <hidden>
+    AU28                                              0.000     0.000 r  clk
+                         net (fo=0)                   0.000     0.000    clk
+    AU28                 IBUF (Prop_ibuf_I_O)         0.134     0.134 r  clk_IBUF_inst/O
+                         net (fo=1, routed)           1.067     1.201    clk_IBUF
+    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.026     1.227 r  clk_IBUF_BUFG_inst/O
+                         net (fo=1028, routed)        0.704     1.931    clk_IBUF_BUFG
+    SLICE_X35Y195        FDCE                                         r  shift_reg_reg[2][10]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X35Y195        FDCE (Prop_fdce_C_Q)         0.100     2.031 r  shift_reg_reg[2][10]/Q
+                         net (fo=2, routed)           0.103     2.135    shift_reg_reg[2][10]
+    SLICE_X34Y194        FDCE                                         r  shift_reg_reg[3][10]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)        0.000     0.000 r  <hidden>
+    AU28                                              0.000     0.000 r  clk
+                         net (fo=0)                   0.000     0.000    clk
+    AU28                 IBUF (Prop_ibuf_I_O)         0.301     0.301 r  clk_IBUF_inst/O
+                         net (fo=1, routed)           1.139     1.440    clk_IBUF
+    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.030     1.470 r  clk_IBUF_BUFG_inst/O
+                         net (fo=1028, routed)        0.928     2.398    clk_IBUF_BUFG
+    SLICE_X34Y194        FDCE                                         r  shift_reg_reg[3][10]/C
+                         clock pessimism             -0.452     1.945    <hidden>
+    SLICE_X34Y194        FDCE (Hold_fdce_C_D)         0.059     2.004    shift_reg_reg[3][10]
+  -------------------------------------------------------------------
+                         required time                         -2.004    <hidden>
+                         arrival time                           2.135    <hidden>
+  -------------------------------------------------------------------
+                         slack                                  0.130    <hidden>
+
+
+
+
+
+Pulse Width Checks
+--------------------------------------------------------------------------------------
+Clock Name:         clk
+Waveform(ns):       { 0.000 5.000 }
+Period(ns):         10.000
+Sources:            { clk }
+
+Check Type        Corner  Lib Pin      Reference Pin  Required(ns)  Actual(ns)  Slack(ns)  Location       Pin
+Min Period        n/a     DSP48E1/CLK  n/a            1.538         10.000      8.462      DSP48_X1Y79    data_out0__59/CLK
+Low Pulse Width   Slow    FDCE/C       n/a            0.400         5.000       4.600      SLICE_X34Y172  shift_reg_reg[12][8]/C
+High Pulse Width  Slow    FDCE/C       n/a            0.350         5.000       4.650      SLICE_X44Y195  data_out_OBUF[15]_inst_i_2/C
+
+
+
