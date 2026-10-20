@@ -125,7 +125,8 @@ def run_classification_metrics(dataset_path: str):
     """
     Trains a Timing Closure Classifier on vivado_real_dataset.csv
     predicting Timing_Met (1 if WNS >= 0 else 0) and prints standard
-    scikit-learn classification report (Precision, Recall, F1 Score).
+    scikit-learn classification reports (Precision, Recall, F1 Score)
+    for both the Training Set and the Testing Set.
     """
     if not os.path.exists(dataset_path):
         print(f"\n[!] Error: Dataset not found at '{os.path.abspath(dataset_path)}'\n")
@@ -164,9 +165,11 @@ def run_classification_metrics(dataset_path: str):
     )
 
     clf_pipeline.fit(X_train, y_train)
-    y_pred = clf_pipeline.predict(X_test)
+    y_train_pred = clf_pipeline.predict(X_train)
+    y_test_pred = clf_pipeline.predict(X_test)
 
-    acc = accuracy_score(y_test, y_pred)
+    train_acc = accuracy_score(y_train, y_train_pred)
+    test_acc = accuracy_score(y_test, y_test_pred)
 
     print("\n" + "=" * 75)
     print("      AI-ASSISTED FPGA TIMING CLOSURE CLASSIFIER EVALUATION REPORT       ")
@@ -176,14 +179,26 @@ def run_classification_metrics(dataset_path: str):
     print("    * Estimator             : RandomForestClassifier(n_estimators=100, random_state=42)")
     print(f"    * Dataset Size          : {len(df)} total physical Vivado implementations")
     print(f"    * Train / Test Split    : {len(X_train)} Train (80%) | {len(X_test)} Test (20%) [Stratified]")
-    print(f"    * Overall Test Accuracy : {acc * 100:.2f}%")
+    print(f"    * Training Set Accuracy : {train_acc * 100:.2f}%")
+    print(f"    * Testing Set Accuracy  : {test_acc * 100:.2f}%")
     print("-" * 75)
-    print("  STANDARD SCIKIT-LEARN CLASSIFICATION REPORT:")
+    print(f"  [1] TRAINING SET CLASSIFICATION REPORT (N = {len(X_train)} samples):")
+    print("---------------------------------------------------------------------------")
+    print(
+        classification_report(
+            y_train,
+            y_train_pred,
+            target_names=["Timing_Violated (0)", "Timing_Met (1)"],
+            digits=4,
+        )
+    )
+    print("-" * 75)
+    print(f"  [2] TESTING SET CLASSIFICATION REPORT (N = {len(X_test)} samples):")
     print("---------------------------------------------------------------------------")
     print(
         classification_report(
             y_test,
-            y_pred,
+            y_test_pred,
             target_names=["Timing_Violated (0)", "Timing_Met (1)"],
             digits=4,
         )
