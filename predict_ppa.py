@@ -1,109 +1,202 @@
 #!/usr/bin/env python3
 """
-CLI Tool: Fast Physics-Informed FPGA PPA & Timing Predictor for IoT FIR Filters
-================================================================================
-Loads the trained hybrid surrogate pipeline ('fir_rf_model.pkl') and performs
-real-time inference to predict complete post-implementation PPA metrics:
-1. Area        : Logic LUTs, Flip-Flops (FFs), DSP48E1 Slices
-2. Power       : Dynamic Switching Power (W & mW), Device Static Leakage, Total Power
-3. Performance : Critical Data Path Delay (ns), Worst Negative Slack (WNS ns),
-                 and Maximum Clock Frequency (Fmax MHz).
-
-Includes strict input validation and physical timing feasibility analysis.
+IoT Constraint-Driven FPGA DSE Recommendation Engine & Solver
+==============================================================
+Step 4 Recommendation Tool:
+- Input: User specifies physical IoT constraints (--filter, --max-luts, --max-power, --max-delay).
+- Search Engine: Evaluates the complete multi-parameter grid (Taps: 8-32, Bits: 8-16, Unroll: 1-4)
+  using the untouched hybrid surrogate regression pipeline ('fir_rf_model.pkl').
+- Optimization: Filters valid designs and selects the #1 Optimal Winner ranked by PPA Fitness.
+- Handoff: Pinpoints and hands off the exact synthesizable Verilog module from 'output_verilog/'.
+- Classification Metrics (--metrics): Evaluates Timing Closure Classification (Timing_Met: WNS >= 0)
+  displaying standard Precision, Recall, and F1-Score for academic documentation.
 """
 
 import os
 import sys
 import argparse
+import numpy as np
 import pandas as pd
 import joblib
 
-# Import custom transformer so joblib finds it in the expected module namespace
+# Import custom transformer so joblib resolves classes within the shared module namespace
 from model_utils import HardwarePhysicsTransformer
 
 DEFAULT_MODEL_PATH = "fir_rf_model.pkl"
-DEFAULT_CLOCK_NS = 10.000  # Default 10.0 ns = 100.0 MHz
+DEFAULT_DATASET_PATH = "vivado_real_dataset.csv"
+VERILOG_DIR = "output_verilog"
 DEVICE_STATIC_POWER_W = 0.3260  # Virtex-7 690T baseline static leakage
+DEFAULT_CLOCK_NS = 10.000       # Target clock period constraint (10.0 ns = 100.0 MHz)
 
 
 def parse_arguments():
-    """Parse user CLI arguments for FIR filter configuration and clock constraint."""
+    """Parse user CLI arguments for IoT constraints or classification metrics."""
     parser = argparse.ArgumentParser(
-        description="Predict FPGA PPA (Area, Power, Timing/Fmax) for IoT FIR Filter configurations.",
+        description="AI-Assisted IoT Constraint Solver & FPGA FIR Filter Recommendation Engine",
         formatter_class=argparse.RawTextHelpFormatter,
     )
+
+    # 1. IoT Constraint Inputs
     parser.add_argument(
-        "--type",
+        "--filter",
         type=lambda s: s.strip().upper(),
         choices=["LPF", "HPF", "BPF"],
-        required=True,
-        help="Filter frequency response type: LPF (Low-pass), HPF (High-pass), or BPF (Band-pass)",
+        default=None,
+        help="Optional filter type filter: LPF, HPF, or BPF (Default: Global search across ALL types)",
     )
     parser.add_argument(
-        "--taps",
-        type=int,
-        required=True,
-        help="Number of filter taps / filter order length (valid range: 2 to 1024)",
+        "--max-luts",
+        type=float,
+        help="Maximum allowed Logic LUTs budget (e.g., 200, 500, 1000)",
     )
     parser.add_argument(
-        "--bits",
-        type=int,
-        required=True,
-        help="Data & coefficient bit-width (valid range: 2 to 64)",
+        "--max-power",
+        type=float,
+        help="Maximum allowed Total On-Chip Power budget in milliwatts (mW) (e.g., 345, 360, 380)",
     )
     parser.add_argument(
-        "--unroll",
-        type=int,
-        required=True,
-        help="Hardware loop unroll factor / parallel MAC engines (valid range: 1 to taps)",
+        "--max-delay",
+        type=float,
+        help="Maximum allowed critical path delay in nanoseconds (ns) (e.g., 8.0, 15.0, 25.0)",
     )
     parser.add_argument(
         "--clock-ns",
         type=float,
         default=DEFAULT_CLOCK_NS,
-        help=f"Target clock period constraint in nanoseconds (default: {DEFAULT_CLOCK_NS} ns = {1000.0/DEFAULT_CLOCK_NS:.1f} MHz)",
+        help=f"Target clock period constraint in nanoseconds (default: {DEFAULT_CLOCK_NS:.1f} ns = {1000.0/DEFAULT_CLOCK_NS:.1f} MHz)",
     )
     parser.add_argument(
         "--model",
         type=str,
         default=DEFAULT_MODEL_PATH,
-        help=f"Path to serialized trained model pipeline (default: '{DEFAULT_MODEL_PATH}')",
+        help=f"Path to serialized regression model pipeline (default: '{DEFAULT_MODEL_PATH}')",
     )
+    parser.add_argument(
+        "--dataset",
+        type=str,
+        default=DEFAULT_DATASET_PATH,
+        help=f"Path to dataset CSV for classification evaluation (default: '{DEFAULT_DATASET_PATH}')",
+    )
+    parser.add_argument(
+        "--metrics",
+        action="store_true",
+        help="Hidden flag: Train Timing Closure Classifier and display Precision, Recall, and F1 scores",
+    )
+
     args = parser.parse_args()
 
-    # 1. Strict Input Guardrails
-    if args.taps < 2 or args.taps > 1024:
-        print(f"\n[!] Input Error: --taps must be between 2 and 1024 (received: {args.taps}).\n")
+    # If --metrics is requested, skip constraint input validation
+    if args.metrics:
+        return args
+
+    # Otherwise validate required IoT constraint inputs (global search: filter is optional)
+    missing = []
+    if args.max_luts is None:
+        missing.append("--max-luts (e.g., --max-luts 300)")
+    if args.max_power is None:
+        missing.append("--max-power (e.g., --max-power 360)")
+    if args.max_delay is None:
+        missing.append("--max-delay (e.g., --max-delay 15.0)")
+
+    if missing:
+        print("\n[!] Input Error: Missing required IoT constraints.")
+        print("    Please specify the physical limits:")
+        for m in missing:
+            print(f"      * {m}")
+        print("\n    Example: python predict_ppa.py --max-luts 300 --max-power 360 --max-delay 15.0")
+        print("    Or run with '--metrics' to view classification performance.\n")
         sys.exit(1)
 
-    if args.bits < 2 or args.bits > 64:
-        print(f"\n[!] Input Error: --bits must be between 2 and 64 (received: {args.bits}).\n")
+    # Sanity bounds check
+    if args.max_luts <= 0:
+        print(f"\n[!] Input Error: --max-luts must be positive (received: {args.max_luts}).\n")
         sys.exit(1)
-
-    if args.unroll < 1:
-        print(f"\n[!] Input Error: --unroll must be >= 1 (received: {args.unroll}).\n")
+    if args.max_power <= 0:
+        print(f"\n[!] Input Error: --max-power must be positive (received: {args.max_power}).\n")
         sys.exit(1)
-
-    if args.unroll > args.taps:
-        print(
-            f"\n[!] Architectural Error: Unroll_Factor (--unroll {args.unroll}) cannot exceed "
-            f"Tap Count (--taps {args.taps}). An FIR filter cannot allocate more parallel MAC "
-            f"engines than total filter coefficients.\n"
-        )
-        sys.exit(1)
-
-    if args.clock_ns <= 0.0:
-        print(f"\n[!] Input Error: --clock-ns must be strictly positive (received: {args.clock_ns}).\n")
+    if args.max_delay <= 0:
+        print(f"\n[!] Input Error: --max-delay must be positive (received: {args.max_delay}).\n")
         sys.exit(1)
 
     return args
 
 
-def load_model(model_path: str):
-    """Load the trained scikit-learn Pipeline from disk."""
+def run_classification_metrics(dataset_path: str):
+    """
+    Trains a Timing Closure Classifier on vivado_real_dataset.csv
+    predicting Timing_Met (1 if WNS >= 0 else 0) and prints standard
+    scikit-learn classification report (Precision, Recall, F1 Score).
+    """
+    if not os.path.exists(dataset_path):
+        print(f"\n[!] Error: Dataset not found at '{os.path.abspath(dataset_path)}'\n")
+        sys.exit(1)
+
+    from sklearn.ensemble import RandomForestClassifier
+    from sklearn.model_selection import train_test_split
+    from sklearn.preprocessing import OneHotEncoder
+    from sklearn.compose import ColumnTransformer
+    from sklearn.pipeline import Pipeline
+    from sklearn.metrics import classification_report, accuracy_score
+
+    df = pd.read_csv(dataset_path)
+
+    # Target: 1 if design meets the 100 MHz clock constraint (WNS >= 0), 0 if violated
+    y = (df["WNS_ns"] >= 0).astype(int)
+    X = df[["Filter_Type", "Taps", "Bit_Width", "Unroll_Factor"]]
+
+    # Preprocessing
+    preprocessor = ColumnTransformer(
+        [
+            ("cat", OneHotEncoder(sparse_output=False, handle_unknown="ignore"), ["Filter_Type"]),
+            ("num", "passthrough", ["Taps", "Bit_Width", "Unroll_Factor"]),
+        ]
+    )
+
+    clf_pipeline = Pipeline(
+        [
+            ("prep", preprocessor),
+            ("rf", RandomForestClassifier(n_estimators=100, random_state=42)),
+        ]
+    )
+
+    X_train, X_test, y_train, y_test = train_test_split(
+        X, y, test_size=0.20, random_state=42, stratify=y
+    )
+
+    clf_pipeline.fit(X_train, y_train)
+    y_pred = clf_pipeline.predict(X_test)
+
+    acc = accuracy_score(y_test, y_pred)
+
+    print("\n" + "=" * 75)
+    print("      AI-ASSISTED FPGA TIMING CLOSURE CLASSIFIER EVALUATION REPORT       ")
+    print("===========================================================================")
+    print("  MODEL METADATA & EXPERIMENT SETUP:")
+    print("    * Classification Target : Timing_Met (1 = Timing Met [WNS >= 0], 0 = Violated [WNS < 0])")
+    print("    * Estimator             : RandomForestClassifier(n_estimators=100, random_state=42)")
+    print(f"    * Dataset Size          : {len(df)} total physical Vivado implementations")
+    print(f"    * Train / Test Split    : {len(X_train)} Train (80%) | {len(X_test)} Test (20%) [Stratified]")
+    print(f"    * Overall Test Accuracy : {acc * 100:.2f}%")
+    print("-" * 75)
+    print("  STANDARD SCIKIT-LEARN CLASSIFICATION REPORT:")
+    print("---------------------------------------------------------------------------")
+    print(
+        classification_report(
+            y_test,
+            y_pred,
+            target_names=["Timing_Violated (0)", "Timing_Met (1)"],
+            digits=4,
+        )
+    )
+    print("===========================================================================\n")
+    sys.exit(0)
+
+
+def load_regression_model(model_path: str):
+    """Load the trained scikit-learn hybrid regression Pipeline from disk."""
     if not os.path.exists(model_path):
-        print(f"\n[!] Error: Model file not found at '{os.path.abspath(model_path)}'")
-        print("    Please run 'python train_model.py' first to train and generate the model.\n")
+        print(f"\n[!] Error: Regression model file not found at '{os.path.abspath(model_path)}'")
+        print("    Please run 'python train_model.py' to generate 'fir_rf_model.pkl'.\n")
         sys.exit(1)
 
     try:
@@ -114,91 +207,208 @@ def load_model(model_path: str):
         sys.exit(1)
 
 
+def solve_iot_constraints(args, pipeline):
+    """
+    Evaluates parameter configurations across all filter types (LPF, HPF, BPF) or the requested filter,
+    filters by user physical constraints, ranks by PPA Fitness, and selects the winning design.
+    """
+    # 1. Determine search space: global across all 3 filter types or scoped to a specific filter
+    if args.filter:
+        filter_types = [args.filter]
+        search_scope_str = f"Specific Filter ({args.filter})"
+    else:
+        filter_types = ["LPF", "HPF", "BPF"]
+        search_scope_str = "Global Search (LPF, HPF, BPF)"
+
+    taps_list = [8, 16, 24, 32]
+    bits_list = [8, 12, 16]
+    unroll_list = [1, 2, 3, 4]
+
+    candidates = []
+    for ftype in filter_types:
+        for t in taps_list:
+            for b in bits_list:
+                for u in unroll_list:
+                    candidates.append(
+                        {
+                            "Filter_Type": ftype,
+                            "Taps": t,
+                            "Bit_Width": b,
+                            "Unroll_Factor": u,
+                        }
+                    )
+
+    cand_df = pd.DataFrame(candidates)
+    total_evaluated = len(cand_df)
+
+    # 2. Batch predict PPA using untouched hybrid regression model
+    raw_preds = pipeline.predict(cand_df)
+
+    # Physical clamping and derived metrics
+    pred_luts = np.maximum(5.0, raw_preds[:, 0])
+    pred_ffs = np.maximum(8.0, raw_preds[:, 1])
+    bits_arr = cand_df["Bit_Width"].values
+    pred_dsps = np.where(bits_arr <= 8, 0.0, np.maximum(0.0, raw_preds[:, 2]))
+    pred_dyn_p = np.maximum(0.001, raw_preds[:, 3])
+    pred_total_p_w = DEVICE_STATIC_POWER_W + pred_dyn_p
+    pred_total_p_mw = pred_total_p_w * 1000.0
+
+    pred_delay = np.maximum(1.50, raw_preds[:, 5])
+    target_clock_ns = args.clock_ns
+    target_freq_mhz = 1000.0 / target_clock_ns
+    pred_wns = np.round(target_clock_ns - pred_delay, 3)
+    pred_fmax = np.round(1000.0 / pred_delay, 2)
+
+    cand_df["LUTs"] = pred_luts
+    cand_df["FFs"] = pred_ffs
+    cand_df["DSPs"] = pred_dsps
+    cand_df["Dyn_Power_mW"] = pred_dyn_p * 1000.0
+    cand_df["Total_Power_W"] = pred_total_p_w
+    cand_df["Total_Power_mW"] = pred_total_p_mw
+    cand_df["Delay_ns"] = pred_delay
+    cand_df["WNS_ns"] = pred_wns
+    cand_df["Fmax_MHz"] = pred_fmax
+    cand_df["Design_Name"] = [
+        f"FIR_{r.Filter_Type}_{int(r.Taps)}T_{int(r.Bit_Width)}B_U{int(r.Unroll_Factor)}"
+        for _, r in cand_df.iterrows()
+    ]
+
+    # 3. Filter candidates by user constraints
+    valid_mask = (
+        (cand_df["LUTs"] <= args.max_luts)
+        & (cand_df["Total_Power_mW"] <= args.max_power)
+        & (cand_df["Delay_ns"] <= args.max_delay)
+    )
+    valid_df = cand_df[valid_mask].copy()
+
+    # 4. Handle Case: No design met all constraints
+    if valid_df.empty:
+        # Identify the closest candidate (minimal normalized violation)
+        lut_violation = np.maximum(0.0, (cand_df["LUTs"] - args.max_luts) / args.max_luts)
+        pwr_violation = np.maximum(0.0, (cand_df["Total_Power_mW"] - args.max_power) / args.max_power)
+        dly_violation = np.maximum(0.0, (cand_df["Delay_ns"] - args.max_delay) / args.max_delay)
+        total_deficit = lut_violation + pwr_violation + dly_violation
+        cand_df["Deficit"] = total_deficit
+        closest = cand_df.sort_values(by="Deficit").iloc[0]
+
+        print("\n" + "=" * 75)
+        print("          AI-ASSISTED FPGA FIR FILTER CONSTRAINT SOLVER REPORT           ")
+        print("===========================================================================")
+        print("  [USER CONSTRAINTS]:")
+        print(f"      - Search Scope          : {search_scope_str}")
+        print(f"      - Max Logic LUTs Budget : {args.max_luts:.1f} LUTs")
+        print(f"      - Max Power Dissipation : {args.max_power:.1f} mW")
+        print(f"      - Max Critical Delay    : {args.max_delay:.2f} ns (Min Freq: {1000.0/args.max_delay:.1f} MHz)")
+        print("-" * 75)
+        print("  [!] NO VALID DESIGN MEETS ALL CONSTRAINTS CONCURRENTLY!")
+        print(f"      Total Evaluated   : {total_evaluated} candidate designs")
+        print(f"      Closest Candidate : {closest['Design_Name']}")
+        print(f"      Candidate Metrics : LUTs = {closest['LUTs']:.1f}, Power = {closest['Total_Power_mW']:.1f} mW, Delay = {closest['Delay_ns']:.2f} ns")
+        print("      Bottlenecks:")
+        if closest["LUTs"] > args.max_luts:
+            print(f"        * Exceeded LUTs by {closest['LUTs'] - args.max_luts:.1f} LUTs")
+        if closest["Total_Power_mW"] > args.max_power:
+            print(f"        * Exceeded Power by {closest['Total_Power_mW'] - args.max_power:.1f} mW")
+        if closest["Delay_ns"] > args.max_delay:
+            print(f"        * Exceeded Delay by {closest['Delay_ns'] - args.max_delay:.2f} ns")
+        print("\n      Recommendation: Relax the bottleneck constraint above to find valid configurations.")
+        print("===========================================================================\n")
+        sys.exit(0)
+
+    # 5. Rank surviving candidates by Multi-Objective PPA & Capability Fitness Score
+    # A. Dynamic Power Margin (evaluates margin against active switching budget, ignoring constant static leakage)
+    static_p_mw = DEVICE_STATIC_POWER_W * 1000.0
+    dyn_budget = max(5.0, args.max_power - static_p_mw)
+    pwr_margin = np.clip((dyn_budget - valid_df["Dyn_Power_mW"]) / dyn_budget, 0.0, 1.0)
+
+    # B. Area & Timing Margins
+    lut_margin = (args.max_luts - valid_df["LUTs"]) / args.max_luts
+    dly_margin = (args.max_delay - valid_df["Delay_ns"]) / args.max_delay
+    ppa_margin = 0.40 * pwr_margin + 0.35 * lut_margin + 0.25 * dly_margin
+
+    # C. DSP Capability Bonus (rewards higher tap order, precision, and throughput when budgets permit)
+    cap_score = (
+        0.50 * (valid_df["Taps"] / 32.0)
+        + 0.30 * (valid_df["Bit_Width"] / 16.0)
+        + 0.20 * (valid_df["Unroll_Factor"] / 4.0)
+    )
+
+    # Composite Balanced Fitness Score (60% PPA Safety Margin + 40% DSP Quality/Precision)
+    valid_df["Fitness_Score"] = np.round((0.60 * ppa_margin + 0.40 * cap_score) * 100.0, 1)
+
+    # Sort descending by Fitness
+    ranked_df = valid_df.sort_values(by="Fitness_Score", ascending=False).reset_index(drop=True)
+    winner = ranked_df.iloc[0]
+
+    # Discrete Silicon Hardware Allocations (rounded to physical FPGA slices)
+    alloc_luts = int(round(winner["LUTs"]))
+    alloc_ffs = int(round(winner["FFs"]))
+    alloc_dsps = int(round(winner["DSPs"]))
+
+    # Check synthesizable Verilog file existence on disk
+    v_filename = f"{winner['Design_Name']}.v"
+    v_filepath = os.path.join(VERILOG_DIR, v_filename)
+    v_exists = os.path.exists(v_filepath)
+
+    # 6. Display Clean, Professional ASCII Report
+    print("\n" + "=" * 75)
+    print("          AI-ASSISTED FPGA FIR FILTER CONSTRAINT SOLVER REPORT           ")
+    print("===========================================================================")
+    print("  [USER CONSTRAINTS]:")
+    print(f"      - Search Scope           : {search_scope_str}")
+    print(f"      - Max Allowed Logic LUTs : {args.max_luts:.1f} LUTs")
+    print(f"      - Max Allowed Total Power: {args.max_power:.1f} mW")
+    print(f"      - Max Allowed Delay      : {args.max_delay:.2f} ns (Min Freq: {1000.0/args.max_delay:.1f} MHz)")
+    print(f"      - Target Clock Constraint: {target_clock_ns:.3f} ns ({target_freq_mhz:.1f} MHz)")
+    print("-" * 75)
+    print("  [WINNING DESIGN FOUND]:")
+    print(f"      * Target Module          : {winner['Design_Name']}")
+    print(f"      * Recommended Filter Type: {winner['Filter_Type']}")
+    print(f"      * Filter Architecture   : {int(winner['Taps'])} Taps | {int(winner['Bit_Width'])}-bit signed | Unroll Factor {int(winner['Unroll_Factor'])}")
+    print(f"      * Optimization Rank      : Rank #1 (Out of {len(ranked_df)} valid designs from {total_evaluated} evaluated)")
+    print(f"      * PPA Fitness Score      : {winner['Fitness_Score']:.1f} / 100  (Balanced Efficiency & Precision)")
+    print("-" * 75)
+    print("  [PREDICTED METRICS]:")
+    print(f"      * Logic LUTs Utilization : {alloc_luts:8d} LUTs   (est. {winner['LUTs']:.1f} | Budget: {args.max_luts:.1f} LUTs)")
+    print(f"      * Registers (Flip-Flops) : {alloc_ffs:8d} FFs    (est. {winner['FFs']:.1f})")
+    print(f"      * DSP48E1 Hard Slices    : {alloc_dsps:8d} DSPs   (est. {winner['DSPs']:.1f})")
+    print(f"      * Dynamic Switching Power: {winner['Dyn_Power_mW']:8.2f} mW")
+    print(f"      * Total On-Chip Power    : {winner['Total_Power_mW']:8.2f} mW  ({winner['Total_Power_W']:.4f} W)")
+    print(f"      * Critical Path Delay    : {winner['Delay_ns']:8.3f} ns   (Budget: {args.max_delay:.2f} ns | Margin: +{args.max_delay - winner['Delay_ns']:.3f} ns)")
+    print(f"      * Worst Slack (WNS)      : {winner['WNS_ns']:+8.3f} ns   (@ {target_clock_ns:.1f} ns board clock)")
+    print(f"      * Max Clock Frequency    : {winner['Fmax_MHz']:8.2f} MHz")
+
+    if winner["WNS_ns"] >= 0.0:
+        print(f"\n      [+] TIMING STATUS: MET (Design passes timing with +{winner['WNS_ns']:.3f} ns slack)")
+    else:
+        print(f"\n      [!] TIMING STATUS: VIOLATED (Critical delay exceeds {target_clock_ns:.1f} ns by {abs(winner['WNS_ns']):.3f} ns)")
+        print(f"          Safe operating frequency is up to {winner['Fmax_MHz']:.2f} MHz.")
+
+    print("-" * 75)
+    print("  [VERILOG HANDOFF]:")
+    if v_exists:
+        rel_path = os.path.relpath(v_filepath)
+        print(f"      SUCCESS: Optimal Verilog file '{v_filename}' is ready for FPGA synthesis.")
+        print(f"      Source Path: {rel_path} (Verified on disk)")
+    else:
+        print(f"      SUCCESS: Optimal Verilog module '{winner['Design_Name']}' identified.")
+        print(f"      Source File: {v_filename} (Ready to generate/synthesize)")
+
+    print("===========================================================================\n")
+
+
 def main():
     args = parse_arguments()
 
-    # 1. Load trained ML pipeline
-    pipeline = load_model(args.model)
+    # 1. Handle hidden classification metrics flag
+    if args.metrics:
+        run_classification_metrics(args.dataset)
 
-    # 2. Format input parameters into single-row DataFrame
-    input_df = pd.DataFrame(
-        [
-            {
-                "Filter_Type": args.type,
-                "Taps": args.taps,
-                "Bit_Width": args.bits,
-                "Unroll_Factor": args.unroll,
-            }
-        ]
-    )
+    # 2. Load untouched regression model
+    pipeline = load_regression_model(args.model)
 
-    # 3. Predict Core PPA Targets
-    # Predictions: [LUTs, FFs, DSPs, Dynamic_Power_W, Total_Power_W, Data_Path_Delay_ns]
-    raw_pred = pipeline.predict(input_df)[0]
-
-    # Post-processing & physical clamping
-    pred_luts = max(5.0, raw_pred[0])
-    pred_ffs = max(8.0, raw_pred[1])
-    pred_dsps = 0.0 if args.bits <= 8 else max(0.0, raw_pred[2])
-    pred_dyn_p = max(0.001, raw_pred[3])
-    pred_static_p = DEVICE_STATIC_POWER_W
-    pred_total_p = pred_static_p + pred_dyn_p
-
-    # Performance / Timing metrics
-    pred_delay = max(1.50, raw_pred[5])
-    target_clock_ns = args.clock_ns
-    target_freq_mhz = 1000.0 / target_clock_ns
-    pred_wns = round(target_clock_ns - pred_delay, 3)
-    pred_fmax = round(1000.0 / pred_delay, 2)
-
-    # 4. Display clean, formatted terminal output
-    print("\n" + "=" * 75)
-    print("       AI-ASSISTED FPGA FIR FILTER COMPLETE PPA & TIMING REPORT           ")
-    print("===========================================================================")
-    print("  [1] HARDWARE ARCHITECTURAL CONFIGURATION:")
-    print(f"      - Filter Type        : {args.type}")
-    print(f"      - Tap Count          : {args.taps} taps")
-    print(f"      - Word Length        : {args.bits}-bit signed")
-    print(f"      - Unroll Factor      : {args.unroll} parallel MAC engine(s)")
-    print(f"      - Target Clock Spec  : {target_clock_ns:.3f} ns ({target_freq_mhz:.1f} MHz)")
-    print("-" * 75)
-    print("  [2] PREDICTED AREA (HARDWARE UTILIZATION):")
-    print(f"      * Logic LUTs         : {pred_luts:8.1f}  (est. ~{round(pred_luts)} LUTs)")
-    print(f"      * Registers (FF)     : {pred_ffs:8.1f}  (est. ~{round(pred_ffs)} FFs)")
-    print(f"      * DSP48E1 Slices     : {pred_dsps:8.1f}  (est. ~{round(pred_dsps)} DSPs)")
-    print("-" * 75)
-    print("  [3] PREDICTED POWER DISSIPATION:")
-    print(f"      * Dynamic Switching  : {pred_dyn_p*1000:8.2f} mW  ({pred_dyn_p:8.4f} W)")
-    print(f"      * Device Static Leak : {pred_static_p*1000:8.2f} mW  ({pred_static_p:8.4f} W)")
-    print(f"      * Total On-Chip Power: {pred_total_p*1000:8.2f} mW  ({pred_total_p:8.4f} W)")
-    print("-" * 75)
-    print("  [4] PREDICTED PERFORMANCE & TIMING CLOSURE:")
-    print(f"      * Critical Path Delay: {pred_delay:8.3f} ns")
-    print(f"      * Worst Slack (WNS)  : {pred_wns:+8.3f} ns")
-    print(f"      * Max Frequency (Fmax): {pred_fmax:8.2f} MHz")
-
-    if pred_wns >= 0.0:
-        print(f"\n  [+] TIMING STATUS: MET (Design passes timing with +{pred_wns:.3f} ns slack)")
-    else:
-        slack_deficit = abs(pred_wns)
-        print(f"\n  [!] TIMING STATUS: VIOLATION DETECTED!")
-        print(f"      Critical path delay ({pred_delay:.3f} ns) exceeds target clock ({target_clock_ns:.3f} ns) by {slack_deficit:.3f} ns.")
-        print(f"      Circuit will fail at {target_freq_mhz:.1f} MHz. Maximum safe operating frequency is {pred_fmax:.2f} MHz.")
-        print(f"      Recommendation: Insert pipeline registers in adder tree or specify --clock-ns {pred_delay:.3f}")
-
-    print("-" * 75)
-    print("  [5] ARCHITECTURAL SILICON INSIGHTS:")
-    if args.bits <= 8:
-        print("      * Multiplier Regime  : Distributed Fabric LUTs (0 DSPs inferred by Vivado).")
-    else:
-        print(f"      * Multiplier Regime  : Dedicated DSP48E1 hard slices ({round(pred_dsps)} inferred).")
-
-    if args.taps >= 16 and args.type in ["HPF", "BPF"] and args.bits >= 12:
-        print("      * Cascade Feature    : Active PCIN->PCOUT cascade chain absorbing adder tree into DSPs.")
-    elif args.type == "HPF" and args.taps == 8 and args.bits >= 12:
-        print("      * Coefficient Quirk  : Small coefficients (+3, -3) mapped to shift-add LUTs before cascade.")
-
-    print("===========================================================================\n")
+    # 3. Execute constraint-driven search and handoff
+    solve_iot_constraints(args, pipeline)
 
 
 if __name__ == "__main__":
