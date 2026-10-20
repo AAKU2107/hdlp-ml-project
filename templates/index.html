@@ -3,27 +3,26 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>AuraFPGA - AI-Assisted FIR Filter Architecture Recommendation Studio</title>
-  <meta name="description" content="AI-driven constraint solver and Design Space Exploration (DSE) recommendation engine for FPGA IoT FIR filter synthesis on Xilinx Virtex-7.">
+  <title>AuraFPGA - AI-Assisted FIR Architecture Recommendation Studio</title>
+  <meta name="description" content="Minimal, aesthetic AI-powered FPGA Design Space Exploration engine for IoT FIR filters.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg-dark: #070a13;
-      --bg-card: rgba(15, 23, 42, 0.72);
-      --bg-card-hover: rgba(30, 41, 59, 0.85);
-      --border-card: rgba(255, 255, 255, 0.08);
-      --border-accent: rgba(6, 182, 212, 0.35);
+      --bg-dark: #080c16;
+      --bg-card: rgba(15, 23, 42, 0.65);
+      --bg-card-hover: rgba(30, 41, 59, 0.75);
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --border-focus: rgba(6, 182, 212, 0.5);
       --cyan: #06b6d4;
       --cyan-glow: rgba(6, 182, 212, 0.25);
       --blue: #3b82f6;
       --violet: #8b5cf6;
-      --purple: #a855f7;
+      --violet-glow: rgba(139, 92, 246, 0.25);
       --emerald: #10b981;
       --emerald-glow: rgba(16, 185, 129, 0.25);
       --amber: #f59e0b;
-      --amber-glow: rgba(245, 158, 11, 0.25);
       --rose: #f43f5e;
       --text-main: #f8fafc;
       --text-muted: #94a3b8;
@@ -32,9 +31,9 @@
       --font-mono: 'JetBrains Mono', monospace;
       --radius-sm: 8px;
       --radius-md: 14px;
-      --radius-lg: 20px;
+      --radius-lg: 24px;
       --radius-full: 9999px;
-      --transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+      --transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
     * {
@@ -46,81 +45,74 @@
     body {
       background-color: var(--bg-dark);
       background-image: 
-        radial-gradient(circle at 15% 15%, rgba(139, 92, 246, 0.12) 0%, transparent 40%),
-        radial-gradient(circle at 85% 20%, rgba(6, 182, 212, 0.12) 0%, transparent 40%),
-        radial-gradient(circle at 50% 85%, rgba(59, 130, 246, 0.08) 0%, transparent 50%);
+        radial-gradient(circle at 20% 10%, rgba(6, 182, 212, 0.08) 0%, transparent 45%),
+        radial-gradient(circle at 80% 20%, rgba(139, 92, 246, 0.09) 0%, transparent 50%),
+        radial-gradient(circle at 50% 90%, rgba(59, 130, 246, 0.06) 0%, transparent 50%);
       color: var(--text-main);
       font-family: var(--font-main);
       min-height: 100vh;
       overflow-x: hidden;
-      line-height: 1.5;
+      display: flex;
+      flex-direction: column;
+      position: relative;
     }
 
-    /* Scrollbar */
+    /* Scrollbars */
     ::-webkit-scrollbar {
-      width: 8px;
-      height: 8px;
-    }
-    ::-webkit-scrollbar-track {
-      background: rgba(15, 23, 42, 0.6);
+      width: 6px;
+      height: 6px;
     }
     ::-webkit-scrollbar-thumb {
       background: rgba(148, 163, 184, 0.2);
       border-radius: var(--radius-full);
     }
     ::-webkit-scrollbar-thumb:hover {
-      background: rgba(6, 182, 212, 0.4);
+      background: var(--cyan);
     }
 
-    /* Container */
-    .app-container {
-      max-width: 1560px;
-      margin: 0 auto;
-      padding: 24px 28px;
-      display: flex;
-      flex-direction: column;
-      gap: 24px;
-    }
-
-    /* Top Navigation Header */
-    header.app-header {
+    /* Top Navigation Bar */
+    nav.app-navbar {
+      height: 72px;
+      padding: 0 36px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 16px 24px;
-      background: var(--bg-card);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border: 1px solid var(--border-card);
-      border-radius: var(--radius-lg);
-      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.35);
+      background: rgba(8, 12, 22, 0.8);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border-subtle);
+      position: sticky;
+      top: 0;
+      z-index: 100;
     }
 
-    .brand-group {
+    .brand-link {
       display: flex;
       align-items: center;
-      gap: 16px;
+      gap: 12px;
+      text-decoration: none;
+      cursor: pointer;
     }
 
-    .brand-icon {
-      width: 48px;
-      height: 48px;
-      border-radius: var(--radius-md);
+    .brand-logo-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: var(--radius-sm);
       background: linear-gradient(135deg, var(--cyan), var(--violet));
       display: flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 0 20px var(--cyan-glow);
+      box-shadow: 0 0 16px var(--cyan-glow);
     }
 
-    .brand-icon svg {
-      width: 26px;
-      height: 26px;
+    .brand-logo-icon svg {
+      width: 22px;
+      height: 22px;
       fill: #ffffff;
     }
 
-    .brand-title h1 {
-      font-size: 1.45rem;
+    .brand-text h1 {
+      font-size: 1.25rem;
       font-weight: 700;
       letter-spacing: -0.02em;
       background: linear-gradient(100deg, #ffffff 40%, var(--cyan) 100%);
@@ -128,265 +120,216 @@
       -webkit-text-fill-color: transparent;
     }
 
-    .brand-title p {
-      font-size: 0.82rem;
-      color: var(--text-muted);
-      font-weight: 400;
-    }
-
-    .header-badges {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .chip-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 6px 14px;
-      background: rgba(30, 41, 59, 0.7);
-      border: 1px solid var(--border-card);
-      border-radius: var(--radius-full);
-      font-size: 0.8rem;
-      font-family: var(--font-mono);
-      color: var(--text-muted);
-    }
-
-    .chip-badge .pulse-dot {
-      width: 8px;
-      height: 8px;
-      background: var(--emerald);
-      border-radius: 50%;
-      box-shadow: 0 0 10px var(--emerald);
-      animation: pulse 2s infinite;
-    }
-
-    @keyframes pulse {
-      0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.4; transform: scale(0.85); }
-    }
-
-    .btn-secondary {
-      background: rgba(139, 92, 246, 0.15);
-      border: 1px solid rgba(139, 92, 246, 0.35);
-      color: #c4b5fd;
-      padding: 8px 18px;
-      border-radius: var(--radius-full);
-      font-size: 0.85rem;
-      font-weight: 600;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      transition: var(--transition);
-      font-family: var(--font-main);
-    }
-
-    .btn-secondary:hover {
-      background: rgba(139, 92, 246, 0.28);
-      border-color: rgba(139, 92, 246, 0.6);
-      color: #ffffff;
-      box-shadow: 0 0 16px rgba(139, 92, 246, 0.3);
-      transform: translateY(-1px);
-    }
-
-    /* Studio Grid Layout */
-    .studio-layout {
-      display: grid;
-      grid-template-columns: 460px 1fr;
-      gap: 24px;
-      align-items: start;
-    }
-
-    @media (max-width: 1100px) {
-      .studio-layout {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    /* Glass Cards */
-    .glass-card {
-      background: var(--bg-card);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border: 1px solid var(--border-card);
-      border-radius: var(--radius-lg);
-      padding: 24px;
-      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.35);
-      transition: var(--transition);
-    }
-
-    .glass-card:hover {
-      border-color: rgba(255, 255, 255, 0.14);
-    }
-
-    .card-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 20px;
-    }
-
-    .card-title {
-      font-size: 1.15rem;
-      font-weight: 700;
-      letter-spacing: -0.01em;
-      color: #ffffff;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .card-title svg {
-      width: 20px;
-      height: 20px;
-      color: var(--cyan);
-    }
-
-    .card-subtitle {
-      font-size: 0.8rem;
-      color: var(--text-muted);
-    }
-
-    /* Presets Container */
-    .presets-container {
-      margin-bottom: 22px;
-    }
-
-    .section-label {
-      font-size: 0.8rem;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
+    .brand-text span {
+      font-size: 0.75rem;
       color: var(--text-dim);
-      margin-bottom: 10px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
+      font-weight: 500;
     }
 
-    .preset-chips {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .nav-device-pill {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border-subtle);
+      padding: 6px 14px;
+      border-radius: var(--radius-full);
+      display: flex;
+      align-items: center;
       gap: 8px;
     }
 
-    .preset-chip {
-      background: rgba(30, 41, 59, 0.5);
-      border: 1px solid rgba(255, 255, 255, 0.06);
-      color: var(--text-muted);
-      padding: 8px 12px;
+    .nav-device-pill .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--emerald);
+      box-shadow: 0 0 8px var(--emerald);
+    }
+
+    /* Hamburger Button */
+    .btn-hamburger {
+      width: 44px;
+      height: 44px;
       border-radius: var(--radius-md);
-      font-size: 0.78rem;
-      font-weight: 500;
-      cursor: pointer;
-      text-align: left;
-      transition: var(--transition);
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-main);
       display: flex;
       flex-direction: column;
-      gap: 2px;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      cursor: pointer;
+      transition: var(--transition);
     }
 
-    .preset-chip span.preset-name {
-      color: #ffffff;
+    .btn-hamburger:hover {
+      background: rgba(6, 182, 212, 0.15);
+      border-color: rgba(6, 182, 212, 0.4);
+      transform: scale(1.04);
+    }
+
+    .btn-hamburger span {
+      display: block;
+      width: 20px;
+      height: 2px;
+      background: #ffffff;
+      border-radius: 2px;
+      transition: var(--transition);
+    }
+
+    /* Main Viewport Container */
+    main.content-wrapper {
+      flex: 1;
+      max-width: 1040px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 40px 24px 60px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* STAGE 1: INPUT VIEW (Clean, spacious, uncluttered) */
+    .stage-input {
+      width: 100%;
+      max-width: 660px;
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+      animation: fadeIn 0.4s ease forwards;
+    }
+
+    .hero-header {
+      text-align: center;
+      margin-bottom: 4px;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 4px 14px;
+      background: rgba(6, 182, 212, 0.1);
+      border: 1px solid rgba(6, 182, 212, 0.3);
+      border-radius: var(--radius-full);
+      font-size: 0.75rem;
       font-weight: 600;
-    }
-
-    .preset-chip span.preset-meta {
-      font-size: 0.72rem;
-      color: var(--text-dim);
-      font-family: var(--font-mono);
-    }
-
-    .preset-chip:hover {
-      background: rgba(6, 182, 212, 0.12);
-      border-color: rgba(6, 182, 212, 0.35);
       color: var(--cyan);
-      transform: translateY(-1px);
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      margin-bottom: 14px;
     }
 
-    /* Filter Type Tabs */
-    .filter-type-group {
-      margin-bottom: 22px;
+    .hero-header h2 {
+      font-size: 2.25rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+      color: #ffffff;
+      margin-bottom: 10px;
     }
 
-    .filter-pill-selector {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      background: rgba(15, 23, 42, 0.8);
-      padding: 4px;
+    .hero-header p {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      max-width: 480px;
+      margin: 0 auto;
+    }
+
+    /* Glass Input Card */
+    .input-card {
+      background: var(--bg-card);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 32px;
+      box-shadow: 0 16px 48px rgba(0, 0, 0, 0.45);
+      display: flex;
+      flex-direction: column;
+      gap: 26px;
+    }
+
+    /* Segmented Filter Scope */
+    .scope-selector {
+      display: flex;
+      background: rgba(10, 15, 28, 0.8);
+      border: 1px solid var(--border-subtle);
       border-radius: var(--radius-md);
-      border: 1px solid var(--border-card);
+      padding: 4px;
       gap: 4px;
     }
 
-    .pill-btn {
-      background: transparent;
+    .scope-pill {
+      flex: 1;
+      padding: 10px 14px;
       border: none;
+      background: transparent;
       color: var(--text-muted);
-      padding: 8px 10px;
-      border-radius: var(--radius-sm);
-      font-size: 0.82rem;
+      font-family: var(--font-main);
+      font-size: 0.85rem;
       font-weight: 600;
+      border-radius: var(--radius-sm);
       cursor: pointer;
       transition: var(--transition);
-      font-family: var(--font-main);
+      text-align: center;
     }
 
-    .pill-btn:hover {
+    .scope-pill:hover {
       color: #ffffff;
     }
 
-    .pill-btn.active {
+    .scope-pill.active {
       background: linear-gradient(135deg, rgba(6, 182, 212, 0.25), rgba(59, 130, 246, 0.25));
       border: 1px solid rgba(6, 182, 212, 0.4);
       color: #ffffff;
-      box-shadow: 0 0 12px var(--cyan-glow);
+      box-shadow: 0 0 14px var(--cyan-glow);
     }
 
-    /* Constraint Controls */
-    .constraint-control {
-      margin-bottom: 20px;
-      background: rgba(15, 23, 42, 0.4);
-      padding: 14px 16px;
-      border-radius: var(--radius-md);
-      border: 1px solid rgba(255, 255, 255, 0.04);
-      transition: var(--transition);
+    /* Form Sliders with Live Value Badge */
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
     }
 
-    .constraint-control:hover {
-      border-color: rgba(6, 182, 212, 0.2);
-    }
-
-    .control-header {
+    .field-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 8px;
     }
 
-    .control-label {
-      font-size: 0.88rem;
+    .field-label {
+      font-size: 0.92rem;
       font-weight: 600;
-      color: #ffffff;
-      display: flex;
-      align-items: center;
-      gap: 6px;
+      color: var(--text-main);
     }
 
-    .control-value-box {
-      display: flex;
+    .field-value-badge {
+      display: inline-flex;
       align-items: center;
-      gap: 6px;
-      background: rgba(30, 41, 59, 0.8);
+      gap: 4px;
+      background: rgba(30, 41, 59, 0.7);
       border: 1px solid rgba(255, 255, 255, 0.1);
-      padding: 4px 10px;
+      padding: 4px 12px;
       border-radius: var(--radius-sm);
+      font-family: var(--font-mono);
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--cyan);
     }
 
-    .control-num-input {
-      width: 70px;
+    .field-value-badge input {
+      width: 60px;
       background: transparent;
       border: none;
       color: var(--cyan);
@@ -397,13 +340,12 @@
       outline: none;
     }
 
-    .control-unit {
-      font-size: 0.75rem;
+    .field-value-badge span.unit {
       color: var(--text-dim);
-      font-family: var(--font-mono);
+      font-size: 0.78rem;
     }
 
-    .control-slider {
+    .slider-input {
       width: 100%;
       height: 6px;
       -webkit-appearance: none;
@@ -411,44 +353,42 @@
       background: rgba(30, 41, 59, 0.8);
       border-radius: var(--radius-full);
       outline: none;
-      margin-top: 10px;
-      margin-bottom: 6px;
     }
 
-    .control-slider::-webkit-slider-thumb {
+    .slider-input::-webkit-slider-thumb {
       -webkit-appearance: none;
       appearance: none;
-      width: 18px;
-      height: 18px;
+      width: 20px;
+      height: 20px;
       border-radius: 50%;
       background: var(--cyan);
       cursor: pointer;
-      box-shadow: 0 0 10px var(--cyan-glow);
+      box-shadow: 0 0 12px var(--cyan-glow);
       transition: var(--transition);
     }
 
-    .control-slider::-webkit-slider-thumb:hover {
-      transform: scale(1.2);
-      box-shadow: 0 0 16px var(--cyan);
+    .slider-input::-webkit-slider-thumb:hover {
+      transform: scale(1.15);
+      box-shadow: 0 0 20px var(--cyan);
     }
 
-    .control-hint {
-      font-size: 0.73rem;
-      color: var(--text-dim);
+    .field-footer {
       display: flex;
       justify-content: space-between;
+      font-size: 0.74rem;
+      color: var(--text-dim);
     }
 
-    /* Primary Solve Button */
+    /* Primary Search Button */
     .btn-solve-primary {
       width: 100%;
-      padding: 16px;
+      padding: 16px 24px;
       background: linear-gradient(135deg, var(--cyan) 0%, var(--blue) 50%, var(--violet) 100%);
       border: none;
       border-radius: var(--radius-md);
       color: #ffffff;
       font-family: var(--font-main);
-      font-size: 1.05rem;
+      font-size: 1.08rem;
       font-weight: 700;
       letter-spacing: -0.01em;
       cursor: pointer;
@@ -456,40 +396,109 @@
       align-items: center;
       justify-content: center;
       gap: 12px;
-      box-shadow: 0 0 24px rgba(6, 182, 212, 0.3);
+      box-shadow: 0 8px 30px rgba(6, 182, 212, 0.35);
       transition: var(--transition);
-      margin-top: 10px;
     }
 
     .btn-solve-primary:hover {
-      box-shadow: 0 0 36px rgba(6, 182, 212, 0.5);
+      box-shadow: 0 12px 40px rgba(6, 182, 212, 0.55);
       transform: translateY(-2px);
-      filter: brightness(1.1);
+      filter: brightness(1.08);
     }
 
-    .btn-solve-primary:active {
-      transform: translateY(0);
-    }
-
-    /* Results Column */
-    .results-column {
+    /* Quick Preset Chips */
+    .preset-row {
       display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .preset-label {
+      font-size: 0.78rem;
+      color: var(--text-dim);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .preset-btn {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-muted);
+      padding: 6px 14px;
+      border-radius: var(--radius-full);
+      font-size: 0.8rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .preset-btn:hover {
+      background: rgba(6, 182, 212, 0.12);
+      border-color: rgba(6, 182, 212, 0.35);
+      color: var(--cyan);
+    }
+
+    /* STAGE 2: ANSWER VIEW (Focused, aesthetic, uncluttered) */
+    .stage-answer {
+      width: 100%;
+      max-width: 860px;
+      display: none;
       flex-direction: column;
       gap: 24px;
+      animation: fadeIn 0.4s ease forwards;
     }
 
-    /* Winner Card */
-    .winner-hero-card {
-      background: linear-gradient(145deg, rgba(15, 23, 42, 0.9), rgba(30, 41, 59, 0.8));
-      border: 1px solid var(--border-accent);
+    /* Answer Navigation Bar */
+    .answer-top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .btn-back-inputs {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-muted);
+      padding: 8px 18px;
+      border-radius: var(--radius-full);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .btn-back-inputs:hover {
+      background: rgba(255, 255, 255, 0.1);
+      color: #ffffff;
+      transform: translateX(-2px);
+    }
+
+    .answer-budget-summary {
+      font-size: 0.8rem;
+      font-family: var(--font-mono);
+      color: var(--text-dim);
+    }
+
+    /* Answer Hero Card */
+    .answer-hero-card {
+      background: linear-gradient(145deg, rgba(15, 23, 42, 0.9), rgba(24, 34, 53, 0.85));
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border: 1px solid rgba(6, 182, 212, 0.35);
       border-radius: var(--radius-lg);
-      padding: 28px;
-      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4), 0 0 30px var(--cyan-glow);
+      padding: 36px 40px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5), 0 0 40px var(--cyan-glow);
       position: relative;
       overflow: hidden;
     }
 
-    .winner-hero-card::before {
+    .answer-hero-card::before {
       content: '';
       position: absolute;
       top: 0;
@@ -499,388 +508,451 @@
       background: linear-gradient(90deg, var(--cyan), var(--blue), var(--violet));
     }
 
-    .winner-top-row {
+    .hero-top-flex {
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
-      margin-bottom: 20px;
+      margin-bottom: 24px;
       gap: 20px;
     }
 
-    .winner-title-group h2 {
-      font-size: 1.85rem;
+    .hero-details {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .hero-winner-tag {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--cyan);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .hero-title {
+      font-size: 2.2rem;
       font-weight: 800;
       font-family: var(--font-mono);
       letter-spacing: -0.02em;
       color: #ffffff;
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      margin-bottom: 8px;
     }
 
-    .winner-meta-tags {
+    .hero-pills {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
+      margin-top: 6px;
     }
 
-    .meta-tag {
-      padding: 4px 12px;
+    .pill-badge {
+      padding: 5px 14px;
       border-radius: var(--radius-full);
-      font-size: 0.78rem;
+      font-size: 0.8rem;
       font-weight: 600;
       background: rgba(255, 255, 255, 0.06);
       border: 1px solid rgba(255, 255, 255, 0.1);
       color: var(--text-main);
     }
 
-    .meta-tag.tag-cyan {
+    .pill-badge.cyan {
       background: rgba(6, 182, 212, 0.15);
       border-color: rgba(6, 182, 212, 0.35);
       color: var(--cyan);
     }
 
-    .meta-tag.tag-violet {
+    .pill-badge.violet {
       background: rgba(139, 92, 246, 0.15);
       border-color: rgba(139, 92, 246, 0.35);
       color: #c4b5fd;
     }
 
-    .meta-tag.tag-emerald {
+    .pill-badge.emerald {
       background: rgba(16, 185, 129, 0.15);
       border-color: rgba(16, 185, 129, 0.35);
       color: var(--emerald);
     }
 
-    .meta-tag.tag-amber {
+    .pill-badge.amber {
       background: rgba(245, 158, 11, 0.15);
       border-color: rgba(245, 158, 11, 0.35);
       color: var(--amber);
     }
 
-    /* Radial Fitness Gauge */
-    .fitness-gauge-container {
+    /* Circular Fitness Gauge */
+    .fitness-meter-box {
       display: flex;
       flex-direction: column;
       align-items: center;
-      text-align: center;
+      position: relative;
     }
 
-    .fitness-circle-svg {
-      width: 100px;
-      height: 100px;
+    .meter-svg {
+      width: 104px;
+      height: 104px;
       transform: rotate(-90deg);
     }
 
-    .circle-bg {
+    .meter-bg {
       fill: none;
       stroke: rgba(255, 255, 255, 0.08);
       stroke-width: 8;
     }
 
-    .circle-progress {
+    .meter-stroke {
       fill: none;
       stroke: url(#cyanBlueGrad);
       stroke-width: 8;
       stroke-linecap: round;
       stroke-dasharray: 251.2;
-      stroke-dashoffset: 60;
+      stroke-dashoffset: 70;
       transition: stroke-dashoffset 0.8s ease;
     }
 
-    .fitness-score-label {
+    .meter-label-num {
       position: absolute;
-      margin-top: 32px;
-      font-size: 1.45rem;
+      top: 25px;
+      font-size: 1.55rem;
       font-weight: 800;
       font-family: var(--font-mono);
       color: #ffffff;
     }
 
-    .fitness-sublabel {
+    .meter-caption {
       font-size: 0.72rem;
       font-weight: 600;
       text-transform: uppercase;
-      letter-spacing: 0.05em;
+      letter-spacing: 0.06em;
       color: var(--text-dim);
-      margin-top: 4px;
+      margin-top: 6px;
     }
 
-    /* Metric Cards Grid */
-    .metrics-grid {
+    /* 4-Column Clean Silicon Metric Grid */
+    .silicon-metrics-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 14px;
-      margin-top: 18px;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin-top: 24px;
     }
 
-    @media (max-width: 800px) {
-      .metrics-grid {
+    @media (max-width: 768px) {
+      .silicon-metrics-grid {
         grid-template-columns: 1fr 1fr;
       }
     }
 
-    .metric-card {
-      background: rgba(15, 23, 42, 0.6);
-      border: 1px solid rgba(255, 255, 255, 0.06);
+    .metric-tile {
+      background: rgba(15, 23, 42, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.07);
       border-radius: var(--radius-md);
-      padding: 16px;
+      padding: 18px;
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 4px;
       transition: var(--transition);
     }
 
-    .metric-card:hover {
+    .metric-tile:hover {
       border-color: rgba(6, 182, 212, 0.3);
-      background: rgba(30, 41, 59, 0.6);
       transform: translateY(-2px);
     }
 
-    .metric-name {
+    .metric-tile .tile-title {
       font-size: 0.78rem;
       font-weight: 600;
       color: var(--text-muted);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
     }
 
-    .metric-value {
-      font-size: 1.45rem;
-      font-weight: 700;
+    .metric-tile .tile-val {
+      font-size: 1.7rem;
+      font-weight: 800;
       font-family: var(--font-mono);
       color: #ffffff;
       letter-spacing: -0.02em;
     }
 
-    .metric-estimate {
-      font-size: 0.75rem;
+    .metric-tile .tile-sub {
+      font-size: 0.73rem;
       color: var(--text-dim);
       font-family: var(--font-mono);
     }
 
-    .metric-meter {
-      width: 100%;
-      height: 4px;
-      background: rgba(255, 255, 255, 0.08);
-      border-radius: var(--radius-full);
-      overflow: hidden;
-      margin-top: 4px;
-    }
-
-    .metric-meter-fill {
-      height: 100%;
-      background: linear-gradient(90deg, var(--cyan), var(--blue));
-      border-radius: var(--radius-full);
-      transition: width 0.6s ease;
-    }
-
-    /* Verilog RTL Handoff Box */
-    .verilog-handoff-box {
-      margin-top: 24px;
+    /* RTL Handoff Action Bar */
+    .handoff-action-bar {
+      margin-top: 28px;
+      padding: 18px 24px;
       background: rgba(10, 15, 29, 0.85);
-      border: 1px solid rgba(255, 255, 255, 0.08);
+      border: 1px solid var(--border-subtle);
       border-radius: var(--radius-md);
-      overflow: hidden;
-    }
-
-    .verilog-bar {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 12px 18px;
-      background: rgba(15, 23, 42, 0.95);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      gap: 16px;
+      flex-wrap: wrap;
     }
 
-    .verilog-file-info {
+    .handoff-file-info {
       display: flex;
       align-items: center;
       gap: 10px;
+    }
+
+    .handoff-file-info span.filename {
       font-family: var(--font-mono);
-      font-size: 0.85rem;
+      font-size: 0.92rem;
       font-weight: 600;
-      color: var(--text-main);
+      color: #ffffff;
     }
 
-    .verilog-actions {
+    .action-btn-group {
       display: flex;
       align-items: center;
       gap: 10px;
     }
 
-    .btn-action-sm {
+    .btn-action {
       background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.12);
       color: var(--text-main);
-      padding: 6px 14px;
+      padding: 8px 16px;
       border-radius: var(--radius-sm);
-      font-size: 0.78rem;
+      font-size: 0.84rem;
       font-weight: 600;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: 8px;
+      text-decoration: none;
       transition: var(--transition);
       font-family: var(--font-main);
     }
 
-    .btn-action-sm:hover {
+    .btn-action:hover {
       background: rgba(6, 182, 212, 0.2);
-      border-color: rgba(6, 182, 212, 0.4);
+      border-color: rgba(6, 182, 212, 0.45);
       color: #ffffff;
     }
 
-    .verilog-code-pre {
-      max-height: 260px;
+    .btn-action.btn-accent {
+      background: linear-gradient(135deg, var(--cyan), var(--blue));
+      border: none;
+      color: #ffffff;
+      box-shadow: 0 0 16px var(--cyan-glow);
+    }
+
+    .btn-action.btn-accent:hover {
+      filter: brightness(1.1);
+      transform: translateY(-1px);
+    }
+
+    /* Collapsible Verilog Code Viewer */
+    .code-viewer-drawer {
+      display: none;
+      margin-top: 16px;
+      background: #050811;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+    }
+
+    .code-viewer-drawer.open {
+      display: block;
+      animation: fadeIn 0.3s ease;
+    }
+
+    .code-header-bar {
+      padding: 10px 18px;
+      background: rgba(15, 23, 42, 0.9);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--text-dim);
+      display: flex;
+      justify-content: space-between;
+    }
+
+    pre.code-block {
+      max-height: 320px;
       overflow-y: auto;
       padding: 16px 20px;
       font-family: var(--font-mono);
-      font-size: 0.8rem;
+      font-size: 0.82rem;
       line-height: 1.6;
       color: #93c5fd;
-      background: #060913;
       white-space: pre;
     }
 
-    /* Leaderboard Table */
-    .table-container {
-      overflow-x: auto;
-      margin-top: 14px;
+    /* Collapsible Alternatives / Leaderboard */
+    .collapsible-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      overflow: hidden;
     }
 
-    table.dse-table {
+    .collapsible-trigger {
+      width: 100%;
+      padding: 16px 20px;
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      font-family: var(--font-main);
+      font-size: 0.9rem;
+      font-weight: 600;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .collapsible-trigger:hover {
+      color: #ffffff;
+      background: rgba(255, 255, 255, 0.03);
+    }
+
+    .collapsible-content {
+      display: none;
+      padding: 0 20px 20px;
+      overflow-x: auto;
+    }
+
+    .collapsible-content.open {
+      display: block;
+    }
+
+    table.alt-table {
       width: 100%;
       border-collapse: collapse;
-      font-size: 0.85rem;
+      font-size: 0.82rem;
       text-align: left;
     }
 
-    table.dse-table th {
-      padding: 10px 14px;
-      background: rgba(30, 41, 59, 0.5);
+    table.alt-table th {
+      padding: 10px 12px;
       color: var(--text-dim);
       font-size: 0.72rem;
-      font-weight: 600;
       text-transform: uppercase;
-      letter-spacing: 0.05em;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      letter-spacing: 0.06em;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
     }
 
-    table.dse-table td {
-      padding: 12px 14px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+    table.alt-table td {
+      padding: 10px 12px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.03);
       font-family: var(--font-mono);
-      font-size: 0.82rem;
       color: var(--text-muted);
     }
 
-    table.dse-table tr:hover td {
-      background: rgba(30, 41, 59, 0.3);
+    table.alt-table tr:hover td {
       color: #ffffff;
+      background: rgba(255, 255, 255, 0.02);
     }
 
-    table.dse-table tr.row-winner td {
-      background: rgba(6, 182, 212, 0.08);
-      color: #ffffff;
-      font-weight: 600;
-    }
-
-    /* Deficit / Violation View */
-    .violation-card {
-      background: rgba(244, 63, 94, 0.06);
-      border: 1px solid rgba(244, 63, 94, 0.3);
-      border-radius: var(--radius-lg);
-      padding: 24px;
-    }
-
-    .violation-title {
-      font-size: 1.25rem;
-      font-weight: 700;
-      color: var(--rose);
-      margin-bottom: 8px;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .bottleneck-list {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      margin: 16px 0;
-    }
-
-    .bottleneck-item {
-      background: rgba(15, 23, 42, 0.6);
-      border: 1px solid rgba(244, 63, 94, 0.2);
-      padding: 12px 16px;
-      border-radius: var(--radius-md);
-      font-size: 0.85rem;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    /* Modal */
-    .modal-backdrop {
+    /* HAMBURGER SIDE DRAWER */
+    .drawer-overlay {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.75);
+      background: rgba(0, 0, 0, 0.65);
       backdrop-filter: blur(8px);
       -webkit-backdrop-filter: blur(8px);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      z-index: 1000;
-      padding: 20px;
+      z-index: 200;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
     }
 
-    .modal-backdrop.open {
+    .drawer-overlay.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    aside.drawer-panel {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: 440px;
+      max-width: 90vw;
+      background: #0d1322;
+      border-left: 1px solid var(--border-subtle);
+      box-shadow: -10px 0 40px rgba(0, 0, 0, 0.6);
+      z-index: 300;
+      transform: translateX(100%);
+      transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
       display: flex;
-    }
-
-    .modal-dialog {
-      background: #0d1527;
-      border: 1px solid var(--border-accent);
-      border-radius: var(--radius-lg);
-      max-width: 720px;
-      width: 100%;
-      max-height: 90vh;
+      flex-direction: column;
       overflow-y: auto;
-      padding: 30px;
-      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6), 0 0 40px var(--cyan-glow);
     }
 
-    .modal-header {
+    aside.drawer-panel.open {
+      transform: translateX(0);
+    }
+
+    .drawer-header {
+      padding: 24px 28px;
+      border-bottom: 1px solid var(--border-subtle);
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 20px;
     }
 
-    .modal-close {
+    .drawer-header h3 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .btn-close-drawer {
       background: none;
       border: none;
-      color: var(--text-dim);
-      font-size: 1.5rem;
+      color: var(--text-muted);
+      font-size: 1.6rem;
       cursor: pointer;
+      line-height: 1;
     }
 
-    .modal-close:hover {
+    .btn-close-drawer:hover {
       color: #ffffff;
+    }
+
+    .drawer-body {
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    .drawer-section-title {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-dim);
+      margin-bottom: 12px;
+    }
+
+    .drawer-card {
+      background: rgba(15, 23, 42, 0.6);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
     }
 
     /* Toast */
-    .toast-popup {
+    .toast-box {
       position: fixed;
       bottom: 24px;
       right: 24px;
       background: rgba(15, 23, 42, 0.95);
       border: 1px solid var(--cyan);
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5), 0 0 16px var(--cyan-glow);
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.6), 0 0 16px var(--cyan-glow);
       color: #ffffff;
       padding: 12px 20px;
       border-radius: var(--radius-md);
@@ -892,12 +964,17 @@
       transform: translateY(100px);
       opacity: 0;
       transition: var(--transition);
-      z-index: 2000;
+      z-index: 1000;
     }
 
-    .toast-popup.visible {
+    .toast-box.visible {
       transform: translateY(0);
       opacity: 1;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
     }
   </style>
 </head>
@@ -913,227 +990,213 @@
     </defs>
   </svg>
 
-  <div class="app-container">
+  <!-- Navigation Bar -->
+  <nav class="app-navbar">
+    <div class="brand-link" onclick="showInputStage()">
+      <div class="brand-logo-icon">
+        <svg viewBox="0 0 24 24">
+          <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+        </svg>
+      </div>
+      <div class="brand-text">
+        <h1>AuraFPGA</h1>
+        <span>AI Architecture Studio</span>
+      </div>
+    </div>
 
-    <!-- Top Navigation Header -->
-    <header class="app-header" id="appHeader">
-      <div class="brand-group">
-        <div class="brand-icon">
-          <svg viewBox="0 0 24 24">
-            <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
-          </svg>
-        </div>
-        <div class="brand-title">
-          <h1>AuraFPGA Studio</h1>
-          <p>AI-Assisted IoT FIR Filter Design Space Exploration & Recommendation Engine</p>
-        </div>
+    <div class="nav-actions">
+      <div class="nav-device-pill">
+        <span class="dot"></span>
+        <span>Virtex-7 690T</span>
       </div>
 
-      <div class="header-badges">
-        <div class="chip-badge">
-          <div class="pulse-dot"></div>
-          <span>xc7vx690tffg1761-2</span>
-        </div>
-        <div class="chip-badge">
-          <span>144 Cores Generated</span>
-        </div>
-        <button class="btn-secondary" id="btnOpenMetricsModal" onclick="openMetricsModal()">
-          <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>
-          </svg>
-          Timing Classifier Metrics
-        </button>
+      <!-- Hamburger Menu Toggle Button -->
+      <button class="btn-hamburger" id="btnHamburger" aria-label="Toggle Menu" onclick="toggleDrawer()">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Main Viewport -->
+  <main class="content-wrapper">
+
+    <!-- STAGE 1: CLEAN INPUT VIEW -->
+    <section class="stage-input" id="stageInput">
+      <div class="hero-header">
+        <div class="hero-badge">AI Constraint Solver</div>
+        <h2>Find Your Optimal FPGA Core</h2>
+        <p>Enter your IoT physical limits. Our ML surrogate model instantly evaluates 144 architectures and selects the best synthesizable RTL module.</p>
       </div>
-    </header>
 
-    <!-- Main Studio Grid -->
-    <main class="studio-layout">
-
-      <!-- Left Column: Controls & Solvers -->
-      <section class="glass-card" id="controlsPanel">
-        <div class="card-header">
-          <div>
-            <div class="card-title">
-              <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"/>
-              </svg>
-              IoT Constraints & Knobs
-            </div>
-            <div class="card-subtitle">Set physical limits for your embedded hardware budget</div>
+      <div class="input-card">
+        <!-- Topology Selector -->
+        <div class="field-group">
+          <div class="field-label">Filter Topology Scope</div>
+          <div class="scope-selector" id="scopeSelector">
+            <button class="scope-pill active" data-filter="ALL" onclick="selectFilter('ALL')">Global (All)</button>
+            <button class="scope-pill" data-filter="LPF" onclick="selectFilter('LPF')">LPF</button>
+            <button class="scope-pill" data-filter="HPF" onclick="selectFilter('HPF')">HPF</button>
+            <button class="scope-pill" data-filter="BPF" onclick="selectFilter('BPF')">BPF</button>
           </div>
         </div>
 
-        <!-- Presets -->
-        <div class="presets-container">
-          <div class="section-label">Quick Application Presets</div>
-          <div class="preset-chips">
-            <button class="preset-chip" id="presetLowPower" onclick="applyPreset(250, 345, 20.0)">
-              <span class="preset-name">🌿 Ultra Low-Power</span>
-              <span class="preset-meta">&le; 250 LUT | 345 mW | 20 ns</span>
-            </button>
-            <button class="preset-chip" id="presetBalanced" onclick="applyPreset(450, 365, 15.0)">
-              <span class="preset-name">⚡ Balanced Edge DSP</span>
-              <span class="preset-meta">&le; 450 LUT | 365 mW | 15 ns</span>
-            </button>
-            <button class="preset-chip" id="presetHighSpeed" onclick="applyPreset(800, 385, 9.5)">
-              <span class="preset-name">🚀 High-Speed 100MHz</span>
-              <span class="preset-meta">&le; 800 LUT | 385 mW | 9.5 ns</span>
-            </button>
-            <button class="preset-chip" id="presetHighOrder" onclick="applyPreset(1400, 440, 25.0)">
-              <span class="preset-name">🎯 High-Order 32-Tap</span>
-              <span class="preset-meta">&le; 1400 LUT | 440 mW | 25 ns</span>
-            </button>
-          </div>
-        </div>
-
-        <!-- Filter Scope -->
-        <div class="filter-type-group">
-          <div class="section-label">Filter Topology Scope</div>
-          <div class="filter-pill-selector" id="filterSelector">
-            <button class="pill-btn active" data-filter="ALL" onclick="selectFilter('ALL')">Global (All)</button>
-            <button class="pill-btn" data-filter="LPF" onclick="selectFilter('LPF')">LPF</button>
-            <button class="pill-btn" data-filter="HPF" onclick="selectFilter('HPF')">HPF</button>
-            <button class="pill-btn" data-filter="BPF" onclick="selectFilter('BPF')">BPF</button>
-          </div>
-        </div>
-
-        <!-- Control 1: Max LUTs -->
-        <div class="constraint-control">
-          <div class="control-header">
-            <span class="control-label">Max Logic LUTs Budget</span>
-            <div class="control-value-box">
-              <input type="number" id="numLuts" class="control-num-input" value="300" min="50" max="2500" step="10">
-              <span class="control-unit">LUTs</span>
+        <!-- 1. Max LUTs -->
+        <div class="field-group">
+          <div class="field-header">
+            <span class="field-label">Max Logic LUTs Budget</span>
+            <div class="field-value-badge">
+              <input type="number" id="numLuts" value="300" min="50" max="2500" step="10">
+              <span class="unit">LUTs</span>
             </div>
           </div>
-          <input type="range" id="sliderLuts" class="control-slider" min="50" max="2500" step="10" value="300">
-          <div class="control-hint">
-            <span>Minimum: 50 LUTs</span>
-            <span>Maximum: 2,500 LUTs</span>
+          <input type="range" id="sliderLuts" class="slider-input" min="50" max="2500" step="10" value="300">
+          <div class="field-footer">
+            <span>50 LUTs</span>
+            <span>2,500 LUTs</span>
           </div>
         </div>
 
-        <!-- Control 2: Max Power -->
-        <div class="constraint-control">
-          <div class="control-header">
-            <span class="control-label">Max Total Power Budget</span>
-            <div class="control-value-box">
-              <input type="number" id="numPower" class="control-num-input" value="360" min="330" max="500" step="1">
-              <span class="control-unit">mW</span>
+        <!-- 2. Max Power -->
+        <div class="field-group">
+          <div class="field-header">
+            <span class="field-label">Max Total Power Budget</span>
+            <div class="field-value-badge">
+              <input type="number" id="numPower" value="360" min="330" max="500" step="1">
+              <span class="unit">mW</span>
             </div>
           </div>
-          <input type="range" id="sliderPower" class="control-slider" min="330" max="500" step="1" value="360">
-          <div class="control-hint">
-            <span>Includes 326 mW baseline static leakage</span>
-            <span>Active margin: 5 - 174 mW</span>
+          <input type="range" id="sliderPower" class="slider-input" min="330" max="500" step="1" value="360">
+          <div class="field-footer">
+            <span>Baseline static: 326 mW</span>
+            <span>500 mW</span>
           </div>
         </div>
 
-        <!-- Control 3: Max Delay -->
-        <div class="constraint-control">
-          <div class="control-header">
-            <span class="control-label">Max Critical Delay</span>
-            <div class="control-value-box">
-              <input type="number" id="numDelay" class="control-num-input" value="20.0" min="4.0" max="35.0" step="0.5">
-              <span class="control-unit">ns</span>
+        <!-- 3. Max Delay -->
+        <div class="field-group">
+          <div class="field-header">
+            <span class="field-label">Max Critical Delay</span>
+            <div class="field-value-badge">
+              <input type="number" id="numDelay" value="20.0" min="4.0" max="35.0" step="0.5">
+              <span class="unit">ns</span>
             </div>
           </div>
-          <input type="range" id="sliderDelay" class="control-slider" min="4.0" max="35.0" step="0.5" value="20.0">
-          <div class="control-hint">
+          <input type="range" id="sliderDelay" class="slider-input" min="4.0" max="35.0" step="0.5" value="20.0">
+          <div class="field-footer">
             <span id="labelMinFreq">Equivalent Min Freq: 50.0 MHz</span>
-            <span>Dataset range: 3.2 - 32.5 ns</span>
+            <span>35.0 ns</span>
           </div>
         </div>
 
-        <!-- Solve Action Button -->
-        <button class="btn-solve-primary" id="btnSolve" onclick="triggerSolver()">
+        <!-- Submit Button -->
+        <button class="btn-solve-primary" id="btnSolve" onclick="executeSolver()">
           <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
           </svg>
-          Solve & Find Winning Architecture
+          Find Winning Architecture
         </button>
-      </section>
-
-      <!-- Right Column: Results & RTL Handoff -->
-      <section class="results-column" id="resultsColumn">
-
-        <!-- Winner Card Container (Populated by JS) -->
-        <div id="winnerContainer">
-          <!-- Default Loading / Initial Placeholder -->
-          <div class="winner-hero-card">
-            <div style="text-align: center; padding: 40px 20px;">
-              <h2 style="font-size: 1.5rem; color: #ffffff; margin-bottom: 8px;">Ready to Explore Architecture Space</h2>
-              <p style="color: var(--text-muted); font-size: 0.9rem;">Adjust constraints on the left or choose a preset to trigger the hybrid ML solver.</p>
-            </div>
-          </div>
-        </div>
-
-        <!-- Leaderboard / Alternatives Container -->
-        <div class="glass-card" id="leaderboardCard" style="display: none;">
-          <div class="card-header">
-            <div>
-              <div class="card-title">
-                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
-                </svg>
-                Design Space Leaderboard (Top Verified Candidates)
-              </div>
-              <div class="card-subtitle" id="leaderboardSubtitle">Surviving architectures meeting all user limits</div>
-            </div>
-          </div>
-
-          <div class="table-container">
-            <table class="dse-table" id="leaderboardTable">
-              <thead>
-                <tr>
-                  <th>Rank</th>
-                  <th>Module Architecture</th>
-                  <th>Type</th>
-                  <th>Taps</th>
-                  <th>Bits</th>
-                  <th>Unroll</th>
-                  <th>LUTs</th>
-                  <th>Power (mW)</th>
-                  <th>Delay (ns)</th>
-                  <th>Fitness</th>
-                </tr>
-              </thead>
-              <tbody id="leaderboardBody">
-                <!-- Rows injected dynamically -->
-              </tbody>
-            </table>
-          </div>
-        </div>
-
-      </section>
-
-    </main>
-
-  </div>
-
-  <!-- Timing Closure Classifier Modal -->
-  <div class="modal-backdrop" id="metricsModal">
-    <div class="modal-dialog">
-      <div class="modal-header">
-        <h3 style="color: #ffffff; font-size: 1.3rem;">Timing Closure Classification Report</h3>
-        <button class="modal-close" onclick="closeMetricsModal()">&times;</button>
       </div>
-      <p style="color: var(--text-muted); font-size: 0.85rem; margin-bottom: 20px;">
-        Professor-Requested Classification Metrics for timing feasibility prediction (<code style="color: var(--cyan);">Timing_Met: WNS &ge; 0</code> at 100 MHz clock constraint).
-      </p>
 
-      <div id="metricsModalContent">
-        <div style="text-align: center; padding: 20px; color: var(--text-dim);">Loading model classification metrics...</div>
+      <!-- Quick Preset Suggestions -->
+      <div class="preset-row">
+        <span class="preset-label">Presets:</span>
+        <button class="preset-btn" onclick="applyPreset(250, 345, 20.0)">🌿 Low-Power (250 LUT)</button>
+        <button class="preset-btn" onclick="applyPreset(450, 365, 15.0)">⚡ Balanced (450 LUT)</button>
+        <button class="preset-btn" onclick="applyPreset(800, 385, 9.5)">🚀 High-Speed (800 LUT)</button>
+        <button class="preset-btn" onclick="applyPreset(1400, 440, 25.0)">🎯 32-Tap Filter (1400 LUT)</button>
+      </div>
+    </section>
+
+    <!-- STAGE 2: CLEAN ANSWER VIEW (Revealed only after user inputs) -->
+    <section class="stage-answer" id="stageAnswer">
+      <!-- Top Action Bar -->
+      <div class="answer-top-bar">
+        <button class="btn-back-inputs" onclick="showInputStage()">
+          <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/>
+          </svg>
+          Adjust Constraints
+        </button>
+        <div class="answer-budget-summary" id="answerSummaryLabel">
+          Budget: &le; 300 LUTs | &le; 360 mW | &le; 20.0 ns
+        </div>
+      </div>
+
+      <!-- Dynamic Answer Container -->
+      <div id="answerContent">
+        <!-- Injected dynamically by renderAnswer() -->
+      </div>
+    </section>
+
+  </main>
+
+  <!-- HAMBURGER SLIDE-OUT DRAWER -->
+  <div class="drawer-overlay" id="drawerOverlay" onclick="closeDrawer()"></div>
+  <aside class="drawer-panel" id="drawerPanel">
+    <div class="drawer-header">
+      <h3>Studio Dashboard & Metrics</h3>
+      <button class="btn-close-drawer" onclick="closeDrawer()">&times;</button>
+    </div>
+
+    <div class="drawer-body">
+      <!-- Section 1: Academic Timing Closure Classifier -->
+      <div>
+        <div class="drawer-section-title">Academic Classification Report</div>
+        <div class="drawer-card" id="drawerMetricsCard">
+          <div style="font-size: 0.85rem; color: var(--text-muted);">
+            RandomForestClassifier for Timing Closure (<code style="color:var(--cyan)">WNS &ge; 0</code> at 100 MHz clock constraint).
+          </div>
+          <div id="drawerMetricsContent" style="color:var(--text-dim); font-size: 0.8rem;">
+            Loading classification metrics...
+          </div>
+        </div>
+      </div>
+
+      <!-- Section 2: Quick Presets -->
+      <div>
+        <div class="drawer-section-title">Application Presets</div>
+        <div style="display: flex; flex-direction: column; gap: 8px;">
+          <button class="preset-btn" style="text-align: left; padding: 10px 14px; border-radius: var(--radius-sm);" onclick="applyPresetAndClose(250, 345, 20.0)">
+            <strong style="color:#fff;">🌿 Ultra Low-Power IoT</strong>
+            <div style="font-size:0.75rem; color:var(--text-dim);">&le; 250 LUTs | 345 mW | 20.0 ns</div>
+          </button>
+          <button class="preset-btn" style="text-align: left; padding: 10px 14px; border-radius: var(--radius-sm);" onclick="applyPresetAndClose(450, 365, 15.0)">
+            <strong style="color:#fff;">⚡ Balanced Edge DSP</strong>
+            <div style="font-size:0.75rem; color:var(--text-dim);">&le; 450 LUTs | 365 mW | 15.0 ns</div>
+          </button>
+          <button class="preset-btn" style="text-align: left; padding: 10px 14px; border-radius: var(--radius-sm);" onclick="applyPresetAndClose(800, 385, 9.5)">
+            <strong style="color:#fff;">🚀 High-Speed 100MHz</strong>
+            <div style="font-size:0.75rem; color:var(--text-dim);">&le; 800 LUTs | 385 mW | 9.5 ns</div>
+          </button>
+          <button class="preset-btn" style="text-align: left; padding: 10px 14px; border-radius: var(--radius-sm);" onclick="applyPresetAndClose(1400, 440, 25.0)">
+            <strong style="color:#fff;">🎯 High-Order 32-Tap</strong>
+            <div style="font-size:0.75rem; color:var(--text-dim);">&le; 1400 LUTs | 440 mW | 25.0 ns</div>
+          </button>
+        </div>
+      </div>
+
+      <!-- Section 3: Hardware Target Specs -->
+      <div>
+        <div class="drawer-section-title">Hardware Platform Specs</div>
+        <div class="drawer-card" style="font-size: 0.82rem; line-height: 1.6;">
+          <div><strong style="color:#fff;">Target FPGA:</strong> Xilinx Virtex-7 (xc7vx690tffg1761-2)</div>
+          <div><strong style="color:#fff;">Baseline Static Leakage:</strong> 326.0 mW (0.326 W)</div>
+          <div><strong style="color:#fff;">Target Clock Period:</strong> 10.0 ns (100.0 MHz)</div>
+          <div><strong style="color:#fff;">RTL Library:</strong> 144 Synthesizable Verilog Modules</div>
+          <div><strong style="color:#fff;">ML Model:</strong> Hybrid Ensemble (RF + Non-Negative Linear Physics)</div>
+        </div>
       </div>
     </div>
-  </div>
+  </aside>
 
   <!-- Toast Notification -->
-  <div class="toast-popup" id="toast">
+  <div class="toast-box" id="toast">
     <svg width="18" height="18" fill="none" stroke="var(--emerald)" viewBox="0 0 24 24">
       <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
     </svg>
-    <span id="toastMsg">Action completed successfully</span>
+    <span id="toastMsg">Action completed</span>
   </div>
 
   <script>
@@ -1174,27 +1237,63 @@
       document.getElementById('sliderDelay').value = delay;
       const freq = (1000.0 / delay).toFixed(1);
       document.getElementById('labelMinFreq').textContent = `Equivalent Min Freq: ${freq} MHz`;
-      showToast(`Applied preset constraints: ${luts} LUTs, ${power} mW, ${delay} ns`);
-      triggerSolver();
+      showToast(`Set constraints: ${luts} LUTs, ${power} mW, ${delay} ns`);
     }
 
-    // Filter Type Tab Selector
+    function applyPresetAndClose(luts, power, delay) {
+      applyPreset(luts, power, delay);
+      closeDrawer();
+      executeSolver();
+    }
+
+    // Filter Topology Selection
     function selectFilter(ftype) {
       currentFilter = ftype;
-      document.querySelectorAll('#filterSelector .pill-btn').forEach(btn => {
+      document.querySelectorAll('#scopeSelector .scope-pill').forEach(btn => {
         btn.classList.toggle('active', btn.getAttribute('data-filter') === ftype);
       });
-      triggerSolver();
     }
 
-    // Trigger Constraint Solver API
-    async function triggerSolver() {
+    // Stage Navigation (Input vs Answer)
+    function showInputStage() {
+      document.getElementById('stageAnswer').style.display = 'none';
+      document.getElementById('stageInput').style.display = 'flex';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function showAnswerStage() {
+      document.getElementById('stageInput').style.display = 'none';
+      document.getElementById('stageAnswer').style.display = 'flex';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Drawer Controls
+    function toggleDrawer() {
+      const drawer = document.getElementById('drawerPanel');
+      const overlay = document.getElementById('drawerOverlay');
+      const isOpen = drawer.classList.contains('open');
+      if (isOpen) {
+        closeDrawer();
+      } else {
+        drawer.classList.add('open');
+        overlay.classList.add('open');
+        loadMetricsInDrawer();
+      }
+    }
+
+    function closeDrawer() {
+      document.getElementById('drawerPanel').classList.remove('open');
+      document.getElementById('drawerOverlay').classList.remove('open');
+    }
+
+    // Execute Solver API
+    async function executeSolver() {
       const maxLuts = parseFloat(document.getElementById('numLuts').value);
       const maxPower = parseFloat(document.getElementById('numPower').value);
       const maxDelay = parseFloat(document.getElementById('numDelay').value);
 
       const btn = document.getElementById('btnSolve');
-      btn.innerHTML = `<span style="display:inline-block; animation: spin 1s linear infinite;">⟳</span> Solving Design Space...`;
+      btn.innerHTML = `<span style="display:inline-block; animation: spin 1s linear infinite;">⟳</span> Searching 144 Designs...`;
 
       try {
         const res = await fetch('/api/solve', {
@@ -1210,256 +1309,255 @@
         });
 
         const data = await res.json();
-        renderResults(data);
+        renderAnswer(data);
+        showAnswerStage();
       } catch (err) {
         console.error(err);
-        showToast('Error executing solver: ' + err.message);
+        showToast('Error: ' + err.message);
       } finally {
         btn.innerHTML = `
           <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
           </svg>
-          Solve & Find Winning Architecture
+          Find Winning Architecture
         `;
       }
     }
 
-    // Render Results in DOM
-    function renderResults(data) {
-      const winnerContainer = document.getElementById('winnerContainer');
-      const leaderboardCard = document.getElementById('leaderboardCard');
+    // Render Answer Stage
+    function renderAnswer(data) {
+      const container = document.getElementById('answerContent');
+      const summaryLabel = document.getElementById('answerSummaryLabel');
+
+      summaryLabel.textContent = `Budget: ≤ ${data.constraints.max_luts} LUTs | ≤ ${data.constraints.max_power_mw} mW | ≤ ${data.constraints.max_delay_ns} ns`;
 
       if (data.status === 'no_valid_design') {
-        leaderboardCard.style.display = 'none';
         const b = data.bottlenecks.map(item => `
-          <div class="bottleneck-item">
+          <div style="background: rgba(15,23,42,0.6); padding: 12px 16px; border-radius: var(--radius-sm); border: 1px solid rgba(244,63,94,0.25); display: flex; justify-content: space-between; align-items: center; font-size: 0.85rem;">
             <span><strong>${item.metric}:</strong> Exceeded by <span style="color:var(--rose); font-family:var(--font-mono); font-weight:700;">+${item.excess} ${item.unit}</span></span>
-            <span style="color:var(--text-dim); font-size:0.75rem;">Budget: ${item.required} | Predicted: ${item.predicted}</span>
+            <span style="color:var(--text-dim); font-size: 0.75rem;">Budget: ${item.required} | Predicted: ${item.predicted}</span>
           </div>
         `).join('');
 
         const c = data.closest_candidate;
-        winnerContainer.innerHTML = `
-          <div class="violation-card">
-            <div class="violation-title">
-              <svg width="24" height="24" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
-              </svg>
-              No Valid Design Meets All Constraints Concurrently
-            </div>
-            <p style="color: var(--text-muted); font-size: 0.88rem;">
-              Out of <strong>${data.total_evaluated} candidate designs</strong> evaluated across the ${data.search_scope}, no architecture fully fit inside your physical envelope.
+
+        container.innerHTML = `
+          <div style="background: rgba(244, 63, 94, 0.08); border: 1px solid rgba(244, 63, 94, 0.35); border-radius: var(--radius-lg); padding: 36px 40px;">
+            <h3 style="color: var(--rose); font-size: 1.4rem; font-weight: 700; margin-bottom: 8px;">No Valid Architecture Fits All Constraints</h3>
+            <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 20px;">
+              Out of ${data.total_evaluated} candidate designs evaluated, none simultaneously met all 3 physical limits.
             </p>
-            <div class="bottleneck-list">
+
+            <div style="display: flex; flex-direction: column; gap: 10px; margin-bottom: 24px;">
               ${b}
             </div>
-            <div style="background: rgba(15,23,42,0.6); padding: 14px 18px; border-radius: var(--radius-md); margin-top: 14px; font-size: 0.85rem;">
-              <span style="color: #ffffff; font-weight: 600;">Closest Candidate: </span>
-              <code style="color: var(--cyan);">${c.design_name}</code> (${c.taps} Taps, ${c.bit_width}-bit, Unroll ${c.unroll_factor}) &mdash;
-              LUTs: ${c.luts}, Power: ${c.total_power_mw} mW, Delay: ${c.delay_ns} ns.
+
+            <div style="background: rgba(15, 23, 42, 0.6); padding: 18px; border-radius: var(--radius-md); font-size: 0.88rem; margin-bottom: 20px;">
+              <span style="color: #ffffff; font-weight: 600;">Closest Viable Design: </span>
+              <code style="color: var(--cyan); font-weight: 700;">${c.design_name}</code> (${c.taps} Taps, ${c.bit_width}-bit, Unroll ${c.unroll_factor}) &mdash;
+              Requires ${c.luts} LUTs, ${c.total_power_mw} mW, ${c.delay_ns} ns.
             </div>
-            <button class="btn-secondary" style="margin-top: 14px; width: 100%; justify-content: center;" onclick="applyPreset(${Math.ceil(c.luts * 1.05)}, ${Math.ceil(c.total_power_mw + 5)}, ${(c.delay_ns + 1.0).toFixed(1)})">
-              Auto-Relax Constraints to Fit Closest Candidate
+
+            <button class="btn-action btn-accent" style="width: 100%; justify-content: center; padding: 14px;" onclick="applyPreset(${Math.ceil(c.luts * 1.05)}, ${Math.ceil(c.total_power_mw + 4)}, ${(c.delay_ns + 0.8).toFixed(1)}); executeSolver();">
+              Auto-Relax Envelope to Fit Closest Design (${Math.ceil(c.luts * 1.05)} LUTs, ${Math.ceil(c.total_power_mw + 4)} mW)
             </button>
           </div>
         `;
         return;
       }
 
-      // Successful Winner
+      // Successful Winner Found
       const w = data.winner;
       currentWinnerName = w.design_name;
 
-      // Calculate stroke dashoffset for circular gauge (circumference = 2 * PI * 40 = 251.2)
+      // Radial meter progress
       const circumference = 251.2;
       const progressOffset = circumference - (circumference * (w.fitness_score / 100.0));
 
-      const timingTag = w.timing_met
-        ? `<span class="meta-tag tag-emerald">TIMING MET (+${w.wns_ns} ns slack @ 100 MHz)</span>`
-        : `<span class="meta-tag tag-amber">TIMING VIOLATED (${w.wns_ns} ns @ 100 MHz | Safe Fmax: ${w.fmax_mhz} MHz)</span>`;
+      const timingPill = w.timing_met
+        ? `<span class="pill-badge emerald">TIMING MET (+${w.wns_ns} ns slack @ 100 MHz)</span>`
+        : `<span class="pill-badge amber">TIMING VIOLATED (${w.wns_ns} ns | Safe Fmax: ${w.fmax_mhz} MHz)</span>`;
 
-      winnerContainer.innerHTML = `
-        <div class="winner-hero-card">
-          <div class="winner-top-row">
-            <div class="winner-title-group">
-              <div style="font-size: 0.75rem; text-transform: uppercase; color: var(--cyan); font-weight: 700; letter-spacing: 0.08em; margin-bottom: 4px;">
-                #1 Optimal Hardware Recommendation
-              </div>
-              <h2>
-                <svg width="28" height="28" fill="none" stroke="var(--cyan)" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2zM9 9h6v6H9V9z"/>
+      // Top 5 Runner-ups rows
+      const altRows = (data.runner_ups || []).map(r => `
+        <tr>
+          <td>#${r.rank}</td>
+          <td style="color: #fff; font-weight: 600;">${r.design_name}</td>
+          <td>${r.filter_type}</td>
+          <td>${r.taps}</td>
+          <td>${r.bit_width}-bit</td>
+          <td>U${r.unroll_factor}</td>
+          <td>${r.alloc_luts}</td>
+          <td>${r.total_power_mw} mW</td>
+          <td>${r.delay_ns} ns</td>
+          <td style="color: var(--cyan); font-weight: 700;">${r.fitness_score}</td>
+        </tr>
+      `).join('');
+
+      container.innerHTML = `
+        <div class="answer-hero-card">
+          <div class="hero-top-flex">
+            <div class="hero-details">
+              <div class="hero-winner-tag">
+                <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
                 </svg>
-                ${w.design_name}
-              </h2>
-              <div class="winner-meta-tags">
-                <span class="meta-tag tag-cyan">${w.filter_type} Filter</span>
-                <span class="meta-tag">${w.taps} Taps</span>
-                <span class="meta-tag">${w.bit_width}-Bit Signed</span>
-                <span class="meta-tag tag-violet">Unroll Factor ${w.unroll_factor}</span>
-                ${timingTag}
+                Optimal Winning Design Found
+              </div>
+              <h2 class="hero-title">${w.design_name}</h2>
+              <div class="hero-pills">
+                <span class="pill-badge cyan">${w.filter_type} Filter</span>
+                <span class="pill-badge">${w.taps} Taps</span>
+                <span class="pill-badge">${w.bit_width}-Bit Signed</span>
+                <span class="pill-badge violet">Unroll Factor ${w.unroll_factor}</span>
+                ${timingPill}
               </div>
             </div>
 
-            <!-- Fitness Radial Meter -->
-            <div class="fitness-gauge-container">
-              <svg class="fitness-circle-svg" viewBox="0 0 100 100">
-                <circle class="circle-bg" cx="50" cy="50" r="40"/>
-                <circle class="circle-progress" cx="50" cy="50" r="40" style="stroke-dashoffset: ${progressOffset};"/>
+            <!-- Fitness Meter -->
+            <div class="fitness-meter-box">
+              <svg class="meter-svg" viewBox="0 0 100 100">
+                <circle class="meter-bg" cx="50" cy="50" r="40"/>
+                <circle class="meter-stroke" cx="50" cy="50" r="40" style="stroke-dashoffset: ${progressOffset};"/>
               </svg>
-              <div class="fitness-score-label">${w.fitness_score}</div>
-              <div class="fitness-sublabel">PPA Fitness</div>
+              <div class="meter-label-num">${w.fitness_score}</div>
+              <div class="meter-caption">Fitness</div>
             </div>
           </div>
 
-          <!-- 6 Hardware Silicon Metric Cards -->
-          <div class="metrics-grid">
-            <div class="metric-card">
-              <div class="metric-name">
-                <span>Logic LUTs</span>
-                <span style="color:var(--cyan);">${w.lut_usage_pct}% Budget</span>
-              </div>
-              <div class="metric-value">${w.alloc_luts} <span style="font-size: 0.8rem; font-weight: 400; color:var(--text-dim);">LUTs</span></div>
-              <div class="metric-estimate">ML Estimate: ${w.est_luts} LUTs</div>
-              <div class="metric-meter">
-                <div class="metric-meter-fill" style="width: ${Math.min(100, w.lut_usage_pct)}%;"></div>
-              </div>
+          <!-- 4 Essential Clean Silicon Metric Tiles -->
+          <div class="silicon-metrics-grid">
+            <div class="metric-tile">
+              <span class="tile-title">Logic LUTs</span>
+              <span class="tile-val">${w.alloc_luts}</span>
+              <span class="tile-sub">${w.lut_usage_pct}% of budget (${w.est_luts} est.)</span>
             </div>
 
-            <div class="metric-card">
-              <div class="metric-name">
-                <span>Registers (FFs)</span>
-                <span>Silicon Slice</span>
-              </div>
-              <div class="metric-value">${w.alloc_ffs} <span style="font-size: 0.8rem; font-weight: 400; color:var(--text-dim);">FFs</span></div>
-              <div class="metric-estimate">ML Estimate: ${w.est_ffs} FFs</div>
-              <div class="metric-meter">
-                <div class="metric-meter-fill" style="width: ${Math.min(100, (w.alloc_ffs / 200) * 100)}%;"></div>
-              </div>
+            <div class="metric-tile">
+              <span class="tile-title">Registers & DSPs</span>
+              <span class="tile-val">${w.alloc_ffs} <span style="font-size:0.9rem; font-weight:400; color:var(--text-dim);">FFs</span></span>
+              <span class="tile-sub">${w.alloc_dsps} DSP48E1 hard blocks</span>
             </div>
 
-            <div class="metric-card">
-              <div class="metric-name">
-                <span>DSP48E1 Blocks</span>
-                <span>Hard Multipliers</span>
-              </div>
-              <div class="metric-value">${w.alloc_dsps} <span style="font-size: 0.8rem; font-weight: 400; color:var(--text-dim);">DSPs</span></div>
-              <div class="metric-estimate">ML Estimate: ${w.est_dsps} DSPs</div>
-              <div class="metric-meter">
-                <div class="metric-meter-fill" style="width: ${Math.min(100, (w.alloc_dsps / 8) * 100)}%;"></div>
-              </div>
+            <div class="metric-tile">
+              <span class="tile-title">Total Power</span>
+              <span class="tile-val">${w.total_power_mw} <span style="font-size:0.9rem; font-weight:400; color:var(--text-dim);">mW</span></span>
+              <span class="tile-sub">Dynamic: ${w.dyn_power_mw} mW | Static: 326 mW</span>
             </div>
 
-            <div class="metric-card">
-              <div class="metric-name">
-                <span>Total On-Chip Power</span>
-                <span style="color:var(--emerald);">${w.power_usage_pct}% Budget</span>
-              </div>
-              <div class="metric-value">${w.total_power_mw} <span style="font-size: 0.8rem; font-weight: 400; color:var(--text-dim);">mW</span></div>
-              <div class="metric-estimate">Static: ${w.static_power_mw} mW | Dyn: ${w.dyn_power_mw} mW</div>
-              <div class="metric-meter">
-                <div class="metric-meter-fill" style="width: ${Math.min(100, w.power_usage_pct)}%;"></div>
-              </div>
-            </div>
-
-            <div class="metric-card">
-              <div class="metric-name">
-                <span>Critical Path Delay</span>
-                <span>Headroom: +${w.delay_margin_ns} ns</span>
-              </div>
-              <div class="metric-value">${w.delay_ns} <span style="font-size: 0.8rem; font-weight: 400; color:var(--text-dim);">ns</span></div>
-              <div class="metric-estimate">Slack (WNS): ${w.wns_ns > 0 ? '+' : ''}${w.wns_ns} ns @ 100 MHz</div>
-              <div class="metric-meter">
-                <div class="metric-meter-fill" style="width: ${Math.min(100, w.delay_usage_pct)}%;"></div>
-              </div>
-            </div>
-
-            <div class="metric-card">
-              <div class="metric-name">
-                <span>Max Clock Frequency</span>
-                <span>Fmax</span>
-              </div>
-              <div class="metric-value">${w.fmax_mhz} <span style="font-size: 0.8rem; font-weight: 400; color:var(--text-dim);">MHz</span></div>
-              <div class="metric-estimate">Target Period: ${data.constraints.clock_ns} ns (100 MHz)</div>
-              <div class="metric-meter">
-                <div class="metric-meter-fill" style="width: ${Math.min(100, (w.fmax_mhz / 200) * 100)}%;"></div>
-              </div>
+            <div class="metric-tile">
+              <span class="tile-title">Critical Delay</span>
+              <span class="tile-val">${w.delay_ns} <span style="font-size:0.9rem; font-weight:400; color:var(--text-dim);">ns</span></span>
+              <span class="tile-sub">Fmax: ${w.fmax_mhz} MHz (Slack: ${w.wns_ns > 0 ? '+' : ''}${w.wns_ns} ns)</span>
             </div>
           </div>
 
-          <!-- Verilog Handoff Box -->
-          <div class="verilog-handoff-box">
-            <div class="verilog-bar">
-              <div class="verilog-file-info">
-                <svg width="18" height="18" fill="none" stroke="var(--cyan)" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/>
+          <!-- RTL Handoff Bar -->
+          <div class="handoff-action-bar">
+            <div class="handoff-file-info">
+              <svg width="20" height="20" fill="none" stroke="var(--cyan)" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+              </svg>
+              <div>
+                <span class="filename">${w.verilog_filename}</span>
+                <div style="font-size: 0.72rem; color: var(--emerald);">Verified Synthesizable RTL on Disk</div>
+              </div>
+            </div>
+
+            <div class="action-btn-group">
+              <button class="btn-action" onclick="toggleVerilogPreview('${w.design_name}')">
+                <svg width="15" height="15" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
                 </svg>
-                <span>output_verilog/${w.verilog_filename}</span>
-                <span class="meta-tag tag-emerald" style="font-size: 0.7rem; padding: 2px 8px;">Verified RTL on Disk</span>
-              </div>
-              <div class="verilog-actions">
-                <button class="btn-action-sm" onclick="copyVerilog()">
-                  <svg width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/>
-                  </svg>
-                  Copy RTL
-                </button>
-                <a class="btn-action-sm" href="/api/verilog/${w.design_name}?download=1" download="${w.verilog_filename}">
-                  <svg width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
-                  </svg>
-                  Download .v
-                </a>
-              </div>
+                View RTL Code
+              </button>
+              <button class="btn-action" onclick="copyVerilog()">
+                <svg width="15" height="15" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/>
+                </svg>
+                Copy RTL
+              </button>
+              <a class="btn-action btn-accent" href="/api/verilog/${w.design_name}?download=1" download="${w.verilog_filename}">
+                <svg width="15" height="15" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
+                </svg>
+                Download .v File
+              </a>
             </div>
-            <pre class="verilog-code-pre" id="verilogCodeViewer">// Loading synthesized RTL Verilog code...</pre>
+          </div>
+
+          <!-- Collapsible Verilog Code Viewer -->
+          <div class="code-viewer-drawer" id="codeViewerDrawer">
+            <div class="code-header-bar">
+              <span>output_verilog/${w.verilog_filename}</span>
+              <span id="codeLineCount">0 lines</span>
+            </div>
+            <pre class="code-block" id="verilogCodeBlock">// Loading RTL code...</pre>
+          </div>
+        </div>
+
+        <!-- Collapsible Design Space Alternatives -->
+        <div class="collapsible-card">
+          <button class="collapsible-trigger" onclick="toggleAlternatives()">
+            <span>Top Alternative Candidates (${(data.runner_ups || []).length} of ${data.valid_count} Valid)</span>
+            <span id="altChevron">▾</span>
+          </button>
+          <div class="collapsible-content" id="altContent">
+            <table class="alt-table">
+              <thead>
+                <tr>
+                  <th>Rank</th>
+                  <th>Design</th>
+                  <th>Type</th>
+                  <th>Taps</th>
+                  <th>Bits</th>
+                  <th>Unroll</th>
+                  <th>LUTs</th>
+                  <th>Power</th>
+                  <th>Delay</th>
+                  <th>Fitness</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${altRows}
+              </tbody>
+            </table>
           </div>
         </div>
       `;
 
-      // Fetch Verilog Preview
-      fetchVerilogCode(w.design_name);
+      // Preload Verilog code in background
+      fetchVerilog(w.design_name);
+    }
 
-      // Render Leaderboard Table
-      if (data.runner_ups && data.runner_ups.length > 0) {
-        leaderboardCard.style.display = 'block';
-        document.getElementById('leaderboardSubtitle').textContent = 
-          `Ranked ${data.valid_count} architectures satisfying all limits out of ${data.total_evaluated} evaluated (${data.search_scope})`;
-
-        const rows = data.runner_ups.map(r => `
-          <tr class="${r.rank === 1 ? 'row-winner' : ''}">
-            <td>#${r.rank}</td>
-            <td style="color:var(--text-main); font-weight:600;">${r.design_name}</td>
-            <td><span class="meta-tag" style="font-size:0.7rem;">${r.filter_type}</span></td>
-            <td>${r.taps}</td>
-            <td>${r.bit_width}-bit</td>
-            <td>U${r.unroll_factor}</td>
-            <td>${r.alloc_luts}</td>
-            <td>${r.total_power_mw}</td>
-            <td>${r.delay_ns}</td>
-            <td style="color:var(--cyan); font-weight:700;">${r.fitness_score}</td>
-          </tr>
-        `).join('');
-
-        document.getElementById('leaderboardBody').innerHTML = rows;
+    // Toggle Verilog Viewer
+    function toggleVerilogPreview(designName) {
+      const drawer = document.getElementById('codeViewerDrawer');
+      if (drawer.classList.contains('open')) {
+        drawer.classList.remove('open');
+      } else {
+        drawer.classList.add('open');
+        fetchVerilog(designName);
       }
     }
 
-    // Fetch Verilog Source Code for Preview
-    async function fetchVerilogCode(designName) {
+    // Fetch Verilog Code
+    async function fetchVerilog(designName) {
       try {
         const res = await fetch(`/api/verilog/${designName}`);
         const data = await res.json();
-        currentVerilogCode = data.code || '// Source file not available';
-        const viewer = document.getElementById('verilogCodeViewer');
-        if (viewer) {
-          viewer.textContent = currentVerilogCode;
-        }
+        currentVerilogCode = data.code || '// Source code not found';
+        const block = document.getElementById('verilogCodeBlock');
+        const count = document.getElementById('codeLineCount');
+        if (block) block.textContent = currentVerilogCode;
+        if (count) count.textContent = `${data.line_count || 0} lines`;
       } catch (e) {
         console.error(e);
       }
     }
 
-    // Copy Verilog to Clipboard
+    // Copy Verilog Code
     function copyVerilog() {
       if (!currentVerilogCode) return;
       navigator.clipboard.writeText(currentVerilogCode).then(() => {
@@ -1467,97 +1565,81 @@
       });
     }
 
+    // Toggle Alternatives Accordion
+    function toggleAlternatives() {
+      const content = document.getElementById('altContent');
+      const chevron = document.getElementById('altChevron');
+      const isOpen = content.classList.contains('open');
+      if (isOpen) {
+        content.classList.remove('open');
+        chevron.textContent = '▾';
+      } else {
+        content.classList.add('open');
+        chevron.textContent = '▴';
+      }
+    }
+
+    // Load Metrics in Hamburger Drawer
+    async function loadMetricsInDrawer() {
+      const container = document.getElementById('drawerMetricsContent');
+      try {
+        const res = await fetch('/api/metrics');
+        const d = await res.json();
+        const met = d.report['Timing Met (WNS >= 0)'];
+        const viol = d.report['Timing Violated (WNS < 0)'];
+
+        container.innerHTML = `
+          <div style="display: flex; justify-content: space-between; align-items: center; margin: 10px 0; background: rgba(30,41,59,0.7); padding: 10px 14px; border-radius: var(--radius-sm);">
+            <span>Overall Accuracy:</span>
+            <strong style="color:var(--emerald); font-size:1.15rem; font-family:var(--font-mono);">${d.accuracy}%</strong>
+          </div>
+          <table style="width: 100%; border-collapse: collapse; font-size: 0.78rem; font-family: var(--font-mono); margin-top: 8px;">
+            <thead>
+              <tr style="color:var(--text-dim); text-align: left; border-bottom: 1px solid rgba(255,255,255,0.08);">
+                <th style="padding: 6px 0;">Class</th>
+                <th style="padding: 6px 4px;">Precision</th>
+                <th style="padding: 6px 4px;">Recall</th>
+                <th style="padding: 6px 4px;">F1</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td style="color:var(--rose); padding: 6px 0;">Violated (0)</td>
+                <td style="padding: 6px 4px;">${viol.precision.toFixed(3)}</td>
+                <td style="padding: 6px 4px;">${viol.recall.toFixed(3)}</td>
+                <td style="padding: 6px 4px;">${viol['f1-score'].toFixed(3)}</td>
+              </tr>
+              <tr>
+                <td style="color:var(--emerald); padding: 6px 0;">Met (1)</td>
+                <td style="padding: 6px 4px;">${met.precision.toFixed(3)}</td>
+                <td style="padding: 6px 4px;">${met.recall.toFixed(3)}</td>
+                <td style="padding: 6px 4px;">${met['f1-score'].toFixed(3)}</td>
+              </tr>
+            </tbody>
+          </table>
+          <div style="font-size: 0.72rem; color: var(--text-dim); margin-top: 10px;">
+            Sample: ${d.total_samples} physical Vivado implementations (80% Train, 20% Stratified Test).
+          </div>
+        `;
+      } catch (e) {
+        container.innerHTML = `<span style="color:var(--rose);">Error loading metrics: ${e.message}</span>`;
+      }
+    }
+
     // Toast Popup Helper
     function showToast(msg) {
       const toast = document.getElementById('toast');
       document.getElementById('toastMsg').textContent = msg;
       toast.classList.add('visible');
-      setTimeout(() => toast.classList.remove('visible'), 3200);
+      setTimeout(() => toast.classList.remove('visible'), 3000);
     }
 
-    // Metrics Modal Handlers
-    async function openMetricsModal() {
-      const modal = document.getElementById('metricsModal');
-      modal.classList.add('open');
-      const content = document.getElementById('metricsModalContent');
-
-      try {
-        const res = await fetch('/api/metrics');
-        const d = await res.json();
-
-        const met = d.report['Timing Met (WNS >= 0)'];
-        const viol = d.report['Timing Violated (WNS < 0)'];
-
-        content.innerHTML = `
-          <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 20px;">
-            <div class="metric-card" style="text-align:center;">
-              <div class="metric-name" style="justify-content:center;">Classifier Accuracy</div>
-              <div class="metric-value" style="color:var(--emerald);">${d.accuracy}%</div>
-              <div class="metric-estimate">Stratified 80/20 Test Set</div>
-            </div>
-            <div class="metric-card" style="text-align:center;">
-              <div class="metric-name" style="justify-content:center;">Total Physical Runs</div>
-              <div class="metric-value">${d.total_samples}</div>
-              <div class="metric-estimate">${d.train_samples} Train | ${d.test_samples} Test</div>
-            </div>
-            <div class="metric-card" style="text-align:center;">
-              <div class="metric-name" style="justify-content:center;">Target Feasibility</div>
-              <div class="metric-value" style="font-size:1.1rem; color:var(--cyan);">WNS &ge; 0</div>
-              <div class="metric-estimate">100 MHz Timing Closure</div>
-            </div>
-          </div>
-
-          <table class="dse-table" style="margin-bottom: 20px;">
-            <thead>
-              <tr>
-                <th>Classification Class</th>
-                <th>Precision</th>
-                <th>Recall</th>
-                <th>F1-Score</th>
-                <th>Support</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td style="color:var(--rose);">Timing Violated (0)</td>
-                <td>${(viol.precision).toFixed(4)}</td>
-                <td>${(viol.recall).toFixed(4)}</td>
-                <td>${(viol['f1-score']).toFixed(4)}</td>
-                <td>${viol.support}</td>
-              </tr>
-              <tr>
-                <td style="color:var(--emerald);">Timing Met (1)</td>
-                <td>${(met.precision).toFixed(4)}</td>
-                <td>${(met.recall).toFixed(4)}</td>
-                <td>${(met['f1-score']).toFixed(4)}</td>
-                <td>${met.support}</td>
-              </tr>
-              <tr style="border-top: 1px solid rgba(255,255,255,0.1); font-weight:600;">
-                <td style="color:#ffffff;">Weighted Average</td>
-                <td>${(d.report['weighted avg'].precision).toFixed(4)}</td>
-                <td>${(d.report['weighted avg'].recall).toFixed(4)}</td>
-                <td>${(d.report['weighted avg']['f1-score']).toFixed(4)}</td>
-                <td>${d.test_samples}</td>
-              </tr>
-            </tbody>
-          </table>
-
-          <div style="background: rgba(15,23,42,0.6); padding: 14px 18px; border-radius: var(--radius-md); font-size: 0.82rem; color: var(--text-muted);">
-            <strong>Summary for Professor:</strong> The Random Forest classifier predicts timing feasibility with <strong>${d.accuracy}% accuracy</strong>, satisfying classification requirements while keeping regression PPA estimates fully decoupled.
-          </div>
-        `;
-      } catch (e) {
-        content.innerHTML = `<div style="color:var(--rose);">Error loading metrics: ${e.message}</div>`;
+    // Keyboard Shortcuts: Enter executes solver; Escape closes drawer
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeDrawer();
+      if (e.key === 'Enter' && document.getElementById('stageInput').style.display !== 'none') {
+        executeSolver();
       }
-    }
-
-    function closeMetricsModal() {
-      document.getElementById('metricsModal').classList.remove('open');
-    }
-
-    // Auto-run initial prediction on page load
-    window.addEventListener('DOMContentLoaded', () => {
-      triggerSolver();
     });
   </script>
 </body>
