@@ -33,7 +33,7 @@
       --radius-md: 14px;
       --radius-lg: 24px;
       --radius-full: 9999px;
-      --transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      --transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
     * {
@@ -77,7 +77,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      background: rgba(8, 12, 22, 0.8);
+      background: rgba(8, 12, 22, 0.85);
       backdrop-filter: blur(20px);
       -webkit-backdrop-filter: blur(20px);
       border-bottom: 1px solid var(--border-subtle);
@@ -191,21 +191,21 @@
       max-width: 1040px;
       width: 100%;
       margin: 0 auto;
-      padding: 40px 24px 60px;
+      padding: 36px 24px 60px;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
     }
 
-    /* STAGE 1: INPUT VIEW (Clean, spacious, uncluttered) */
+    /* STAGE 1: INPUT VIEW */
     .stage-input {
       width: 100%;
       max-width: 660px;
       display: flex;
       flex-direction: column;
       gap: 28px;
-      animation: fadeIn 0.4s ease forwards;
+      animation: fadeIn 0.35s ease forwards;
     }
 
     .hero-header {
@@ -256,7 +256,7 @@
       box-shadow: 0 16px 48px rgba(0, 0, 0, 0.45);
       display: flex;
       flex-direction: column;
-      gap: 26px;
+      gap: 24px;
     }
 
     /* Segmented Filter Scope */
@@ -329,7 +329,7 @@
     }
 
     .field-value-badge input {
-      width: 60px;
+      width: 65px;
       background: transparent;
       border: none;
       color: var(--cyan);
@@ -436,26 +436,29 @@
     }
 
     .preset-btn:hover {
-      background: rgba(6, 182, 212, 0.12);
-      border-color: rgba(6, 182, 212, 0.35);
-      color: var(--cyan);
+      background: rgba(6, 182, 212, 0.15);
+      border-color: rgba(6, 182, 212, 0.4);
+      color: #ffffff;
+      transform: translateY(-1px);
     }
 
-    /* STAGE 2: ANSWER VIEW (Focused, aesthetic, uncluttered) */
+    /* STAGE 2: ANSWER VIEW */
     .stage-answer {
       width: 100%;
-      max-width: 860px;
+      max-width: 900px;
       display: none;
       flex-direction: column;
-      gap: 24px;
-      animation: fadeIn 0.4s ease forwards;
+      gap: 22px;
+      animation: fadeIn 0.35s ease forwards;
     }
 
-    /* Answer Navigation Bar */
+    /* Answer Navigation Bar with Scope Tabs */
     .answer-top-bar {
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
     }
 
     .btn-back-inputs {
@@ -479,10 +482,46 @@
       transform: translateX(-2px);
     }
 
-    .answer-budget-summary {
-      font-size: 0.8rem;
-      font-family: var(--font-mono);
+    /* Scope Quick-Filter on Answer Stage */
+    .answer-scope-switcher {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-full);
+      padding: 3px 6px;
+    }
+
+    .answer-scope-label {
+      font-size: 0.74rem;
       color: var(--text-dim);
+      font-weight: 600;
+      text-transform: uppercase;
+      padding: 0 6px;
+    }
+
+    .scope-tab-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 4px 12px;
+      border-radius: var(--radius-full);
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .scope-tab-btn:hover {
+      color: #ffffff;
+    }
+
+    .scope-tab-btn.active {
+      background: var(--cyan);
+      color: #080c16;
+      font-weight: 700;
+      box-shadow: 0 0 10px var(--cyan-glow);
     }
 
     /* Answer Hero Card */
@@ -492,7 +531,7 @@
       -webkit-backdrop-filter: blur(24px);
       border: 1px solid rgba(6, 182, 212, 0.35);
       border-radius: var(--radius-lg);
-      padding: 36px 40px;
+      padding: 32px 38px;
       box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5), 0 0 40px var(--cyan-glow);
       position: relative;
       overflow: hidden;
@@ -512,7 +551,7 @@
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
-      margin-bottom: 24px;
+      margin-bottom: 22px;
       gap: 20px;
     }
 
@@ -545,11 +584,11 @@
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
-      margin-top: 6px;
+      margin-top: 4px;
     }
 
     .pill-badge {
-      padding: 5px 14px;
+      padding: 4px 12px;
       border-radius: var(--radius-full);
       font-size: 0.8rem;
       font-weight: 600;
@@ -591,8 +630,8 @@
     }
 
     .meter-svg {
-      width: 104px;
-      height: 104px;
+      width: 100px;
+      height: 100px;
       transform: rotate(-90deg);
     }
 
@@ -614,7 +653,7 @@
 
     .meter-label-num {
       position: absolute;
-      top: 25px;
+      top: 24px;
       font-size: 1.55rem;
       font-weight: 800;
       font-family: var(--font-mono);
@@ -627,15 +666,15 @@
       text-transform: uppercase;
       letter-spacing: 0.06em;
       color: var(--text-dim);
-      margin-top: 6px;
+      margin-top: 4px;
     }
 
     /* 4-Column Clean Silicon Metric Grid */
     .silicon-metrics-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 16px;
-      margin-top: 24px;
+      gap: 14px;
+      margin-top: 20px;
     }
 
     @media (max-width: 768px) {
@@ -648,7 +687,7 @@
       background: rgba(15, 23, 42, 0.65);
       border: 1px solid rgba(255, 255, 255, 0.07);
       border-radius: var(--radius-md);
-      padding: 18px;
+      padding: 16px 18px;
       display: flex;
       flex-direction: column;
       gap: 4px;
@@ -667,7 +706,7 @@
     }
 
     .metric-tile .tile-val {
-      font-size: 1.7rem;
+      font-size: 1.65rem;
       font-weight: 800;
       font-family: var(--font-mono);
       color: #ffffff;
@@ -682,15 +721,15 @@
 
     /* RTL Handoff Action Bar */
     .handoff-action-bar {
-      margin-top: 28px;
-      padding: 18px 24px;
+      margin-top: 24px;
+      padding: 16px 22px;
       background: rgba(10, 15, 29, 0.85);
       border: 1px solid var(--border-subtle);
       border-radius: var(--radius-md);
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 16px;
+      gap: 14px;
       flex-wrap: wrap;
     }
 
@@ -751,7 +790,7 @@
     /* Collapsible Verilog Code Viewer */
     .code-viewer-drawer {
       display: none;
-      margin-top: 16px;
+      margin-top: 14px;
       background: #050811;
       border: 1px solid var(--border-subtle);
       border-radius: var(--radius-md);
@@ -785,7 +824,7 @@
       white-space: pre;
     }
 
-    /* Collapsible Alternatives / Leaderboard */
+    /* Collapsible Alternatives */
     .collapsible-card {
       background: var(--bg-card);
       border: 1px solid var(--border-subtle);
@@ -1099,17 +1138,17 @@
         </button>
       </div>
 
-      <!-- Quick Preset Suggestions -->
+      <!-- Quick Preset Suggestions (Clicking immediately applies and runs!) -->
       <div class="preset-row">
         <span class="preset-label">Presets:</span>
-        <button class="preset-btn" onclick="applyPreset(250, 345, 20.0)">🌿 Low-Power (250 LUT)</button>
-        <button class="preset-btn" onclick="applyPreset(450, 365, 15.0)">⚡ Balanced (450 LUT)</button>
-        <button class="preset-btn" onclick="applyPreset(800, 385, 9.5)">🚀 High-Speed (800 LUT)</button>
-        <button class="preset-btn" onclick="applyPreset(1400, 440, 25.0)">🎯 32-Tap Filter (1400 LUT)</button>
+        <button class="preset-btn" onclick="applyPresetAndRun(250, 345, 20.0, '🌿 Low-Power')">🌿 Low-Power (250 LUT)</button>
+        <button class="preset-btn" onclick="applyPresetAndRun(450, 365, 15.0, '⚡ Balanced')">⚡ Balanced (450 LUT)</button>
+        <button class="preset-btn" onclick="applyPresetAndRun(800, 385, 9.5, '🚀 High-Speed')">🚀 High-Speed (800 LUT)</button>
+        <button class="preset-btn" onclick="applyPresetAndRun(1400, 440, 25.0, '🎯 32-Tap')">🎯 32-Tap Filter (1400 LUT)</button>
       </div>
     </section>
 
-    <!-- STAGE 2: CLEAN ANSWER VIEW (Revealed only after user inputs) -->
+    <!-- STAGE 2: CLEAN ANSWER VIEW -->
     <section class="stage-answer" id="stageAnswer">
       <!-- Top Action Bar -->
       <div class="answer-top-bar">
@@ -1119,8 +1158,14 @@
           </svg>
           Adjust Constraints
         </button>
-        <div class="answer-budget-summary" id="answerSummaryLabel">
-          Budget: &le; 300 LUTs | &le; 360 mW | &le; 20.0 ns
+
+        <!-- Dynamic Scope Switcher directly on Answer Page! -->
+        <div class="answer-scope-switcher">
+          <span class="answer-scope-label">Filter:</span>
+          <button class="scope-tab-btn active" id="tabScopeALL" onclick="switchAnswerScope('ALL')">All</button>
+          <button class="scope-tab-btn" id="tabScopeLPF" onclick="switchAnswerScope('LPF')">LPF</button>
+          <button class="scope-tab-btn" id="tabScopeHPF" onclick="switchAnswerScope('HPF')">HPF</button>
+          <button class="scope-tab-btn" id="tabScopeBPF" onclick="switchAnswerScope('BPF')">BPF</button>
         </div>
       </div>
 
@@ -1228,7 +1273,7 @@
     });
 
     // Preset Applicator
-    function applyPreset(luts, power, delay) {
+    function applyPresetValues(luts, power, delay) {
       document.getElementById('numLuts').value = luts;
       document.getElementById('sliderLuts').value = luts;
       document.getElementById('numPower').value = power;
@@ -1237,20 +1282,42 @@
       document.getElementById('sliderDelay').value = delay;
       const freq = (1000.0 / delay).toFixed(1);
       document.getElementById('labelMinFreq').textContent = `Equivalent Min Freq: ${freq} MHz`;
-      showToast(`Set constraints: ${luts} LUTs, ${power} mW, ${delay} ns`);
+    }
+
+    function applyPresetAndRun(luts, power, delay, name) {
+      applyPresetValues(luts, power, delay);
+      showToast(`Applied ${name}: ${luts} LUTs, ${power} mW, ${delay} ns`);
+      executeSolver();
     }
 
     function applyPresetAndClose(luts, power, delay) {
-      applyPreset(luts, power, delay);
+      applyPresetValues(luts, power, delay);
       closeDrawer();
       executeSolver();
     }
 
-    // Filter Topology Selection
+    // Filter Topology Selection (Input Stage)
     function selectFilter(ftype) {
       currentFilter = ftype;
+      syncScopeButtons(ftype);
+    }
+
+    // Filter Topology Selection (Answer Stage Quick-Switch)
+    function switchAnswerScope(ftype) {
+      currentFilter = ftype;
+      syncScopeButtons(ftype);
+      executeSolver();
+    }
+
+    function syncScopeButtons(ftype) {
+      // Sync Input Stage pills
       document.querySelectorAll('#scopeSelector .scope-pill').forEach(btn => {
         btn.classList.toggle('active', btn.getAttribute('data-filter') === ftype);
+      });
+      // Sync Answer Stage pills
+      ['ALL', 'LPF', 'HPF', 'BPF'].forEach(t => {
+        const el = document.getElementById('tabScope' + t);
+        if (el) el.classList.toggle('active', t === ftype);
       });
     }
 
@@ -1293,7 +1360,7 @@
       const maxDelay = parseFloat(document.getElementById('numDelay').value);
 
       const btn = document.getElementById('btnSolve');
-      btn.innerHTML = `<span style="display:inline-block; animation: spin 1s linear infinite;">⟳</span> Searching 144 Designs...`;
+      btn.innerHTML = `<span style="display:inline-block; animation: spin 1s linear infinite;">⟳</span> Evaluating Designs...`;
 
       try {
         const res = await fetch('/api/solve', {
@@ -1327,9 +1394,7 @@
     // Render Answer Stage
     function renderAnswer(data) {
       const container = document.getElementById('answerContent');
-      const summaryLabel = document.getElementById('answerSummaryLabel');
-
-      summaryLabel.textContent = `Budget: ≤ ${data.constraints.max_luts} LUTs | ≤ ${data.constraints.max_power_mw} mW | ≤ ${data.constraints.max_delay_ns} ns`;
+      syncScopeButtons(currentFilter);
 
       if (data.status === 'no_valid_design') {
         const b = data.bottlenecks.map(item => `
@@ -1343,9 +1408,12 @@
 
         container.innerHTML = `
           <div style="background: rgba(244, 63, 94, 0.08); border: 1px solid rgba(244, 63, 94, 0.35); border-radius: var(--radius-lg); padding: 36px 40px;">
-            <h3 style="color: var(--rose); font-size: 1.4rem; font-weight: 700; margin-bottom: 8px;">No Valid Architecture Fits All Constraints</h3>
-            <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 20px;">
-              Out of ${data.total_evaluated} candidate designs evaluated, none simultaneously met all 3 physical limits.
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+              <h3 style="color: var(--rose); font-size: 1.35rem; font-weight: 700;">No Candidate Meets All Limits Concurrently</h3>
+              <span class="pill-badge amber" style="font-size:0.75rem;">${data.search_scope}</span>
+            </div>
+            <p style="color: var(--text-muted); font-size: 0.88rem; margin-bottom: 20px;">
+              Evaluated <strong>${data.total_evaluated} candidate designs</strong> within your specified envelope.
             </p>
 
             <div style="display: flex; flex-direction: column; gap: 10px; margin-bottom: 24px;">
@@ -1355,11 +1423,11 @@
             <div style="background: rgba(15, 23, 42, 0.6); padding: 18px; border-radius: var(--radius-md); font-size: 0.88rem; margin-bottom: 20px;">
               <span style="color: #ffffff; font-weight: 600;">Closest Viable Design: </span>
               <code style="color: var(--cyan); font-weight: 700;">${c.design_name}</code> (${c.taps} Taps, ${c.bit_width}-bit, Unroll ${c.unroll_factor}) &mdash;
-              Requires ${c.luts} LUTs, ${c.total_power_mw} mW, ${c.delay_ns} ns.
+              Needs ${c.luts} LUTs, ${c.total_power_mw} mW, ${c.delay_ns} ns.
             </div>
 
-            <button class="btn-action btn-accent" style="width: 100%; justify-content: center; padding: 14px;" onclick="applyPreset(${Math.ceil(c.luts * 1.05)}, ${Math.ceil(c.total_power_mw + 4)}, ${(c.delay_ns + 0.8).toFixed(1)}); executeSolver();">
-              Auto-Relax Envelope to Fit Closest Design (${Math.ceil(c.luts * 1.05)} LUTs, ${Math.ceil(c.total_power_mw + 4)} mW)
+            <button class="btn-action btn-accent" style="width: 100%; justify-content: center; padding: 14px;" onclick="applyPresetValues(${Math.ceil(c.luts * 1.05)}, ${Math.ceil(c.total_power_mw + 4)}, ${(c.delay_ns + 0.8).toFixed(1)}); executeSolver();">
+              Auto-Relax Constraints to Fit ${c.design_name} (${Math.ceil(c.luts * 1.05)} LUTs, ${Math.ceil(c.total_power_mw + 4)} mW)
             </button>
           </div>
         `;
@@ -1374,16 +1442,19 @@
       const circumference = 251.2;
       const progressOffset = circumference - (circumference * (w.fitness_score / 100.0));
 
-      const timingPill = w.timing_met
-        ? `<span class="pill-badge emerald">TIMING MET (+${w.wns_ns} ns slack @ 100 MHz)</span>`
-        : `<span class="pill-badge amber">TIMING VIOLATED (${w.wns_ns} ns | Safe Fmax: ${w.fmax_mhz} MHz)</span>`;
+      // Clear timing disclosure
+      const timingBadge = w.timing_met
+        ? `<span class="pill-badge emerald">100 MHz TIMING MET (+${w.wns_ns} ns slack)</span>`
+        : `<span class="pill-badge amber">100 MHz SLACK: ${w.wns_ns} ns (Safe Fmax: ${w.fmax_mhz} MHz)</span>`;
+
+      const delayBudgetBadge = `<span class="pill-badge" style="background:rgba(6,182,212,0.1); border-color:rgba(6,182,212,0.3); color:var(--cyan);">Delay Budget Met (${w.delay_ns} &le; ${data.constraints.max_delay_ns} ns)</span>`;
 
       // Top 5 Runner-ups rows
       const altRows = (data.runner_ups || []).map(r => `
-        <tr>
+        <tr style="${r.rank === 1 ? 'background:rgba(6,182,212,0.06); font-weight:600;' : ''}">
           <td>#${r.rank}</td>
           <td style="color: #fff; font-weight: 600;">${r.design_name}</td>
-          <td>${r.filter_type}</td>
+          <td><span class="pill-badge" style="font-size:0.7rem; padding:2px 8px;">${r.filter_type}</span></td>
           <td>${r.taps}</td>
           <td>${r.bit_width}-bit</td>
           <td>U${r.unroll_factor}</td>
@@ -1402,15 +1473,16 @@
                 <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
                 </svg>
-                Optimal Winning Design Found
+                #1 Optimal Architecture Recommendation (${data.search_scope})
               </div>
               <h2 class="hero-title">${w.design_name}</h2>
               <div class="hero-pills">
-                <span class="pill-badge cyan">${w.filter_type} Filter</span>
+                <span class="pill-badge cyan">${w.filter_type} Topology</span>
                 <span class="pill-badge">${w.taps} Taps</span>
                 <span class="pill-badge">${w.bit_width}-Bit Signed</span>
                 <span class="pill-badge violet">Unroll Factor ${w.unroll_factor}</span>
-                ${timingPill}
+                ${delayBudgetBadge}
+                ${timingBadge}
               </div>
             </div>
 
@@ -1428,27 +1500,27 @@
           <!-- 4 Essential Clean Silicon Metric Tiles -->
           <div class="silicon-metrics-grid">
             <div class="metric-tile">
-              <span class="tile-title">Logic LUTs</span>
-              <span class="tile-val">${w.alloc_luts}</span>
-              <span class="tile-sub">${w.lut_usage_pct}% of budget (${w.est_luts} est.)</span>
+              <span class="tile-title">Logic LUTs Allocation</span>
+              <span class="tile-val">${w.alloc_luts} <span style="font-size:0.85rem; font-weight:400; color:var(--text-dim);">LUTs</span></span>
+              <span class="tile-sub">${w.lut_usage_pct}% of ${data.constraints.max_luts} limit (${w.est_luts} est.)</span>
             </div>
 
             <div class="metric-tile">
-              <span class="tile-title">Registers & DSPs</span>
-              <span class="tile-val">${w.alloc_ffs} <span style="font-size:0.9rem; font-weight:400; color:var(--text-dim);">FFs</span></span>
+              <span class="tile-title">Registers & Multipliers</span>
+              <span class="tile-val">${w.alloc_ffs} <span style="font-size:0.85rem; font-weight:400; color:var(--text-dim);">FFs</span></span>
               <span class="tile-sub">${w.alloc_dsps} DSP48E1 hard blocks</span>
             </div>
 
             <div class="metric-tile">
-              <span class="tile-title">Total Power</span>
-              <span class="tile-val">${w.total_power_mw} <span style="font-size:0.9rem; font-weight:400; color:var(--text-dim);">mW</span></span>
-              <span class="tile-sub">Dynamic: ${w.dyn_power_mw} mW | Static: 326 mW</span>
+              <span class="tile-title">Total On-Chip Power</span>
+              <span class="tile-val">${w.total_power_mw} <span style="font-size:0.85rem; font-weight:400; color:var(--text-dim);">mW</span></span>
+              <span class="tile-sub">${w.power_usage_pct}% of budget (Dyn: ${w.dyn_power_mw} mW)</span>
             </div>
 
             <div class="metric-tile">
-              <span class="tile-title">Critical Delay</span>
-              <span class="tile-val">${w.delay_ns} <span style="font-size:0.9rem; font-weight:400; color:var(--text-dim);">ns</span></span>
-              <span class="tile-sub">Fmax: ${w.fmax_mhz} MHz (Slack: ${w.wns_ns > 0 ? '+' : ''}${w.wns_ns} ns)</span>
+              <span class="tile-title">Critical Path Delay</span>
+              <span class="tile-val">${w.delay_ns} <span style="font-size:0.85rem; font-weight:400; color:var(--text-dim);">ns</span></span>
+              <span class="tile-sub">Margin: +${w.delay_margin_ns} ns | Fmax: ${w.fmax_mhz} MHz</span>
             </div>
           </div>
 
@@ -1500,7 +1572,7 @@
         <!-- Collapsible Design Space Alternatives -->
         <div class="collapsible-card">
           <button class="collapsible-trigger" onclick="toggleAlternatives()">
-            <span>Top Alternative Candidates (${(data.runner_ups || []).length} of ${data.valid_count} Valid)</span>
+            <span>Top Verified Candidates (${(data.runner_ups || []).length} of ${data.valid_count} Valid Designs)</span>
             <span id="altChevron">▾</span>
           </button>
           <div class="collapsible-content" id="altContent">
