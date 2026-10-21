@@ -25,18 +25,52 @@ from model_utils import HardwarePhysicsTransformer
 DEFAULT_MODEL_PATH = "fir_rf_model.pkl"
 DEFAULT_DATASET_PATH = "vivado_real_dataset.csv"
 VERILOG_DIR = "output_verilog"
-DEVICE_STATIC_POWER_W = 0.3260  # Virtex-7 690T baseline static leakage
+DEVICE_STATIC_POWER_W = 0.3260  # Virtex-7 690T baseline static leakage (326.0 mW)
 DEFAULT_CLOCK_NS = 10.000       # Target clock period constraint (10.0 ns = 100.0 MHz)
+
+# High-level Application Preset Profiles
+APPLICATION_PROFILES = {
+    "iot": {
+        "name": "Ultra-Low Power IoT Sensor",
+        "description": "Ultra-low power and area envelope for battery-operated IoT nodes",
+        "max_luts": 150.0,
+        "max_power": 150.0,
+        "max_delay": 40.0,
+    },
+    "audio": {
+        "name": "Consumer Audio DSP",
+        "description": "Balanced latency, power, and fidelity for embedded audio processing",
+        "max_luts": 400.0,
+        "max_power": 350.0,
+        "max_delay": 15.0,
+    },
+    "telecom": {
+        "name": "High-Speed 5G Telecom / Radar",
+        "description": "High-throughput and ultra-low latency for 5G baseband and radar signal chains",
+        "max_luts": 800.0,
+        "max_power": 600.0,
+        "max_delay": 5.0,
+    },
+}
 
 
 def parse_arguments():
-    """Parse user CLI arguments for IoT constraints or classification metrics."""
+    """Parse user CLI arguments for IoT constraints, application profiles, or classification metrics."""
     parser = argparse.ArgumentParser(
         description="AI-Assisted IoT Constraint Solver & FPGA FIR Filter Recommendation Engine",
         formatter_class=argparse.RawTextHelpFormatter,
     )
 
-    # 1. IoT Constraint Inputs
+    # 1. High-Level Application Preset Profile
+    parser.add_argument(
+        "--application",
+        type=lambda s: s.strip().lower(),
+        choices=list(APPLICATION_PROFILES.keys()),
+        default=None,
+        help="Application preset profile: 'iot', 'audio', or 'telecom' (automatically configures LUT, Power, and Delay limits)",
+    )
+
+    # 2. Hardware Physical Constraint Inputs (Manual)
     parser.add_argument(
         "--filter",
         type=lambda s: s.strip().upper(),
@@ -47,17 +81,17 @@ def parse_arguments():
     parser.add_argument(
         "--max-luts",
         type=float,
-        help="Maximum allowed Logic LUTs budget (e.g., 200, 500, 1000)",
+        help="Maximum allowed Logic LUTs budget (e.g., 150, 400, 800)",
     )
     parser.add_argument(
         "--max-power",
         type=float,
-        help="Maximum allowed Total On-Chip Power budget in milliwatts (mW) (e.g., 345, 360, 380)",
+        help="Maximum allowed Power budget in milliwatts (mW) (e.g., 150, 350, 600)",
     )
     parser.add_argument(
         "--max-delay",
         type=float,
-        help="Maximum allowed critical path delay in nanoseconds (ns) (e.g., 8.0, 15.0, 25.0)",
+        help="Maximum allowed critical path delay in nanoseconds (ns) (e.g., 5.0, 15.0, 40.0)",
     )
     parser.add_argument(
         "--clock-ns",
@@ -89,23 +123,46 @@ def parse_arguments():
     if args.metrics:
         return args
 
-    # Otherwise validate required IoT constraint inputs (global search: filter is optional)
-    missing = []
-    if args.max_luts is None:
-        missing.append("--max-luts (e.g., --max-luts 300)")
-    if args.max_power is None:
-        missing.append("--max-power (e.g., --max-power 360)")
-    if args.max_delay is None:
-        missing.append("--max-delay (e.g., --max-delay 15.0)")
+    # 3. Application Preset Profile Override & Notification
+    if args.application:
+        profile = APPLICATION_PROFILES[args.application]
+        args.max_luts = profile["max_luts"]
+        args.max_power = profile["max_power"]
+        args.max_delay = profile["max_delay"]
 
-    if missing:
-        print("\n[!] Input Error: Missing required IoT constraints.")
-        print("    Please specify the physical limits:")
-        for m in missing:
-            print(f"      * {m}")
-        print("\n    Example: python predict_ppa.py --max-luts 300 --max-power 360 --max-delay 15.0")
-        print("    Or run with '--metrics' to view classification performance.\n")
-        sys.exit(1)
+        print("\n" + "=" * 75)
+        print(f"  [+] LOADED APPLICATION PROFILE: '{args.application.upper()}' ({profile['name']})")
+        print("===========================================================================")
+        print(f"      - Description            : {profile['description']}")
+        print(f"      - Physical Limits Set    :")
+        print(f"          * Max Logic LUTs     : <= {args.max_luts:.1f} LUTs")
+        if args.max_power < DEVICE_STATIC_POWER_W * 1000.0:
+            print(f"          * Max Power Limit    : <= {args.max_power:.1f} mW (Active dynamic switching budget)")
+        else:
+            print(f"          * Max Power Limit    : <= {args.max_power:.1f} mW (Total on-chip dissipation)")
+        print(f"          * Max Critical Delay : <= {args.max_delay:.2f} ns (Min Freq: {1000.0/args.max_delay:.1f} MHz)")
+        print("===========================================================================\n")
+    else:
+        # Otherwise validate required IoT constraint inputs (global search: filter is optional)
+        missing = []
+        if args.max_luts is None:
+            missing.append("--max-luts (e.g., --max-luts 300)")
+        if args.max_power is None:
+            missing.append("--max-power (e.g., --max-power 360)")
+        if args.max_delay is None:
+            missing.append("--max-delay (e.g., --max-delay 15.0)")
+
+        if missing:
+            print("\n[!] Input Error: Missing required constraints.")
+            print("    You can either choose a high-level application preset:")
+            print("      python predict_ppa.py --application [iot | audio | telecom]")
+            print("    Or specify physical hardware limits manually:")
+            for m in missing:
+                print(f"      * {m}")
+            print("\n    Example: python predict_ppa.py --application iot")
+            print("    Example: python predict_ppa.py --max-luts 300 --max-power 360 --max-delay 15.0")
+            print("    Or run with '--metrics' to view classification performance.\n")
+            sys.exit(1)
 
     # Sanity bounds check
     if args.max_luts <= 0:
@@ -289,9 +346,22 @@ def solve_iot_constraints(args, pipeline):
     ]
 
     # 3. Filter candidates by user constraints
+    is_dyn_power_budget = args.max_power < (DEVICE_STATIC_POWER_W * 1000.0)
+    if is_dyn_power_budget:
+        pwr_mask = cand_df["Dyn_Power_mW"] <= args.max_power
+        pwr_col = "Dyn_Power_mW"
+        pwr_label = f"{args.max_power:.1f} mW (Active Dynamic Switching Limit)"
+        pwr_margin_budget = max(5.0, args.max_power)
+    else:
+        pwr_mask = cand_df["Total_Power_mW"] <= args.max_power
+        pwr_col = "Total_Power_mW"
+        pwr_label = f"{args.max_power:.1f} mW (Total On-Chip Dissipation)"
+        static_p_mw = DEVICE_STATIC_POWER_W * 1000.0
+        pwr_margin_budget = max(5.0, args.max_power - static_p_mw)
+
     valid_mask = (
         (cand_df["LUTs"] <= args.max_luts)
-        & (cand_df["Total_Power_mW"] <= args.max_power)
+        & pwr_mask
         & (cand_df["Delay_ns"] <= args.max_delay)
     )
     valid_df = cand_df[valid_mask].copy()
@@ -300,7 +370,7 @@ def solve_iot_constraints(args, pipeline):
     if valid_df.empty:
         # Identify the closest candidate (minimal normalized violation)
         lut_violation = np.maximum(0.0, (cand_df["LUTs"] - args.max_luts) / args.max_luts)
-        pwr_violation = np.maximum(0.0, (cand_df["Total_Power_mW"] - args.max_power) / args.max_power)
+        pwr_violation = np.maximum(0.0, (cand_df[pwr_col] - args.max_power) / args.max_power)
         dly_violation = np.maximum(0.0, (cand_df["Delay_ns"] - args.max_delay) / args.max_delay)
         total_deficit = lut_violation + pwr_violation + dly_violation
         cand_df["Deficit"] = total_deficit
@@ -311,19 +381,21 @@ def solve_iot_constraints(args, pipeline):
         print("===========================================================================")
         print("  [USER CONSTRAINTS]:")
         print(f"      - Search Scope          : {search_scope_str}")
+        if hasattr(args, "application") and args.application:
+            print(f"      - Application Preset    : {args.application.upper()} ({APPLICATION_PROFILES[args.application]['name']})")
         print(f"      - Max Logic LUTs Budget : {args.max_luts:.1f} LUTs")
-        print(f"      - Max Power Dissipation : {args.max_power:.1f} mW")
+        print(f"      - Max Power Limit       : {pwr_label}")
         print(f"      - Max Critical Delay    : {args.max_delay:.2f} ns (Min Freq: {1000.0/args.max_delay:.1f} MHz)")
         print("-" * 75)
         print("  [!] NO VALID DESIGN MEETS ALL CONSTRAINTS CONCURRENTLY!")
         print(f"      Total Evaluated   : {total_evaluated} candidate designs")
         print(f"      Closest Candidate : {closest['Design_Name']}")
-        print(f"      Candidate Metrics : LUTs = {closest['LUTs']:.1f}, Power = {closest['Total_Power_mW']:.1f} mW, Delay = {closest['Delay_ns']:.2f} ns")
+        print(f"      Candidate Metrics : LUTs = {closest['LUTs']:.1f}, Power = {closest[pwr_col]:.1f} mW, Delay = {closest['Delay_ns']:.2f} ns")
         print("      Bottlenecks:")
         if closest["LUTs"] > args.max_luts:
             print(f"        * Exceeded LUTs by {closest['LUTs'] - args.max_luts:.1f} LUTs")
-        if closest["Total_Power_mW"] > args.max_power:
-            print(f"        * Exceeded Power by {closest['Total_Power_mW'] - args.max_power:.1f} mW")
+        if closest[pwr_col] > args.max_power:
+            print(f"        * Exceeded Power by {closest[pwr_col] - args.max_power:.1f} mW")
         if closest["Delay_ns"] > args.max_delay:
             print(f"        * Exceeded Delay by {closest['Delay_ns'] - args.max_delay:.2f} ns")
         print("\n      Recommendation: Relax the bottleneck constraint above to find valid configurations.")
@@ -331,17 +403,14 @@ def solve_iot_constraints(args, pipeline):
         sys.exit(0)
 
     # 5. Rank surviving candidates by Multi-Objective PPA & Capability Fitness Score
-    # A. Dynamic Power Margin (evaluates margin against active switching budget, ignoring constant static leakage)
-    static_p_mw = DEVICE_STATIC_POWER_W * 1000.0
-    dyn_budget = max(5.0, args.max_power - static_p_mw)
-    pwr_margin = np.clip((dyn_budget - valid_df["Dyn_Power_mW"]) / dyn_budget, 0.0, 1.0)
+    pwr_margin = np.clip((pwr_margin_budget - valid_df["Dyn_Power_mW"]) / pwr_margin_budget, 0.0, 1.0)
 
-    # B. Area & Timing Margins
+    # Area & Timing Margins
     lut_margin = (args.max_luts - valid_df["LUTs"]) / args.max_luts
     dly_margin = (args.max_delay - valid_df["Delay_ns"]) / args.max_delay
     ppa_margin = 0.40 * pwr_margin + 0.35 * lut_margin + 0.25 * dly_margin
 
-    # C. DSP Capability Bonus (rewards higher tap order, precision, and throughput when budgets permit)
+    # DSP Capability Bonus (rewards higher tap order, precision, and throughput when budgets permit)
     cap_score = (
         0.50 * (valid_df["Taps"] / 32.0)
         + 0.30 * (valid_df["Bit_Width"] / 16.0)
@@ -371,8 +440,10 @@ def solve_iot_constraints(args, pipeline):
     print("===========================================================================")
     print("  [USER CONSTRAINTS]:")
     print(f"      - Search Scope           : {search_scope_str}")
+    if hasattr(args, "application") and args.application:
+        print(f"      - Application Preset     : {args.application.upper()} ({APPLICATION_PROFILES[args.application]['name']})")
     print(f"      - Max Allowed Logic LUTs : {args.max_luts:.1f} LUTs")
-    print(f"      - Max Allowed Total Power: {args.max_power:.1f} mW")
+    print(f"      - Max Allowed Power      : {pwr_label}")
     print(f"      - Max Allowed Delay      : {args.max_delay:.2f} ns (Min Freq: {1000.0/args.max_delay:.1f} MHz)")
     print(f"      - Target Clock Constraint: {target_clock_ns:.3f} ns ({target_freq_mhz:.1f} MHz)")
     print("-" * 75)
