@@ -3,16 +3,16 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>AuraFPGA - AI-Assisted FIR Architecture Recommendation Studio</title>
-  <meta name="description" content="Minimal, aesthetic AI-powered FPGA Design Space Exploration engine for IoT FIR filters.">
+  <title>AuraFPGA - Application-Driven FPGA Architecture Studio</title>
+  <meta name="description" content="Application-driven AI-assisted FPGA Design Space Exploration studio for IoT, Audio, and 5G Telecom FIR filters.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
       --bg-dark: #080c16;
-      --bg-card: rgba(15, 23, 42, 0.65);
-      --bg-card-hover: rgba(30, 41, 59, 0.75);
+      --bg-card: rgba(15, 23, 42, 0.7);
+      --bg-card-hover: rgba(30, 41, 59, 0.85);
       --border-subtle: rgba(255, 255, 255, 0.08);
       --border-focus: rgba(6, 182, 212, 0.5);
       --cyan: #06b6d4;
@@ -45,8 +45,8 @@
     body {
       background-color: var(--bg-dark);
       background-image: 
-        radial-gradient(circle at 20% 10%, rgba(6, 182, 212, 0.08) 0%, transparent 45%),
-        radial-gradient(circle at 80% 20%, rgba(139, 92, 246, 0.09) 0%, transparent 50%),
+        radial-gradient(circle at 20% 10%, rgba(6, 182, 212, 0.09) 0%, transparent 45%),
+        radial-gradient(circle at 80% 20%, rgba(139, 92, 246, 0.1) 0%, transparent 50%),
         radial-gradient(circle at 50% 90%, rgba(59, 130, 246, 0.06) 0%, transparent 50%);
       color: var(--text-main);
       font-family: var(--font-main);
@@ -185,13 +185,13 @@
       transition: var(--transition);
     }
 
-    /* Main Viewport Container */
+    /* Main Container */
     main.content-wrapper {
       flex: 1;
-      max-width: 1040px;
       width: 100%;
+      max-width: 980px;
       margin: 0 auto;
-      padding: 36px 24px 60px;
+      padding: 40px 24px 60px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -201,7 +201,7 @@
     /* STAGE 1: INPUT VIEW */
     .stage-input {
       width: 100%;
-      max-width: 660px;
+      max-width: 760px;
       display: flex;
       flex-direction: column;
       gap: 28px;
@@ -230,7 +230,7 @@
     }
 
     .hero-header h2 {
-      font-size: 2.25rem;
+      font-size: 2.3rem;
       font-weight: 800;
       letter-spacing: -0.03em;
       line-height: 1.15;
@@ -241,8 +241,9 @@
     .hero-header p {
       font-size: 0.95rem;
       color: var(--text-muted);
-      max-width: 480px;
+      max-width: 580px;
       margin: 0 auto;
+      line-height: 1.5;
     }
 
     /* Glass Input Card */
@@ -257,6 +258,148 @@
       display: flex;
       flex-direction: column;
       gap: 24px;
+    }
+
+    /* Application Presets Grid */
+    .app-presets-section {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .app-presets-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .app-presets-label {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .app-presets-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    @media (max-width: 680px) {
+      .app-presets-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .app-card {
+      background: rgba(15, 23, 42, 0.75);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 16px 14px;
+      cursor: pointer;
+      transition: var(--transition);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      position: relative;
+      text-align: left;
+    }
+
+    .app-card:hover {
+      background: rgba(30, 41, 59, 0.85);
+      border-color: rgba(6, 182, 212, 0.4);
+      transform: translateY(-2px);
+    }
+
+    .app-card.active {
+      background: linear-gradient(145deg, rgba(6, 182, 212, 0.15), rgba(15, 23, 42, 0.9));
+      border: 1px solid var(--cyan);
+      box-shadow: 0 0 20px var(--cyan-glow);
+    }
+
+    .app-card.active::before {
+      content: 'ACTIVE PRESET';
+      position: absolute;
+      top: -9px;
+      right: 12px;
+      font-size: 0.65rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      background: var(--cyan);
+      color: #080c16;
+      padding: 2px 8px;
+      border-radius: var(--radius-full);
+      box-shadow: 0 0 10px var(--cyan-glow);
+    }
+
+    .app-card-top {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .app-card-icon {
+      font-size: 1.35rem;
+      line-height: 1;
+    }
+
+    .app-card-name {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .app-card-desc {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      line-height: 1.35;
+      min-height: 32px;
+    }
+
+    .app-card-specs {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--cyan);
+      background: rgba(6, 182, 212, 0.08);
+      border: 1px solid rgba(6, 182, 212, 0.2);
+      padding: 4px 8px;
+      border-radius: var(--radius-sm);
+      margin-top: auto;
+    }
+
+    /* Active Application Confirmation Banner */
+    .app-status-banner {
+      background: rgba(6, 182, 212, 0.08);
+      border: 1px solid rgba(6, 182, 212, 0.25);
+      border-radius: var(--radius-md);
+      padding: 12px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.82rem;
+      flex-wrap: wrap;
+    }
+
+    .app-status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .app-limits-tag {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--cyan);
+      background: rgba(15, 23, 42, 0.8);
+      padding: 3px 10px;
+      border-radius: var(--radius-full);
+      border: 1px solid rgba(6, 182, 212, 0.3);
     }
 
     /* Segmented Filter Scope */
@@ -329,7 +472,7 @@
     }
 
     .field-value-badge input {
-      width: 65px;
+      width: 70px;
       background: transparent;
       border: none;
       color: var(--cyan);
@@ -401,43 +544,46 @@
     }
 
     .btn-solve-primary:hover {
-      box-shadow: 0 12px 40px rgba(6, 182, 212, 0.55);
       transform: translateY(-2px);
+      box-shadow: 0 12px 36px rgba(6, 182, 212, 0.5);
       filter: brightness(1.08);
     }
 
-    /* Quick Preset Chips */
+    .btn-solve-primary:active {
+      transform: translateY(0);
+    }
+
+    /* Quick Preset Badges Footer */
     .preset-row {
       display: flex;
       align-items: center;
       justify-content: center;
       flex-wrap: wrap;
       gap: 10px;
+      font-size: 0.82rem;
     }
 
     .preset-label {
-      font-size: 0.78rem;
       color: var(--text-dim);
       font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
     }
 
     .preset-btn {
       background: rgba(255, 255, 255, 0.04);
       border: 1px solid var(--border-subtle);
-      color: var(--text-muted);
-      padding: 6px 14px;
       border-radius: var(--radius-full);
+      padding: 6px 14px;
+      color: var(--text-muted);
+      cursor: pointer;
+      font-family: var(--font-main);
       font-size: 0.8rem;
       font-weight: 500;
-      cursor: pointer;
       transition: var(--transition);
     }
 
     .preset-btn:hover {
       background: rgba(6, 182, 212, 0.15);
-      border-color: rgba(6, 182, 212, 0.4);
+      border-color: rgba(6, 182, 212, 0.35);
       color: #ffffff;
       transform: translateY(-1px);
     }
@@ -445,19 +591,18 @@
     /* STAGE 2: ANSWER VIEW */
     .stage-answer {
       width: 100%;
-      max-width: 900px;
       display: none;
       flex-direction: column;
-      gap: 22px;
-      animation: fadeIn 0.35s ease forwards;
+      gap: 20px;
+      animation: fadeIn 0.4s ease forwards;
     }
 
-    /* Answer Navigation Bar with Scope Tabs */
     .answer-top-bar {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 16px;
+      width: 100%;
+      gap: 12px;
       flex-wrap: wrap;
     }
 
@@ -717,6 +862,7 @@
       font-size: 0.73rem;
       color: var(--text-dim);
       font-family: var(--font-mono);
+      line-height: 1.35;
     }
 
     /* RTL Handoff Action Bar */
@@ -914,8 +1060,8 @@
       top: 0;
       right: 0;
       bottom: 0;
-      width: 440px;
-      max-width: 90vw;
+      width: 480px;
+      max-width: 92vw;
       background: #0d1322;
       border-left: 1px solid var(--border-subtle);
       box-shadow: -10px 0 40px rgba(0, 0, 0, 0.6);
@@ -1039,7 +1185,7 @@
       </div>
       <div class="brand-text">
         <h1>AuraFPGA</h1>
-        <span>AI Architecture Studio</span>
+        <span>Application-Driven DSE Studio</span>
       </div>
     </div>
 
@@ -1064,12 +1210,66 @@
     <!-- STAGE 1: CLEAN INPUT VIEW -->
     <section class="stage-input" id="stageInput">
       <div class="hero-header">
-        <div class="hero-badge">AI Constraint Solver</div>
-        <h2>Find Your Optimal FPGA Core</h2>
-        <p>Enter your IoT physical limits. Our ML surrogate model instantly evaluates 144 architectures and selects the best synthesizable RTL module.</p>
+        <div class="hero-badge">Application-Driven Constraint Solver</div>
+        <h2>Find Your Optimal FPGA FIR Core</h2>
+        <p>Select your high-level application preset or enter custom limits. Our ML surrogate model evaluates 144 architectures and hands off verified RTL.</p>
       </div>
 
       <div class="input-card">
+        
+        <!-- Application Presets Selection Grid -->
+        <div class="app-presets-section">
+          <div class="app-presets-header">
+            <span class="app-presets-label">
+              <svg width="18" height="18" fill="none" stroke="var(--cyan)" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/>
+              </svg>
+              Select Target Application Preset
+            </span>
+            <span style="font-size: 0.74rem; color: var(--text-dim);">High-level use cases</span>
+          </div>
+
+          <div class="app-presets-grid">
+            <div class="app-card active" id="appCard-iot" onclick="selectApplication('iot')">
+              <div class="app-card-top">
+                <span class="app-card-icon">🌿</span>
+                <span class="app-card-name">Ultra-Low Power IoT</span>
+              </div>
+              <div class="app-card-desc">Battery sensor nodes & remote telemetry</div>
+              <div class="app-card-specs">&le; 150 LUTs | 150 mW | 40 ns</div>
+            </div>
+
+            <div class="app-card" id="appCard-audio" onclick="selectApplication('audio')">
+              <div class="app-card-top">
+                <span class="app-card-icon">🎧</span>
+                <span class="app-card-name">Consumer Audio DSP</span>
+              </div>
+              <div class="app-card-desc">Balanced consumer electronics & voice DSP</div>
+              <div class="app-card-specs">&le; 400 LUTs | 350 mW | 15 ns</div>
+            </div>
+
+            <div class="app-card" id="appCard-telecom" onclick="selectApplication('telecom')">
+              <div class="app-card-top">
+                <span class="app-card-icon">📡</span>
+                <span class="app-card-name">5G Telecom / Radar</span>
+              </div>
+              <div class="app-card-desc">High-throughput 5G baseband & radar chains</div>
+              <div class="app-card-specs">&le; 800 LUTs | 600 mW | 5 ns</div>
+            </div>
+          </div>
+
+          <!-- Active Profile Confirmation Banner -->
+          <div class="app-status-banner" id="appStatusBanner">
+            <div class="app-status-badge">
+              <span id="bannerIcon">🌿</span>
+              <span>Active Preset: <span id="bannerName" style="color:var(--cyan);">Ultra-Low Power IoT Sensor</span></span>
+            </div>
+            <div class="app-limits-tag" id="bannerLimits">
+              LUTs &le; 150 | Power &le; 150 mW (Dyn) | Delay &le; 40.0 ns
+            </div>
+          </div>
+        </div>
+
         <!-- Topology Selector -->
         <div class="field-group">
           <div class="field-label">Filter Topology Scope</div>
@@ -1086,13 +1286,13 @@
           <div class="field-header">
             <span class="field-label">Max Logic LUTs Budget</span>
             <div class="field-value-badge">
-              <input type="number" id="numLuts" value="300" min="50" max="2500" step="10">
+              <input type="number" id="numLuts" value="150" min="10" max="2500" step="10">
               <span class="unit">LUTs</span>
             </div>
           </div>
-          <input type="range" id="sliderLuts" class="slider-input" min="50" max="2500" step="10" value="300">
+          <input type="range" id="sliderLuts" class="slider-input" min="10" max="2500" step="10" value="150">
           <div class="field-footer">
-            <span>50 LUTs</span>
+            <span>10 LUTs</span>
             <span>2,500 LUTs</span>
           </div>
         </div>
@@ -1100,16 +1300,16 @@
         <!-- 2. Max Power -->
         <div class="field-group">
           <div class="field-header">
-            <span class="field-label">Max Total Power Budget</span>
+            <span class="field-label" id="labelPower">Max Power Budget</span>
             <div class="field-value-badge">
-              <input type="number" id="numPower" value="360" min="330" max="500" step="1">
+              <input type="number" id="numPower" value="150" min="10" max="800" step="1">
               <span class="unit">mW</span>
             </div>
           </div>
-          <input type="range" id="sliderPower" class="slider-input" min="330" max="500" step="1" value="360">
+          <input type="range" id="sliderPower" class="slider-input" min="10" max="800" step="1" value="150">
           <div class="field-footer">
-            <span>Baseline static: 326 mW</span>
-            <span>500 mW</span>
+            <span id="footerPowerMode">Dynamic Switching limit (&lt; 326 mW static)</span>
+            <span>800 mW</span>
           </div>
         </div>
 
@@ -1118,14 +1318,14 @@
           <div class="field-header">
             <span class="field-label">Max Critical Delay</span>
             <div class="field-value-badge">
-              <input type="number" id="numDelay" value="20.0" min="4.0" max="35.0" step="0.5">
+              <input type="number" id="numDelay" value="40.0" min="2.0" max="50.0" step="0.5">
               <span class="unit">ns</span>
             </div>
           </div>
-          <input type="range" id="sliderDelay" class="slider-input" min="4.0" max="35.0" step="0.5" value="20.0">
+          <input type="range" id="sliderDelay" class="slider-input" min="2.0" max="50.0" step="0.5" value="40.0">
           <div class="field-footer">
-            <span id="labelMinFreq">Equivalent Min Freq: 50.0 MHz</span>
-            <span>35.0 ns</span>
+            <span id="labelMinFreq">Equivalent Min Freq: 25.0 MHz</span>
+            <span>50.0 ns</span>
           </div>
         </div>
 
@@ -1138,13 +1338,12 @@
         </button>
       </div>
 
-      <!-- Quick Preset Suggestions (Clicking immediately applies and runs!) -->
+      <!-- Quick Preset Suggestions -->
       <div class="preset-row">
-        <span class="preset-label">Presets:</span>
-        <button class="preset-btn" onclick="applyPresetAndRun(250, 345, 20.0, '🌿 Low-Power')">🌿 Low-Power (250 LUT)</button>
-        <button class="preset-btn" onclick="applyPresetAndRun(450, 365, 15.0, '⚡ Balanced')">⚡ Balanced (450 LUT)</button>
-        <button class="preset-btn" onclick="applyPresetAndRun(800, 385, 9.5, '🚀 High-Speed')">🚀 High-Speed (800 LUT)</button>
-        <button class="preset-btn" onclick="applyPresetAndRun(1400, 440, 25.0, '🎯 32-Tap')">🎯 32-Tap Filter (1400 LUT)</button>
+        <span class="preset-label">Quick Presets:</span>
+        <button class="preset-btn" onclick="selectApplicationAndRun('iot')">🌿 IoT (150 LUT | 150 mW)</button>
+        <button class="preset-btn" onclick="selectApplicationAndRun('audio')">🎧 Audio (400 LUT | 350 mW)</button>
+        <button class="preset-btn" onclick="selectApplicationAndRun('telecom')">📡 Telecom (800 LUT | 600 mW)</button>
       </div>
     </section>
 
@@ -1159,7 +1358,7 @@
           Adjust Constraints
         </button>
 
-        <!-- Dynamic Scope Switcher directly on Answer Page! -->
+        <!-- Dynamic Scope Switcher directly on Answer Page -->
         <div class="answer-scope-switcher">
           <span class="answer-scope-label">Filter:</span>
           <button class="scope-tab-btn active" id="tabScopeALL" onclick="switchAnswerScope('ALL')">All</button>
@@ -1199,25 +1398,21 @@
         </div>
       </div>
 
-      <!-- Section 2: Quick Presets -->
+      <!-- Section 2: Application Profiles -->
       <div>
-        <div class="drawer-section-title">Application Presets</div>
+        <div class="drawer-section-title">Application Preset Profiles</div>
         <div style="display: flex; flex-direction: column; gap: 8px;">
-          <button class="preset-btn" style="text-align: left; padding: 10px 14px; border-radius: var(--radius-sm);" onclick="applyPresetAndClose(250, 345, 20.0)">
-            <strong style="color:#fff;">🌿 Ultra Low-Power IoT</strong>
-            <div style="font-size:0.75rem; color:var(--text-dim);">&le; 250 LUTs | 345 mW | 20.0 ns</div>
+          <button class="preset-btn" style="text-align: left; padding: 12px 14px; border-radius: var(--radius-sm);" onclick="selectApplicationAndRun('iot')">
+            <strong style="color:#fff;">🌿 Ultra-Low Power IoT Sensor</strong>
+            <div style="font-size:0.75rem; color:var(--text-dim); margin-top:2px;">&le; 150 LUTs | 150 mW (Dyn) | 40.0 ns (25.0 MHz)</div>
           </button>
-          <button class="preset-btn" style="text-align: left; padding: 10px 14px; border-radius: var(--radius-sm);" onclick="applyPresetAndClose(450, 365, 15.0)">
-            <strong style="color:#fff;">⚡ Balanced Edge DSP</strong>
-            <div style="font-size:0.75rem; color:var(--text-dim);">&le; 450 LUTs | 365 mW | 15.0 ns</div>
+          <button class="preset-btn" style="text-align: left; padding: 12px 14px; border-radius: var(--radius-sm);" onclick="selectApplicationAndRun('audio')">
+            <strong style="color:#fff;">🎧 Consumer Audio DSP</strong>
+            <div style="font-size:0.75rem; color:var(--text-dim); margin-top:2px;">&le; 400 LUTs | 350 mW | 15.0 ns (66.7 MHz)</div>
           </button>
-          <button class="preset-btn" style="text-align: left; padding: 10px 14px; border-radius: var(--radius-sm);" onclick="applyPresetAndClose(800, 385, 9.5)">
-            <strong style="color:#fff;">🚀 High-Speed 100MHz</strong>
-            <div style="font-size:0.75rem; color:var(--text-dim);">&le; 800 LUTs | 385 mW | 9.5 ns</div>
-          </button>
-          <button class="preset-btn" style="text-align: left; padding: 10px 14px; border-radius: var(--radius-sm);" onclick="applyPresetAndClose(1400, 440, 25.0)">
-            <strong style="color:#fff;">🎯 High-Order 32-Tap</strong>
-            <div style="font-size:0.75rem; color:var(--text-dim);">&le; 1400 LUTs | 440 mW | 25.0 ns</div>
+          <button class="preset-btn" style="text-align: left; padding: 12px 14px; border-radius: var(--radius-sm);" onclick="selectApplicationAndRun('telecom')">
+            <strong style="color:#fff;">📡 5G Telecom / Radar</strong>
+            <div style="font-size:0.75rem; color:var(--text-dim); margin-top:2px;">&le; 800 LUTs | 600 mW | 5.0 ns (200.0 MHz)</div>
           </button>
         </div>
       </div>
@@ -1245,6 +1440,47 @@
   </div>
 
   <script>
+    // Application preset profiles dictionary
+    const APPLICATION_PROFILES = {
+      iot: {
+        id: 'iot',
+        name: 'Ultra-Low Power IoT Sensor',
+        badge: '🌿 Ultra-Low Power IoT',
+        icon: '🌿',
+        tagline: 'Battery-operated sensor nodes & telemetry',
+        max_luts: 150.0,
+        max_power: 150.0,
+        max_delay: 40.0,
+        limits_text: 'LUTs ≤ 150 | Power ≤ 150 mW (Dyn) | Delay ≤ 40.0 ns',
+        power_mode: 'Dynamic Switching Limit (< 326 mW static)'
+      },
+      audio: {
+        id: 'audio',
+        name: 'Consumer Audio DSP',
+        badge: '🎧 Consumer Audio DSP',
+        icon: '🎧',
+        tagline: 'Balanced consumer electronics & voice DSP',
+        max_luts: 400.0,
+        max_power: 350.0,
+        max_delay: 15.0,
+        limits_text: 'LUTs ≤ 400 | Power ≤ 350 mW | Delay ≤ 15.0 ns',
+        power_mode: 'Total On-Chip Dissipation (≥ 326 mW static)'
+      },
+      telecom: {
+        id: 'telecom',
+        name: 'High-Speed 5G Telecom / Radar',
+        badge: '📡 5G Telecom & Radar',
+        icon: '📡',
+        tagline: 'High-throughput 5G baseband & radar chains',
+        max_luts: 800.0,
+        max_power: 600.0,
+        max_delay: 5.0,
+        limits_text: 'LUTs ≤ 800 | Power ≤ 600 mW | Delay ≤ 5.0 ns',
+        power_mode: 'Total On-Chip Dissipation (≥ 326 mW static)'
+      }
+    };
+
+    let currentApplication = 'iot';
     let currentFilter = 'ALL';
     let currentVerilogCode = '';
     let currentWinnerName = '';
@@ -1256,43 +1492,84 @@
 
       slider.addEventListener('input', (e) => {
         num.value = e.target.value;
+        currentApplication = null; // Mark as custom if user slides manually
+        updateAppCardActiveState();
         if (callback) callback(e.target.value);
       });
 
       num.addEventListener('input', (e) => {
         slider.value = e.target.value;
+        currentApplication = null; // Mark as custom if user types manually
+        updateAppCardActiveState();
         if (callback) callback(e.target.value);
       });
     }
 
     bindSync('sliderLuts', 'numLuts');
-    bindSync('sliderPower', 'numPower');
+    bindSync('sliderPower', 'numPower', (val) => {
+      const p = parseFloat(val);
+      const mode = p < 326.0
+        ? 'Dynamic Switching Limit (< 326 mW static)'
+        : 'Total On-Chip Dissipation (≥ 326 mW static)';
+      document.getElementById('footerPowerMode').textContent = mode;
+    });
     bindSync('sliderDelay', 'numDelay', (val) => {
       const freq = (1000.0 / parseFloat(val)).toFixed(1);
       document.getElementById('labelMinFreq').textContent = `Equivalent Min Freq: ${freq} MHz`;
     });
 
-    // Preset Applicator
-    function applyPresetValues(luts, power, delay) {
-      document.getElementById('numLuts').value = luts;
-      document.getElementById('sliderLuts').value = luts;
-      document.getElementById('numPower').value = power;
-      document.getElementById('sliderPower').value = power;
-      document.getElementById('numDelay').value = delay;
-      document.getElementById('sliderDelay').value = delay;
-      const freq = (1000.0 / delay).toFixed(1);
-      document.getElementById('labelMinFreq').textContent = `Equivalent Min Freq: ${freq} MHz`;
+    // Select Application Profile
+    function selectApplication(appKey) {
+      if (APPLICATION_PROFILES[appKey]) {
+        currentApplication = appKey;
+        const prof = APPLICATION_PROFILES[appKey];
+        
+        // Update input fields
+        document.getElementById('numLuts').value = prof.max_luts;
+        document.getElementById('sliderLuts').value = prof.max_luts;
+        document.getElementById('numPower').value = prof.max_power;
+        document.getElementById('sliderPower').value = prof.max_power;
+        document.getElementById('numDelay').value = prof.max_delay;
+        document.getElementById('sliderDelay').value = prof.max_delay;
+
+        // Update footer labels
+        document.getElementById('footerPowerMode').textContent = prof.power_mode;
+        const freq = (1000.0 / prof.max_delay).toFixed(1);
+        document.getElementById('labelMinFreq').textContent = `Equivalent Min Freq: ${freq} MHz`;
+
+        // Update confirmation banner
+        document.getElementById('bannerIcon').textContent = prof.icon;
+        document.getElementById('bannerName').textContent = prof.name;
+        document.getElementById('bannerLimits').textContent = prof.limits_text;
+
+        updateAppCardActiveState();
+        showToast(`Loaded ${prof.name} preset`);
+      }
     }
 
-    function applyPresetAndRun(luts, power, delay, name) {
-      applyPresetValues(luts, power, delay);
-      showToast(`Applied ${name}: ${luts} LUTs, ${power} mW, ${delay} ns`);
+    function updateAppCardActiveState() {
+      ['iot', 'audio', 'telecom'].forEach(key => {
+        const card = document.getElementById('appCard-' + key);
+        if (card) {
+          card.classList.toggle('active', currentApplication === key);
+        }
+      });
+      const banner = document.getElementById('appStatusBanner');
+      if (!currentApplication) {
+        document.getElementById('bannerIcon').textContent = '⚙️';
+        document.getElementById('bannerName').textContent = 'Custom Hardware Envelope';
+        document.getElementById('bannerLimits').textContent = `LUTs ≤ ${document.getElementById('numLuts').value} | Power ≤ ${document.getElementById('numPower').value} mW | Delay ≤ ${document.getElementById('numDelay').value} ns`;
+      }
+    }
+
+    function selectApplicationAndRun(appKey) {
+      selectApplication(appKey);
+      closeDrawer();
       executeSolver();
     }
 
-    function applyPresetAndClose(luts, power, delay) {
-      applyPresetValues(luts, power, delay);
-      closeDrawer();
+    function switchAnswerApplication(appKey) {
+      selectApplication(appKey);
       executeSolver();
     }
 
@@ -1367,6 +1644,7 @@
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
+            application: currentApplication,
             max_luts: maxLuts,
             max_power: maxPower,
             max_delay: maxDelay,
@@ -1426,7 +1704,7 @@
               Needs ${c.luts} LUTs, ${c.total_power_mw} mW, ${c.delay_ns} ns.
             </div>
 
-            <button class="btn-action btn-accent" style="width: 100%; justify-content: center; padding: 14px;" onclick="applyPresetValues(${Math.ceil(c.luts * 1.05)}, ${Math.ceil(c.total_power_mw + 4)}, ${(c.delay_ns + 0.8).toFixed(1)}); executeSolver();">
+            <button class="btn-action btn-accent" style="width: 100%; justify-content: center; padding: 14px;" onclick="applyRelaxedValues(${Math.ceil(c.luts * 1.05)}, ${Math.ceil(c.total_power_mw + 4)}, ${(c.delay_ns + 0.8).toFixed(1)})">
               Auto-Relax Constraints to Fit ${c.design_name} (${Math.ceil(c.luts * 1.05)} LUTs, ${Math.ceil(c.total_power_mw + 4)} mW)
             </button>
           </div>
@@ -1442,12 +1720,22 @@
       const circumference = 251.2;
       const progressOffset = circumference - (circumference * (w.fitness_score / 100.0));
 
-      // Clear timing disclosure
+      // Timing disclosure
       const timingBadge = w.timing_met
         ? `<span class="pill-badge emerald">100 MHz TIMING MET (+${w.wns_ns} ns slack)</span>`
         : `<span class="pill-badge amber">100 MHz SLACK: ${w.wns_ns} ns (Safe Fmax: ${w.fmax_mhz} MHz)</span>`;
 
       const delayBudgetBadge = `<span class="pill-badge" style="background:rgba(6,182,212,0.1); border-color:rgba(6,182,212,0.3); color:var(--cyan);">Delay Budget Met (${w.delay_ns} &le; ${data.constraints.max_delay_ns} ns)</span>`;
+
+      // Application preset pill
+      const appBadge = data.application_profile
+        ? `<span class="pill-badge violet" style="font-weight:700;">${data.application_profile.badge}</span>`
+        : `<span class="pill-badge" style="background:rgba(255,255,255,0.06);">⚙️ Custom Hardware Limits</span>`;
+
+      // Power tile subtitle
+      const pwrTileSub = data.is_dyn_power_budget
+        ? `<span class="tile-sub">${w.power_usage_pct}% of ${data.constraints.max_power_mw} mW dyn budget (Total: ${w.total_power_mw} mW)</span>`
+        : `<span class="tile-sub">${w.power_usage_pct}% of ${data.constraints.max_power_mw} mW budget (Dyn: ${w.dyn_power_mw} mW)</span>`;
 
       // Top 5 Runner-ups rows
       const altRows = (data.runner_ups || []).map(r => `
@@ -1477,6 +1765,7 @@
               </div>
               <h2 class="hero-title">${w.design_name}</h2>
               <div class="hero-pills">
+                ${appBadge}
                 <span class="pill-badge cyan">${w.filter_type} Topology</span>
                 <span class="pill-badge">${w.taps} Taps</span>
                 <span class="pill-badge">${w.bit_width}-Bit Signed</span>
@@ -1497,12 +1786,12 @@
             </div>
           </div>
 
-          <!-- 4 Essential Clean Silicon Metric Tiles -->
+          <!-- 4 Essential Silicon Metric Tiles -->
           <div class="silicon-metrics-grid">
             <div class="metric-tile">
               <span class="tile-title">Logic LUTs Allocation</span>
               <span class="tile-val">${w.alloc_luts} <span style="font-size:0.85rem; font-weight:400; color:var(--text-dim);">LUTs</span></span>
-              <span class="tile-sub">${w.lut_usage_pct}% of ${data.constraints.max_luts} limit (${w.est_luts} est.)</span>
+              <span class="tile-sub">${w.lut_usage_pct}% of ${data.constraints.max_luts} budget (${w.est_luts} est.)</span>
             </div>
 
             <div class="metric-tile">
@@ -1512,9 +1801,9 @@
             </div>
 
             <div class="metric-tile">
-              <span class="tile-title">Total On-Chip Power</span>
+              <span class="tile-title">Power Dissipation</span>
               <span class="tile-val">${w.total_power_mw} <span style="font-size:0.85rem; font-weight:400; color:var(--text-dim);">mW</span></span>
-              <span class="tile-sub">${w.power_usage_pct}% of budget (Dyn: ${w.dyn_power_mw} mW)</span>
+              ${pwrTileSub}
             </div>
 
             <div class="metric-tile">
@@ -1603,6 +1892,18 @@
       fetchVerilog(w.design_name);
     }
 
+    function applyRelaxedValues(luts, power, delay) {
+      document.getElementById('numLuts').value = luts;
+      document.getElementById('sliderLuts').value = luts;
+      document.getElementById('numPower').value = power;
+      document.getElementById('sliderPower').value = power;
+      document.getElementById('numDelay').value = delay;
+      document.getElementById('sliderDelay').value = delay;
+      currentApplication = null;
+      updateAppCardActiveState();
+      executeSolver();
+    }
+
     // Toggle Verilog Viewer
     function toggleVerilogPreview(designName) {
       const drawer = document.getElementById('codeViewerDrawer');
@@ -1651,46 +1952,83 @@
       }
     }
 
-    // Load Metrics in Hamburger Drawer
+    // Load Dual Metrics in Hamburger Drawer (Train & Test)
     async function loadMetricsInDrawer() {
       const container = document.getElementById('drawerMetricsContent');
       try {
         const res = await fetch('/api/metrics');
         const d = await res.json();
-        const met = d.report['Timing Met (WNS >= 0)'];
-        const viol = d.report['Timing Violated (WNS < 0)'];
+        const testMet = d.test_report['Timing Met (WNS >= 0)'];
+        const testViol = d.test_report['Timing Violated (WNS < 0)'];
+        const trainMet = d.train_report['Timing Met (WNS >= 0)'];
+        const trainViol = d.train_report['Timing Violated (WNS < 0)'];
 
         container.innerHTML = `
-          <div style="display: flex; justify-content: space-between; align-items: center; margin: 10px 0; background: rgba(30,41,59,0.7); padding: 10px 14px; border-radius: var(--radius-sm);">
-            <span>Overall Accuracy:</span>
-            <strong style="color:var(--emerald); font-size:1.15rem; font-family:var(--font-mono);">${d.accuracy}%</strong>
+          <!-- Training Report -->
+          <div style="background: rgba(30,41,59,0.5); border: 1px solid rgba(255,255,255,0.06); border-radius: var(--radius-sm); padding: 12px; margin-top: 8px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 6px;">
+              <span style="font-weight:700; color:#fff; font-size:0.8rem;">[1] Training Set (${d.train_samples} samples)</span>
+              <strong style="color:var(--emerald); font-family:var(--font-mono); font-size:0.85rem;">${d.train_accuracy}% Acc</strong>
+            </div>
+            <table style="width: 100%; border-collapse: collapse; font-size: 0.74rem; font-family: var(--font-mono);">
+              <thead>
+                <tr style="color:var(--text-dim); text-align: left; border-bottom: 1px solid rgba(255,255,255,0.08);">
+                  <th style="padding: 4px 0;">Class</th>
+                  <th style="padding: 4px 2px;">Prec</th>
+                  <th style="padding: 4px 2px;">Rec</th>
+                  <th style="padding: 4px 2px;">F1</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td style="color:var(--rose); padding: 4px 0;">Violated (0)</td>
+                  <td style="padding: 4px 2px;">${trainViol.precision.toFixed(3)}</td>
+                  <td style="padding: 4px 2px;">${trainViol.recall.toFixed(3)}</td>
+                  <td style="padding: 4px 2px;">${trainViol['f1-score'].toFixed(3)}</td>
+                </tr>
+                <tr>
+                  <td style="color:var(--emerald); padding: 4px 0;">Met (1)</td>
+                  <td style="padding: 4px 2px;">${trainMet.precision.toFixed(3)}</td>
+                  <td style="padding: 4px 2px;">${trainMet.recall.toFixed(3)}</td>
+                  <td style="padding: 4px 2px;">${trainMet['f1-score'].toFixed(3)}</td>
+                </tr>
+              </tbody>
+            </table>
           </div>
-          <table style="width: 100%; border-collapse: collapse; font-size: 0.78rem; font-family: var(--font-mono); margin-top: 8px;">
-            <thead>
-              <tr style="color:var(--text-dim); text-align: left; border-bottom: 1px solid rgba(255,255,255,0.08);">
-                <th style="padding: 6px 0;">Class</th>
-                <th style="padding: 6px 4px;">Precision</th>
-                <th style="padding: 6px 4px;">Recall</th>
-                <th style="padding: 6px 4px;">F1</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td style="color:var(--rose); padding: 6px 0;">Violated (0)</td>
-                <td style="padding: 6px 4px;">${viol.precision.toFixed(3)}</td>
-                <td style="padding: 6px 4px;">${viol.recall.toFixed(3)}</td>
-                <td style="padding: 6px 4px;">${viol['f1-score'].toFixed(3)}</td>
-              </tr>
-              <tr>
-                <td style="color:var(--emerald); padding: 6px 0;">Met (1)</td>
-                <td style="padding: 6px 4px;">${met.precision.toFixed(3)}</td>
-                <td style="padding: 6px 4px;">${met.recall.toFixed(3)}</td>
-                <td style="padding: 6px 4px;">${met['f1-score'].toFixed(3)}</td>
-              </tr>
-            </tbody>
-          </table>
+
+          <!-- Testing Report -->
+          <div style="background: rgba(30,41,59,0.5); border: 1px solid rgba(6,182,212,0.25); border-radius: var(--radius-sm); padding: 12px; margin-top: 10px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 6px;">
+              <span style="font-weight:700; color:var(--cyan); font-size:0.8rem;">[2] Testing Set (${d.test_samples} samples)</span>
+              <strong style="color:var(--emerald); font-family:var(--font-mono); font-size:0.85rem;">${d.test_accuracy}% Acc</strong>
+            </div>
+            <table style="width: 100%; border-collapse: collapse; font-size: 0.74rem; font-family: var(--font-mono);">
+              <thead>
+                <tr style="color:var(--text-dim); text-align: left; border-bottom: 1px solid rgba(255,255,255,0.08);">
+                  <th style="padding: 4px 0;">Class</th>
+                  <th style="padding: 4px 2px;">Prec</th>
+                  <th style="padding: 4px 2px;">Rec</th>
+                  <th style="padding: 4px 2px;">F1</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td style="color:var(--rose); padding: 4px 0;">Violated (0)</td>
+                  <td style="padding: 4px 2px;">${testViol.precision.toFixed(3)}</td>
+                  <td style="padding: 4px 2px;">${testViol.recall.toFixed(3)}</td>
+                  <td style="padding: 4px 2px;">${testViol['f1-score'].toFixed(3)}</td>
+                </tr>
+                <tr>
+                  <td style="color:var(--emerald); padding: 4px 0;">Met (1)</td>
+                  <td style="padding: 4px 2px;">${testMet.precision.toFixed(3)}</td>
+                  <td style="padding: 4px 2px;">${testMet.recall.toFixed(3)}</td>
+                  <td style="padding: 4px 2px;">${testMet['f1-score'].toFixed(3)}</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
           <div style="font-size: 0.72rem; color: var(--text-dim); margin-top: 10px;">
-            Sample: ${d.total_samples} physical Vivado implementations (80% Train, 20% Stratified Test).
+            Target: <code>Timing_Met</code> (WNS &ge; 0 at 100 MHz board clock). Stratified 80/20 train/test split across 144 physical implementations.
           </div>
         `;
       } catch (e) {
@@ -1713,6 +2051,9 @@
         executeSolver();
       }
     });
+
+    // Initialize with IoT profile on load
+    selectApplication('iot');
   </script>
 </body>
 </html>

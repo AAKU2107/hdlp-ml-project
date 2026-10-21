@@ -27,8 +27,48 @@ BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 MODEL_PATH = os.path.join(BASE_DIR, "fir_rf_model.pkl")
 DATASET_PATH = os.path.join(BASE_DIR, "vivado_real_dataset.csv")
 VERILOG_DIR = os.path.join(BASE_DIR, "output_verilog")
-DEVICE_STATIC_POWER_W = 0.3260  # Virtex-7 690T static leakage (326 mW)
-DEFAULT_CLOCK_NS = 10.000       # 10.0 ns = 100 MHz
+DEVICE_STATIC_POWER_W = 0.3260  # Virtex-7 690T static leakage (326.0 mW)
+DEFAULT_CLOCK_NS = 10.000       # 10.0 ns = 100.0 MHz
+
+# High-Level Application Preset Profiles (Consistent with predict_ppa.py)
+APPLICATION_PROFILES = {
+    "iot": {
+        "id": "iot",
+        "name": "Ultra-Low Power IoT Sensor",
+        "badge": "🌿 Ultra-Low Power IoT",
+        "icon": "🌿",
+        "tagline": "Battery-operated sensor nodes & telemetry",
+        "description": "Ultra-low power and area envelope for battery-operated IoT nodes",
+        "max_luts": 150.0,
+        "max_power": 150.0,
+        "max_delay": 40.0,
+        "power_mode": "Active dynamic switching budget (< 326.0 mW leakage)"
+    },
+    "audio": {
+        "id": "audio",
+        "name": "Consumer Audio DSP",
+        "badge": "🎧 Consumer Audio DSP",
+        "icon": "🎧",
+        "tagline": "Balanced consumer electronics, soundbars & voice DSP",
+        "description": "Balanced latency, power, and fidelity for embedded audio processing",
+        "max_luts": 400.0,
+        "max_power": 350.0,
+        "max_delay": 15.0,
+        "power_mode": "Total on-chip dissipation"
+    },
+    "telecom": {
+        "id": "telecom",
+        "name": "High-Speed 5G Telecom / Radar",
+        "badge": "📡 5G Telecom & Radar",
+        "icon": "📡",
+        "tagline": "High-throughput 5G baseband & radar beamforming",
+        "description": "High-throughput and ultra-low latency for 5G baseband and radar signal chains",
+        "max_luts": 800.0,
+        "max_power": 600.0,
+        "max_delay": 5.0,
+        "power_mode": "Total on-chip dissipation"
+    },
+}
 
 app = Flask(__name__, template_folder=os.path.join(BASE_DIR, "templates"), static_folder=os.path.join(BASE_DIR, "static"))
 
@@ -45,12 +85,21 @@ def get_model():
     return REGRESSION_MODEL
 
 
-def evaluate_dse(max_luts, max_power_mw, max_delay_ns, filter_type=None, clock_ns=DEFAULT_CLOCK_NS):
+def evaluate_dse(max_luts=300.0, max_power_mw=360.0, max_delay_ns=20.0, filter_type=None, clock_ns=DEFAULT_CLOCK_NS, application=None):
     """
     Evaluates design space across candidate FIR architectures using the hybrid ML model.
-    Returns structured results including winner, runner-ups, and constraint status.
+    Supports application preset profiles ('iot', 'audio', 'telecom') or custom hardware constraints.
+    Returns structured results including winner, runner-ups, application metadata, and constraint status.
     """
     pipeline = get_model()
+
+    app_profile = None
+    if application and str(application).strip().lower() in APPLICATION_PROFILES:
+        app_key = str(application).strip().lower()
+        app_profile = APPLICATION_PROFILES[app_key]
+        max_luts = app_profile["max_luts"]
+        max_power_mw = app_profile["max_power"]
+        max_delay_ns = app_profile["max_delay"]
 
     if filter_type and filter_type.upper() in ["LPF", "HPF", "BPF"]:
         filter_types = [filter_type.upper()]
@@ -108,10 +157,26 @@ def evaluate_dse(max_luts, max_power_mw, max_delay_ns, filter_type=None, clock_n
         for _, r in cand_df.iterrows()
     ]
 
-    # Filter by user constraints
+    # Power Constraint Handling (Dynamic switching vs Total on-chip dissipation)
+    # The Virtex-7 baseline static leakage is 326.0 mW.
+    # When a budget < 326.0 mW is given (e.g. IoT limit of 150 mW), evaluate against dynamic switching power.
+    is_dyn_power_budget = max_power_mw < (DEVICE_STATIC_POWER_W * 1000.0)
+    if is_dyn_power_budget:
+        pwr_mask = cand_df["Dyn_Power_mW"] <= max_power_mw
+        pwr_col = "Dyn_Power_mW"
+        pwr_label = f"{max_power_mw:.1f} mW (Active Dynamic Switching Limit)"
+        pwr_margin_budget = max(5.0, max_power_mw)
+    else:
+        pwr_mask = cand_df["Total_Power_mW"] <= max_power_mw
+        pwr_col = "Total_Power_mW"
+        pwr_label = f"{max_power_mw:.1f} mW (Total On-Chip Dissipation)"
+        static_p_mw = DEVICE_STATIC_POWER_W * 1000.0
+        pwr_margin_budget = max(5.0, max_power_mw - static_p_mw)
+
+    # Filter by constraints
     valid_mask = (
         (cand_df["LUTs"] <= max_luts) &
-        (cand_df["Total_Power_mW"] <= max_power_mw) &
+        pwr_mask &
         (cand_df["Delay_ns"] <= max_delay_ns)
     )
     valid_df = cand_df[valid_mask].copy()
@@ -119,7 +184,7 @@ def evaluate_dse(max_luts, max_power_mw, max_delay_ns, filter_type=None, clock_n
     if valid_df.empty:
         # Calculate closest candidate
         lut_violation = np.maximum(0.0, (cand_df["LUTs"] - max_luts) / max_luts)
-        pwr_violation = np.maximum(0.0, (cand_df["Total_Power_mW"] - max_power_mw) / max_power_mw)
+        pwr_violation = np.maximum(0.0, (cand_df[pwr_col] - max_power_mw) / max_power_mw)
         dly_violation = np.maximum(0.0, (cand_df["Delay_ns"] - max_delay_ns) / max_delay_ns)
         cand_df["Deficit"] = lut_violation + pwr_violation + dly_violation
         closest = cand_df.sort_values(by="Deficit").iloc[0]
@@ -133,13 +198,13 @@ def evaluate_dse(max_luts, max_power_mw, max_delay_ns, filter_type=None, clock_n
                 "excess": round(float(closest["LUTs"] - max_luts), 1),
                 "unit": "LUTs"
             })
-        if closest["Total_Power_mW"] > max_power_mw:
+        if closest[pwr_col] > max_power_mw:
             bottlenecks.append({
-                "metric": "Total Power",
+                "metric": "Dynamic Power Limit" if is_dyn_power_budget else "Total Power",
                 "required": float(max_power_mw),
-                "predicted": round(float(closest["Total_Power_mW"]), 1),
-                "excess": round(float(closest["Total_Power_mW"] - max_power_mw), 1),
-                "unit": "mW"
+                "predicted": round(float(closest[pwr_col]), 1),
+                "excess": round(float(closest[pwr_col] - max_power_mw), 1),
+                "unit": "mW (Dyn)" if is_dyn_power_budget else "mW"
             })
         if closest["Delay_ns"] > max_delay_ns:
             bottlenecks.append({
@@ -153,7 +218,10 @@ def evaluate_dse(max_luts, max_power_mw, max_delay_ns, filter_type=None, clock_n
         return {
             "status": "no_valid_design",
             "search_scope": search_scope,
+            "application_profile": app_profile,
             "total_evaluated": total_evaluated,
+            "is_dyn_power_budget": is_dyn_power_budget,
+            "power_budget_label": pwr_label,
             "closest_candidate": {
                 "design_name": closest["Design_Name"],
                 "filter_type": closest["Filter_Type"],
@@ -162,6 +230,7 @@ def evaluate_dse(max_luts, max_power_mw, max_delay_ns, filter_type=None, clock_n
                 "unroll_factor": int(closest["Unroll_Factor"]),
                 "luts": round(float(closest["LUTs"]), 1),
                 "total_power_mw": round(float(closest["Total_Power_mW"]), 1),
+                "dyn_power_mw": round(float(closest["Dyn_Power_mW"]), 2),
                 "delay_ns": round(float(closest["Delay_ns"]), 2),
                 "fmax_mhz": round(float(closest["Fmax_MHz"]), 2)
             },
@@ -169,9 +238,7 @@ def evaluate_dse(max_luts, max_power_mw, max_delay_ns, filter_type=None, clock_n
         }
 
     # Rank valid candidates with Multi-Objective Fitness
-    static_p_mw = DEVICE_STATIC_POWER_W * 1000.0
-    dyn_budget = max(5.0, max_power_mw - static_p_mw)
-    pwr_margin = np.clip((dyn_budget - valid_df["Dyn_Power_mW"]) / dyn_budget, 0.0, 1.0)
+    pwr_margin = np.clip((pwr_margin_budget - valid_df["Dyn_Power_mW"]) / pwr_margin_budget, 0.0, 1.0)
     lut_margin = (max_luts - valid_df["LUTs"]) / max_luts
     dly_margin = (max_delay_ns - valid_df["Delay_ns"]) / max_delay_ns
     ppa_margin = 0.40 * pwr_margin + 0.35 * lut_margin + 0.25 * dly_margin
@@ -188,6 +255,11 @@ def evaluate_dse(max_luts, max_power_mw, max_delay_ns, filter_type=None, clock_n
     def format_candidate(row, rank=1):
         v_name = f"{row['Design_Name']}.v"
         v_path = os.path.join(VERILOG_DIR, v_name)
+        power_usage_pct = (
+            round(float(row["Dyn_Power_mW"] / max_power_mw * 100.0), 1)
+            if is_dyn_power_budget
+            else round(float(row["Total_Power_mW"] / max_power_mw * 100.0), 1)
+        )
         return {
             "rank": rank,
             "design_name": row["Design_Name"],
@@ -203,7 +275,7 @@ def evaluate_dse(max_luts, max_power_mw, max_delay_ns, filter_type=None, clock_n
             "alloc_dsps": int(round(row["DSPs"])),
             "est_dsps": round(float(row["DSPs"]), 1),
             "dyn_power_mw": round(float(row["Dyn_Power_mW"]), 2),
-            "static_power_mw": round(static_p_mw, 1),
+            "static_power_mw": round(DEVICE_STATIC_POWER_W * 1000.0, 1),
             "total_power_mw": round(float(row["Total_Power_mW"]), 2),
             "total_power_w": round(float(row["Total_Power_W"]), 4),
             "delay_ns": round(float(row["Delay_ns"]), 3),
@@ -212,7 +284,9 @@ def evaluate_dse(max_luts, max_power_mw, max_delay_ns, filter_type=None, clock_n
             "fmax_mhz": round(float(row["Fmax_MHz"]), 2),
             "timing_met": bool(row["WNS_ns"] >= 0.0),
             "lut_usage_pct": round(float(row["LUTs"] / max_luts * 100.0), 1),
-            "power_usage_pct": round(float(row["Total_Power_mW"] / max_power_mw * 100.0), 1),
+            "power_usage_pct": power_usage_pct,
+            "is_dyn_power_budget": is_dyn_power_budget,
+            "power_budget_label": pwr_label,
             "delay_usage_pct": round(float(row["Delay_ns"] / max_delay_ns * 100.0), 1),
             "verilog_filename": v_name,
             "verilog_exists": os.path.exists(v_path)
@@ -230,6 +304,9 @@ def evaluate_dse(max_luts, max_power_mw, max_delay_ns, filter_type=None, clock_n
         "search_scope": search_scope,
         "total_evaluated": total_evaluated,
         "valid_count": len(ranked_df),
+        "application_profile": app_profile,
+        "is_dyn_power_budget": is_dyn_power_budget,
+        "power_budget_label": pwr_label,
         "winner": winner,
         "runner_ups": runner_ups,
         "constraints": {
@@ -237,7 +314,8 @@ def evaluate_dse(max_luts, max_power_mw, max_delay_ns, filter_type=None, clock_n
             "max_power_mw": max_power_mw,
             "max_delay_ns": max_delay_ns,
             "clock_ns": clock_ns,
-            "filter_type": filter_type
+            "filter_type": filter_type,
+            "application": application
         }
     }
 
@@ -247,10 +325,20 @@ def index():
     return render_template("index.html")
 
 
+@app.route("/api/profiles", methods=["GET"])
+def api_profiles():
+    """Returns application preset profiles."""
+    return jsonify(APPLICATION_PROFILES)
+
+
 @app.route("/api/solve", methods=["POST"])
 def api_solve():
     try:
         data = request.get_json() or {}
+        application = data.get("application")
+        if application in ["", "custom", "CUSTOM", "none", "None", None]:
+            application = None
+
         max_luts = float(data.get("max_luts", 300))
         max_power = float(data.get("max_power", 360))
         max_delay = float(data.get("max_delay", 20.0))
@@ -259,7 +347,14 @@ def api_solve():
             filter_type = None
         clock_ns = float(data.get("clock_ns", DEFAULT_CLOCK_NS))
 
-        res = evaluate_dse(max_luts, max_power, max_delay, filter_type=filter_type, clock_ns=clock_ns)
+        res = evaluate_dse(
+            max_luts=max_luts,
+            max_power_mw=max_power,
+            max_delay_ns=max_delay,
+            filter_type=filter_type,
+            clock_ns=clock_ns,
+            application=application
+        )
         return jsonify(res)
     except Exception as e:
         return jsonify({"status": "error", "message": str(e)}), 400
@@ -292,7 +387,7 @@ def api_verilog(design_name):
 
 @app.route("/api/metrics", methods=["GET"])
 def api_metrics():
-    """Returns Timing Closure Classifier performance metrics for academic report."""
+    """Returns Timing Closure Classifier performance metrics for academic report (Train and Test)."""
     if not os.path.exists(DATASET_PATH):
         return jsonify({"error": "Dataset not found"}), 404
 
@@ -322,21 +417,33 @@ def api_metrics():
     )
 
     clf_pipeline.fit(X_train, y_train)
-    y_pred = clf_pipeline.predict(X_test)
+    y_train_pred = clf_pipeline.predict(X_train)
+    y_test_pred = clf_pipeline.predict(X_test)
 
-    acc = float(accuracy_score(y_test, y_pred))
-    report = classification_report(
-        y_test, y_pred, target_names=["Timing Violated (WNS < 0)", "Timing Met (WNS >= 0)"], output_dict=True
+    train_acc = float(accuracy_score(y_train, y_train_pred))
+    test_acc = float(accuracy_score(y_test, y_test_pred))
+
+    train_report = classification_report(
+        y_train, y_train_pred, target_names=["Timing Violated (WNS < 0)", "Timing Met (WNS >= 0)"], output_dict=True
     )
-    cm = confusion_matrix(y_test, y_pred).tolist()
+    test_report = classification_report(
+        y_test, y_test_pred, target_names=["Timing Violated (WNS < 0)", "Timing Met (WNS >= 0)"], output_dict=True
+    )
+    cm_test = confusion_matrix(y_test, y_test_pred).tolist()
+    cm_train = confusion_matrix(y_train, y_train_pred).tolist()
 
     return jsonify({
-        "accuracy": round(acc * 100.0, 2),
+        "accuracy": round(test_acc * 100.0, 2),
+        "test_accuracy": round(test_acc * 100.0, 2),
+        "train_accuracy": round(train_acc * 100.0, 2),
         "total_samples": len(df),
         "train_samples": len(X_train),
         "test_samples": len(X_test),
-        "report": report,
-        "confusion_matrix": cm,
+        "report": test_report,        # Backward compatibility
+        "test_report": test_report,
+        "train_report": train_report,
+        "confusion_matrix": cm_test,
+        "confusion_matrix_train": cm_train,
         "features": ["Filter_Type", "Taps", "Bit_Width", "Unroll_Factor"],
         "target": "Timing_Met (WNS >= 0 at 100 MHz clock constraint)"
     })
