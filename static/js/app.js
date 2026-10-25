@@ -138,6 +138,10 @@
     if (elements.taglineDomainDesc) {
       elements.taglineDomainDesc.textContent = app.tagline;
     }
+    const page2Title = document.getElementById('subOptionsPageTitle');
+    if (page2Title) {
+      page2Title.textContent = `Sub-Options for ${app.name}`;
+    }
   }
 
   /**
@@ -393,16 +397,45 @@
   /**
    * View / Stage Switching
    */
-  function showInputStage() {
-    if (elements.stageAnswer) elements.stageAnswer.style.display = 'none';
-    if (elements.stageInput) elements.stageInput.style.display = 'flex';
+  /**
+   * Multi-Step Page Navigation
+   * @param {number} stepNumber - Step index from 1 to 4
+   */
+  function goToStep(stepNumber) {
+    const totalSteps = 4;
+    if (stepNumber < 1 || stepNumber > totalSteps) return;
+
+    // Toggle active state for step pages
+    for (let i = 1; i <= totalSteps; i++) {
+      const page = document.getElementById(`pageStep${i}`);
+      if (page) {
+        page.classList.toggle('active', i === stepNumber);
+      }
+
+      // Update navbar stepper indicators
+      const indicator = document.getElementById(`stepIndicator-${i}`);
+      if (indicator) {
+        indicator.classList.toggle('active', i === stepNumber);
+        indicator.classList.toggle('completed', i < stepNumber);
+      }
+
+      // Update stepper connectors
+      const connector = document.getElementById(`stepConnector-${i}`);
+      if (connector) {
+        connector.classList.toggle('active', i < stepNumber);
+      }
+    }
+
+    // Smooth scroll to top of main area
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
+  function showInputStage() {
+    goToStep(1);
+  }
+
   function showAnswerStage() {
-    if (elements.stageInput) elements.stageInput.style.display = 'none';
-    if (elements.stageAnswer) elements.stageAnswer.style.display = 'flex';
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    goToStep(4);
   }
 
   /**
@@ -878,6 +911,7 @@
 
   // Expose Public API to window for inline onclick triggers and external extensions
   window.AuraApp = {
+    goToStep,
     showInputStage,
     showAnswerStage,
     toggleDrawer,
