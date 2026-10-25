@@ -690,8 +690,8 @@
 
           <div class="metric-tile">
             <span class="tile-title">Power Dissipation</span>
-            <span class="tile-val">${w.total_power_mw} <span style="font-size:0.85rem; font-weight:400; color:var(--text-dim);">mW</span></span>
-            ${pwrTileSub}
+            <span class="tile-val">${w.dyn_power_mw} <span style="font-size:0.85rem; font-weight:400; color:var(--text-dim);">mW (Dyn)</span></span>
+            <span class="tile-sub">Total On-Chip: ${w.total_power_mw} mW (incl. 326 mW static)</span>
           </div>
 
           <div class="metric-tile">
