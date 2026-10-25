@@ -70,6 +70,305 @@ APPLICATION_PROFILES = {
     },
 }
 
+# Hierarchical Main Applications and 4 Sub-Options each (Wireframe Spec)
+MAIN_APPLICATIONS = {
+    "audio": {
+        "id": "audio",
+        "name": "Audio & Speech Processing",
+        "icon": "🎧",
+        "tagline": "Voice DSP, acoustic enhancement, and consumer audio signal chains",
+        "sub_options": [
+            {
+                "id": "speech_enhancement",
+                "name": "Speech Noise Reduction",
+                "icon": "🎙️",
+                "filter_type": "LPF",
+                "recommended_arch": "FIR_LPF_16T_16B_U2",
+                "description": "Bandlimits ambient high-frequency hiss for crystal-clear voice calling",
+                "max_luts": 350.0,
+                "max_power": 350.0,
+                "max_delay": 15.0,
+                "target_freq_mhz": 66.7
+            },
+            {
+                "id": "echo_cancellation",
+                "name": "Acoustic Echo Cancellation",
+                "icon": "🔊",
+                "filter_type": "BPF",
+                "recommended_arch": "FIR_BPF_8T_16B_U2",
+                "description": "Passes vocal range (300Hz-3.4kHz) while suppressing acoustic room feedback",
+                "max_luts": 400.0,
+                "max_power": 360.0,
+                "max_delay": 15.0,
+                "target_freq_mhz": 66.7
+            },
+            {
+                "id": "hifi_equalizer",
+                "name": "Hi-Fi Studio Equalizer",
+                "icon": "🎚️",
+                "filter_type": "LPF",
+                "recommended_arch": "FIR_LPF_32T_16B_U4",
+                "description": "High-order steep roll-off filter for audiophile DAC anti-aliasing",
+                "max_luts": 500.0,
+                "max_power": 375.0,
+                "max_delay": 20.0,
+                "target_freq_mhz": 50.0
+            },
+            {
+                "id": "ultrasound_sonar",
+                "name": "Ultrasound Acoustic Front-End",
+                "icon": "📡",
+                "filter_type": "HPF",
+                "recommended_arch": "FIR_HPF_16T_12B_U2",
+                "description": "Rejects low-frequency mechanical rumble for 40kHz+ ultrasonic transducers",
+                "max_luts": 300.0,
+                "max_power": 340.0,
+                "max_delay": 12.0,
+                "target_freq_mhz": 83.3
+            }
+        ]
+    },
+    "telecom": {
+        "id": "telecom",
+        "name": "Wireless Telecom & Radar",
+        "icon": "📡",
+        "tagline": "High-throughput 5G baseband, radar beamforming, and SDR channelizers",
+        "sub_options": [
+            {
+                "id": "5g_baseband",
+                "name": "5G NR Channel Decimation",
+                "icon": "📶",
+                "filter_type": "BPF",
+                "recommended_arch": "FIR_BPF_8T_16B_U1",
+                "description": "Ultra-low latency carrier bandpass filtering for 5G sub-6GHz baseband pipelines",
+                "max_luts": 800.0,
+                "max_power": 600.0,
+                "max_delay": 5.0,
+                "target_freq_mhz": 200.0
+            },
+            {
+                "id": "doppler_radar",
+                "name": "Doppler Radar Clutter Rejection",
+                "icon": "🛰️",
+                "filter_type": "HPF",
+                "recommended_arch": "FIR_HPF_8T_16B_U1",
+                "description": "Suppresses zero-Doppler ground clutter while extracting high-velocity targets",
+                "max_luts": 750.0,
+                "max_power": 550.0,
+                "max_delay": 5.5,
+                "target_freq_mhz": 180.0
+            },
+            {
+                "id": "digital_downconverter",
+                "name": "DDC Intermediate Frequency",
+                "icon": "📻",
+                "filter_type": "BPF",
+                "recommended_arch": "FIR_BPF_16T_16B_U2",
+                "description": "Selects narrow IF band following digital quadrature mixing in SDR receivers",
+                "max_luts": 650.0,
+                "max_power": 500.0,
+                "max_delay": 8.0,
+                "target_freq_mhz": 125.0
+            },
+            {
+                "id": "satellite_channelizer",
+                "name": "Satellite Telemetry Channelizer",
+                "icon": "🌍",
+                "filter_type": "LPF",
+                "recommended_arch": "FIR_LPF_16T_16B_U2",
+                "description": "Narrowband channel separation for high-density spaceborne ground links",
+                "max_luts": 700.0,
+                "max_power": 520.0,
+                "max_delay": 9.0,
+                "target_freq_mhz": 111.1
+            }
+        ]
+    },
+    "iot": {
+        "id": "iot",
+        "name": "Ultra-Low Power IoT & Sensing",
+        "icon": "🌿",
+        "tagline": "Ultra-low leakage silicon for battery-powered smart sensors and telemetry",
+        "sub_options": [
+            {
+                "id": "biomedical_ecg",
+                "name": "Biomedical ECG / EMG Monitor",
+                "icon": "❤️",
+                "filter_type": "LPF",
+                "recommended_arch": "FIR_LPF_8T_8B_U1",
+                "description": "Eliminates 50/60Hz mains hum and muscle tremors from biological cardiac signals",
+                "max_luts": 150.0,
+                "max_power": 150.0,
+                "max_delay": 40.0,
+                "target_freq_mhz": 25.0
+            },
+            {
+                "id": "industrial_vibration",
+                "name": "Predictive Vibration Sensor",
+                "icon": "⚙️",
+                "filter_type": "BPF",
+                "recommended_arch": "FIR_BPF_8T_8B_U1",
+                "description": "Monitors harmonic bearing wear signatures on industrial machinery",
+                "max_luts": 120.0,
+                "max_power": 140.0,
+                "max_delay": 35.0,
+                "target_freq_mhz": 28.5
+            },
+            {
+                "id": "smart_metering",
+                "name": "Smart Grid Power Meter",
+                "icon": "⚡",
+                "filter_type": "LPF",
+                "recommended_arch": "FIR_LPF_8T_8B_U1",
+                "description": "Ultra-compact logic footprint for smart electricity meters and line telemetry",
+                "max_luts": 100.0,
+                "max_power": 130.0,
+                "max_delay": 40.0,
+                "target_freq_mhz": 25.0
+            },
+            {
+                "id": "wearable_ppg",
+                "name": "Wearable PPG Pulse Sensor",
+                "icon": "⌚",
+                "filter_type": "BPF",
+                "recommended_arch": "FIR_BPF_8T_12B_U1",
+                "description": "Optical photoplethysmogram bandpass filter for heart rate & SpO2 tracking",
+                "max_luts": 150.0,
+                "max_power": 150.0,
+                "max_delay": 30.0,
+                "target_freq_mhz": 33.3
+            }
+        ]
+    },
+    "aerospace": {
+        "id": "aerospace",
+        "name": "Aerospace & Defense Electronics",
+        "icon": "🚀",
+        "tagline": "Mission-critical, hardened signal chains with deterministic latency",
+        "sub_options": [
+            {
+                "id": "avionics_gnss",
+                "name": "Avionics Anti-Jam GNSS",
+                "icon": "🛰️",
+                "filter_type": "BPF",
+                "recommended_arch": "FIR_BPF_8T_16B_U2",
+                "description": "GPS L1/L5 passband rejection against electronic warfare spoofing & jamming",
+                "max_luts": 600.0,
+                "max_power": 450.0,
+                "max_delay": 7.5,
+                "target_freq_mhz": 133.3
+            },
+            {
+                "id": "sonar_tracking",
+                "name": "Naval Sonar Acoustic Array",
+                "icon": "⚓",
+                "filter_type": "LPF",
+                "recommended_arch": "FIR_LPF_16T_16B_U2",
+                "description": "Hydrophone beamforming low-pass filter for submarine acoustic tracking",
+                "max_luts": 550.0,
+                "max_power": 420.0,
+                "max_delay": 12.0,
+                "target_freq_mhz": 83.3
+            },
+            {
+                "id": "electronic_warfare",
+                "name": "EW Pulse Detection & RWR",
+                "icon": "🎯",
+                "filter_type": "HPF",
+                "recommended_arch": "FIR_HPF_8T_16B_U1",
+                "description": "Radar warning receiver (RWR) fast edge detector for hostile threat tracking",
+                "max_luts": 750.0,
+                "max_power": 520.0,
+                "max_delay": 5.5,
+                "target_freq_mhz": 181.8
+            },
+            {
+                "id": "missile_telemetry",
+                "name": "Guidance & Telemetry Receiver",
+                "icon": "🚀",
+                "filter_type": "BPF",
+                "recommended_arch": "FIR_BPF_8T_16B_U1",
+                "description": "High-order IF channel filter for supersonic RF telemetry and guidance links",
+                "max_luts": 850.0,
+                "max_power": 600.0,
+                "max_delay": 8.0,
+                "target_freq_mhz": 125.0
+            }
+        ]
+    }
+}
+
+
+def parse_custom_requirement(text):
+    """
+    Intelligent keyword / intent parser that maps freeform requirement text
+    to the optimal Main Application and Sub-Option, extracting hardware clues.
+    """
+    if not text:
+        return "iot", "biomedical_ecg", {}
+
+    t = text.lower()
+    inferred = {}
+
+    # Check for frequency / speed clues
+    if "ghz" in t or "200mhz" in t or "100mhz" in t or "high speed" in t or "fast" in t or "5g" in t or "radar" in t:
+        main_app = "telecom"
+        sub_opt = "5g_baseband"
+    elif "ecg" in t or "emg" in t or "heart" in t or "biomedical" in t or "cardiac" in t:
+        main_app = "iot"
+        sub_opt = "biomedical_ecg"
+    elif "vibration" in t or "bearing" in t or "industrial" in t or "accelerometer" in t:
+        main_app = "iot"
+        sub_opt = "industrial_vibration"
+    elif "meter" in t or "grid" in t or "battery" in t or "ultra low power" in t or "leakage" in t:
+        main_app = "iot"
+        sub_opt = "smart_metering"
+    elif "ppg" in t or "spo2" in t or "pulse" in t or "wearable" in t:
+        main_app = "iot"
+        sub_opt = "wearable_ppg"
+    elif "echo" in t or "reflection" in t or "teleconference" in t:
+        main_app = "audio"
+        sub_opt = "echo_cancellation"
+    elif "speech" in t or "voice" in t or "audio" in t or "sound" in t or "microphone" in t:
+        main_app = "audio"
+        sub_opt = "speech_enhancement"
+    elif "hifi" in t or "equalizer" in t or "audiophile" in t or "music" in t:
+        main_app = "audio"
+        sub_opt = "hifi_equalizer"
+    elif "ultrasound" in t or "sonar" in t or "transducer" in t:
+        main_app = "audio"
+        sub_opt = "ultrasound_sonar"
+    elif "gnss" in t or "gps" in t or "avionics" in t or "anti-jam" in t or "spoof" in t:
+        main_app = "aerospace"
+        sub_opt = "avionics_gnss"
+    elif "hydrophone" in t or "submarine" in t or "naval" in t:
+        main_app = "aerospace"
+        sub_opt = "sonar_tracking"
+    elif "jamming" in t or "electronic warfare" in t or "rwr" in t:
+        main_app = "aerospace"
+        sub_opt = "electronic_warfare"
+    elif "missile" in t or "supersonic" in t or "guidance" in t or "aerospace" in t:
+        main_app = "aerospace"
+        sub_opt = "missile_telemetry"
+    elif "telecom" in t or "doppler" in t or "ddc" in t or "satellite" in t:
+        main_app = "telecom"
+        sub_opt = "doppler_radar"
+    else:
+        # Balanced default
+        main_app = "audio"
+        sub_opt = "speech_enhancement"
+
+    # Filter type extraction
+    if "low pass" in t or "lpf" in t:
+        inferred["filter_type"] = "LPF"
+    elif "high pass" in t or "hpf" in t:
+        inferred["filter_type"] = "HPF"
+    elif "band pass" in t or "bpf" in t:
+        inferred["filter_type"] = "BPF"
+
+    return main_app, sub_opt, inferred
+
+
 app = Flask(__name__, template_folder=os.path.join(BASE_DIR, "templates"), static_folder=os.path.join(BASE_DIR, "static"))
 
 # Global model cache for instant sub-millisecond inference
@@ -85,21 +384,73 @@ def get_model():
     return REGRESSION_MODEL
 
 
-def evaluate_dse(max_luts=300.0, max_power_mw=360.0, max_delay_ns=20.0, filter_type=None, clock_ns=DEFAULT_CLOCK_NS, application=None):
+def evaluate_dse(max_luts=None, max_power_mw=None, max_delay_ns=None, filter_type=None, clock_ns=DEFAULT_CLOCK_NS, application=None, sub_option=None, custom_req=None):
     """
     Evaluates design space across candidate FIR architectures using the hybrid ML model.
-    Supports application preset profiles ('iot', 'audio', 'telecom') or custom hardware constraints.
+    Supports application preset profiles, hierarchical sub-options, custom text, or optional hardware constraints.
     Returns structured results including winner, runner-ups, application metadata, and constraint status.
     """
     pipeline = get_model()
 
     app_profile = None
-    if application and str(application).strip().lower() in APPLICATION_PROFILES:
+    sub_profile = None
+
+    # Resolve from hierarchical main applications and sub-options
+    if application and application in MAIN_APPLICATIONS:
+        main_data = MAIN_APPLICATIONS[application]
+        app_profile = {
+            "id": main_data["id"],
+            "name": main_data["name"],
+            "icon": main_data["icon"],
+            "tagline": main_data["tagline"]
+        }
+        # Find sub-option
+        if sub_option:
+            for s in main_data["sub_options"]:
+                if s["id"] == sub_option:
+                    sub_profile = s
+                    break
+        if not sub_profile and main_data["sub_options"]:
+            sub_profile = main_data["sub_options"][0]
+    elif application and str(application).strip().lower() in APPLICATION_PROFILES:
         app_key = str(application).strip().lower()
         app_profile = APPLICATION_PROFILES[app_key]
-        max_luts = app_profile["max_luts"]
-        max_power_mw = app_profile["max_power"]
-        max_delay_ns = app_profile["max_delay"]
+
+    # Hardware constraints resolution (Optional - defaults populated from sub-option or safe defaults)
+    if sub_profile:
+        default_luts = sub_profile["max_luts"]
+        default_pwr = sub_profile["max_power"]
+        default_dly = sub_profile["max_delay"]
+        if not filter_type or filter_type.upper() in ["AUTO", "ALL", ""]:
+            filter_type = sub_profile.get("filter_type")
+    elif app_profile and "max_luts" in app_profile:
+        default_luts = app_profile["max_luts"]
+        default_pwr = app_profile["max_power"]
+        default_dly = app_profile["max_delay"]
+    else:
+        default_luts = 400.0
+        default_pwr = 360.0
+        default_dly = 15.0
+
+    # Apply defaults if user left them optional/blank
+    try:
+        max_luts = float(max_luts) if max_luts is not None and str(max_luts).strip() != "" else default_luts
+    except (ValueError, TypeError):
+        max_luts = default_luts
+
+    try:
+        max_power_mw = float(max_power_mw) if max_power_mw is not None and str(max_power_mw).strip() != "" else default_pwr
+    except (ValueError, TypeError):
+        max_power_mw = default_pwr
+
+    try:
+        max_delay_ns = float(max_delay_ns) if max_delay_ns is not None and str(max_delay_ns).strip() != "" else default_dly
+    except (ValueError, TypeError):
+        max_delay_ns = default_dly
+
+    if max_luts <= 0: max_luts = default_luts
+    if max_power_mw <= 0: max_power_mw = default_pwr
+    if max_delay_ns <= 0: max_delay_ns = default_dly
 
     if filter_type and filter_type.upper() in ["LPF", "HPF", "BPF"]:
         filter_types = [filter_type.upper()]
@@ -288,6 +639,7 @@ def evaluate_dse(max_luts=300.0, max_power_mw=360.0, max_delay_ns=20.0, filter_t
             "is_dyn_power_budget": is_dyn_power_budget,
             "power_budget_label": pwr_label,
             "delay_usage_pct": round(float(row["Delay_ns"] / max_delay_ns * 100.0), 1),
+            "download_url": f"/api/verilog/{row['Design_Name']}?download=1",
             "verilog_filename": v_name,
             "verilog_exists": os.path.exists(v_path)
         }
@@ -305,6 +657,8 @@ def evaluate_dse(max_luts=300.0, max_power_mw=360.0, max_delay_ns=20.0, filter_t
         "total_evaluated": total_evaluated,
         "valid_count": len(ranked_df),
         "application_profile": app_profile,
+        "sub_profile": sub_profile,
+        "custom_requirement": custom_req,
         "is_dyn_power_budget": is_dyn_power_budget,
         "power_budget_label": pwr_label,
         "winner": winner,
@@ -315,7 +669,8 @@ def evaluate_dse(max_luts=300.0, max_power_mw=360.0, max_delay_ns=20.0, filter_t
             "max_delay_ns": max_delay_ns,
             "clock_ns": clock_ns,
             "filter_type": filter_type,
-            "application": application
+            "application": application,
+            "sub_option": sub_option
         }
     }
 
@@ -331,19 +686,63 @@ def api_profiles():
     return jsonify(APPLICATION_PROFILES)
 
 
+@app.route("/api/applications", methods=["GET"])
+def api_applications():
+    """Returns hierarchical Main Applications and their 4 Sub-Options."""
+    return jsonify(MAIN_APPLICATIONS)
+
+
+@app.route("/api/parse-requirement", methods=["POST"])
+def api_parse_requirement():
+    """Parses freeform user text requirement to infer application and sub-option."""
+    try:
+        data = request.get_json() or {}
+        req_text = data.get("requirement", "")
+        main_app, sub_opt, inferred = parse_custom_requirement(req_text)
+        return jsonify({
+            "status": "success",
+            "main_application": main_app,
+            "sub_option": sub_opt,
+            "inferred": inferred
+        })
+    except Exception as e:
+        return jsonify({"status": "error", "message": str(e)}), 400
+
+
 @app.route("/api/solve", methods=["POST"])
 def api_solve():
     try:
         data = request.get_json() or {}
+        custom_req = str(data.get("custom_requirement", "")).strip()
+        main_app = data.get("main_application")
+        sub_opt = data.get("sub_option")
         application = data.get("application")
-        if application in ["", "custom", "CUSTOM", "none", "None", None]:
-            application = None
 
-        max_luts = float(data.get("max_luts", 300))
-        max_power = float(data.get("max_power", 360))
-        max_delay = float(data.get("max_delay", 20.0))
+        if not main_app and custom_req:
+            inferred_main, inferred_sub, inferred_params = parse_custom_requirement(custom_req)
+            main_app = inferred_main
+            if not sub_opt:
+                sub_opt = inferred_sub
+
+        target_app = main_app or application
+        if target_app in ["", "custom", "CUSTOM", "none", "None", None]:
+            target_app = None
+
+        # Handle target_freq_mhz if provided
+        target_freq = data.get("target_freq_mhz")
+        max_delay = data.get("max_delay")
+        if (max_delay is None or str(max_delay).strip() == "") and target_freq:
+            try:
+                tf = float(target_freq)
+                if tf > 0:
+                    max_delay = round(1000.0 / tf, 3)
+            except (ValueError, TypeError):
+                pass
+
+        max_luts = data.get("max_luts")
+        max_power = data.get("max_power")
         filter_type = data.get("filter_type")
-        if filter_type in ["ALL", "", None]:
+        if filter_type in ["ALL", "", "Auto", "AUTO", None]:
             filter_type = None
         clock_ns = float(data.get("clock_ns", DEFAULT_CLOCK_NS))
 
@@ -353,7 +752,9 @@ def api_solve():
             max_delay_ns=max_delay,
             filter_type=filter_type,
             clock_ns=clock_ns,
-            application=application
+            application=target_app,
+            sub_option=sub_opt,
+            custom_req=custom_req
         )
         return jsonify(res)
     except Exception as e:

@@ -3,21 +3,23 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>AuraFPGA - Application-Driven FPGA Architecture Studio</title>
-  <meta name="description" content="Application-driven AI-assisted FPGA Design Space Exploration studio for IoT, Audio, and 5G Telecom FIR filters.">
+  <title>AuraFPGA - Machine Learning HLS Architecture Studio</title>
+  <meta name="description" content="AI-assisted FPGA High-Level Synthesis (HLS) design exploration tool for FIR filters across IoT, Audio, Telecom, and Aerospace applications.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg-dark: #080c16;
-      --bg-card: rgba(15, 23, 42, 0.7);
-      --bg-card-hover: rgba(30, 41, 59, 0.85);
-      --border-subtle: rgba(255, 255, 255, 0.08);
-      --border-focus: rgba(6, 182, 212, 0.5);
+      --bg-dark: #070b14;
+      --bg-card: rgba(15, 23, 42, 0.72);
+      --bg-card-hover: rgba(30, 41, 59, 0.88);
+      --border-subtle: rgba(255, 255, 255, 0.09);
+      --border-focus: rgba(6, 182, 212, 0.55);
       --cyan: #06b6d4;
-      --cyan-glow: rgba(6, 182, 212, 0.25);
+      --cyan-light: #22d3ee;
+      --cyan-glow: rgba(6, 182, 212, 0.28);
       --blue: #3b82f6;
+      --blue-glow: rgba(59, 130, 246, 0.25);
       --violet: #8b5cf6;
       --violet-glow: rgba(139, 92, 246, 0.25);
       --emerald: #10b981;
@@ -27,13 +29,13 @@
       --text-main: #f8fafc;
       --text-muted: #94a3b8;
       --text-dim: #64748b;
-      --font-main: 'Outfit', sans-serif;
+      --font-main: 'Outfit', -apple-system, BlinkMacSystemFont, sans-serif;
       --font-mono: 'JetBrains Mono', monospace;
       --radius-sm: 8px;
       --radius-md: 14px;
-      --radius-lg: 24px;
+      --radius-lg: 22px;
       --radius-full: 9999px;
-      --transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+      --transition: all 0.24s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
     * {
@@ -45,9 +47,9 @@
     body {
       background-color: var(--bg-dark);
       background-image: 
-        radial-gradient(circle at 20% 10%, rgba(6, 182, 212, 0.09) 0%, transparent 45%),
-        radial-gradient(circle at 80% 20%, rgba(139, 92, 246, 0.1) 0%, transparent 50%),
-        radial-gradient(circle at 50% 90%, rgba(59, 130, 246, 0.06) 0%, transparent 50%);
+        radial-gradient(circle at 18% 12%, rgba(6, 182, 212, 0.10) 0%, transparent 45%),
+        radial-gradient(circle at 82% 20%, rgba(139, 92, 246, 0.10) 0%, transparent 50%),
+        radial-gradient(circle at 50% 90%, rgba(59, 130, 246, 0.08) 0%, transparent 50%);
       color: var(--text-main);
       font-family: var(--font-main);
       min-height: 100vh;
@@ -70,14 +72,14 @@
       background: var(--cyan);
     }
 
-    /* Top Navigation Bar */
+    /* App Navigation Bar */
     nav.app-navbar {
       height: 72px;
       padding: 0 36px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      background: rgba(8, 12, 22, 0.85);
+      background: rgba(7, 11, 20, 0.88);
       backdrop-filter: blur(20px);
       -webkit-backdrop-filter: blur(20px);
       border-bottom: 1px solid var(--border-subtle);
@@ -95,8 +97,8 @@
     }
 
     .brand-logo-icon {
-      width: 38px;
-      height: 38px;
+      width: 40px;
+      height: 40px;
       border-radius: var(--radius-sm);
       background: linear-gradient(135deg, var(--cyan), var(--violet));
       display: flex;
@@ -113,36 +115,39 @@
 
     .brand-text h1 {
       font-size: 1.25rem;
-      font-weight: 700;
+      font-weight: 800;
       letter-spacing: -0.02em;
-      background: linear-gradient(100deg, #ffffff 40%, var(--cyan) 100%);
+      background: linear-gradient(135deg, #ffffff 40%, var(--cyan-light));
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
+      line-height: 1.1;
     }
 
     .brand-text span {
-      font-size: 0.75rem;
-      color: var(--text-dim);
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
       font-weight: 500;
     }
 
     .nav-actions {
       display: flex;
       align-items: center;
-      gap: 16px;
+      gap: 14px;
     }
 
     .nav-device-pill {
-      font-family: var(--font-mono);
-      font-size: 0.75rem;
-      color: var(--text-muted);
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid var(--border-subtle);
-      padding: 6px 14px;
-      border-radius: var(--radius-full);
       display: flex;
       align-items: center;
       gap: 8px;
+      background: rgba(15, 23, 42, 0.7);
+      border: 1px solid var(--border-subtle);
+      padding: 6px 14px;
+      border-radius: var(--radius-full);
+      font-size: 0.76rem;
+      font-family: var(--font-mono);
+      color: var(--text-muted);
     }
 
     .nav-device-pill .dot {
@@ -155,32 +160,29 @@
 
     /* Hamburger Button */
     .btn-hamburger {
-      width: 44px;
-      height: 44px;
-      border-radius: var(--radius-md);
       background: rgba(255, 255, 255, 0.05);
       border: 1px solid var(--border-subtle);
-      color: var(--text-main);
+      border-radius: var(--radius-sm);
+      width: 38px;
+      height: 38px;
       display: flex;
       flex-direction: column;
-      align-items: center;
       justify-content: center;
-      gap: 5px;
+      align-items: center;
+      gap: 4px;
       cursor: pointer;
       transition: var(--transition);
     }
 
     .btn-hamburger:hover {
       background: rgba(6, 182, 212, 0.15);
-      border-color: rgba(6, 182, 212, 0.4);
-      transform: scale(1.04);
+      border-color: var(--cyan);
     }
 
     .btn-hamburger span {
-      display: block;
-      width: 20px;
+      width: 18px;
       height: 2px;
-      background: #ffffff;
+      background-color: var(--text-main);
       border-radius: 2px;
       transition: var(--transition);
     }
@@ -189,27 +191,33 @@
     main.content-wrapper {
       flex: 1;
       width: 100%;
-      max-width: 980px;
+      max-width: 1220px;
       margin: 0 auto;
-      padding: 40px 24px 60px;
+      padding: 32px 24px 64px;
       display: flex;
       flex-direction: column;
-      align-items: center;
-      justify-content: center;
+      gap: 32px;
     }
 
-    /* STAGE 1: INPUT VIEW */
-    .stage-input {
-      width: 100%;
-      max-width: 760px;
+    /* Stages Control */
+    .stage-input, .stage-answer {
       display: flex;
       flex-direction: column;
       gap: 28px;
-      animation: fadeIn 0.35s ease forwards;
+      animation: fadeIn 0.35s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
+    .stage-answer {
+      display: none;
+    }
+
+    /* Hero Header */
     .hero-header {
       text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
       margin-bottom: 4px;
     }
 
@@ -217,64 +225,297 @@
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      padding: 4px 14px;
-      background: rgba(6, 182, 212, 0.1);
-      border: 1px solid rgba(6, 182, 212, 0.3);
-      border-radius: var(--radius-full);
-      font-size: 0.75rem;
-      font-weight: 600;
+      background: rgba(6, 182, 212, 0.12);
+      border: 1px solid rgba(6, 182, 212, 0.35);
       color: var(--cyan);
+      padding: 4px 14px;
+      border-radius: var(--radius-full);
+      font-size: 0.74rem;
+      font-weight: 600;
       letter-spacing: 0.05em;
       text-transform: uppercase;
-      margin-bottom: 14px;
+      font-family: var(--font-mono);
     }
 
     .hero-header h2 {
-      font-size: 2.3rem;
+      font-size: 2.15rem;
       font-weight: 800;
       letter-spacing: -0.03em;
-      line-height: 1.15;
       color: #ffffff;
-      margin-bottom: 10px;
+      line-height: 1.2;
     }
 
     .hero-header p {
-      font-size: 0.95rem;
+      max-width: 720px;
       color: var(--text-muted);
-      max-width: 580px;
-      margin: 0 auto;
-      line-height: 1.5;
+      font-size: 0.95rem;
+      line-height: 1.55;
     }
 
-    /* Glass Input Card */
-    .input-card {
+    /* =========================================================================
+       ENTRY POINT SECTION: Two options separated by "OR" (Wireframe Box 1)
+       ========================================================================= */
+    .wireframe-card {
       background: var(--bg-card);
-      backdrop-filter: blur(24px);
-      -webkit-backdrop-filter: blur(24px);
       border: 1px solid var(--border-subtle);
       border-radius: var(--radius-lg);
-      padding: 32px;
-      box-shadow: 0 16px 48px rgba(0, 0, 0, 0.45);
-      display: flex;
-      flex-direction: column;
-      gap: 24px;
+      padding: 28px 32px;
+      box-shadow: 0 16px 48px rgba(0, 0, 0, 0.4);
+      position: relative;
     }
 
-    /* Application Presets Grid */
-    .app-presets-section {
+    .section-title-wrap {
       display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .app-presets-header {
-      display: flex;
+      align-items: center;
       justify-content: space-between;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .section-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .section-step-num {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: rgba(6, 182, 212, 0.2);
+      border: 1px solid var(--cyan);
+      color: var(--cyan);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.78rem;
+      font-family: var(--font-mono);
+      font-weight: 700;
+    }
+
+    .section-subtitle {
+      font-size: 0.8rem;
+      color: var(--text-dim);
+    }
+
+    /* Entry Point Grid: Left (type) | OR | Right (dropdown) */
+    .entry-point-grid {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 24px;
+      background: rgba(10, 15, 29, 0.7);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: var(--radius-md);
+      padding: 24px 28px;
+    }
+
+    @media (max-width: 860px) {
+      .entry-point-grid {
+        grid-template-columns: 1fr;
+        gap: 18px;
+      }
+    }
+
+    .entry-option-box {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .entry-option-label {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .entry-option-hint {
+      font-size: 0.72rem;
+      color: var(--text-dim);
+      font-weight: 400;
+    }
+
+    /* Custom Requirement Input */
+    .custom-input-wrapper {
+      position: relative;
+      display: flex;
       align-items: center;
     }
 
-    .app-presets-label {
+    .custom-input-icon {
+      position: absolute;
+      left: 14px;
+      color: var(--cyan);
+      pointer-events: none;
+      display: flex;
+      align-items: center;
+    }
+
+    .custom-text-input {
+      width: 100%;
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: var(--radius-sm);
+      padding: 13px 40px 13px 44px;
+      color: #ffffff;
+      font-family: var(--font-main);
       font-size: 0.92rem;
+      outline: none;
+      transition: var(--transition);
+    }
+
+    .custom-text-input:focus {
+      border-color: var(--cyan);
+      box-shadow: 0 0 16px var(--cyan-glow);
+      background: rgba(15, 23, 42, 0.95);
+    }
+
+    .custom-input-clear {
+      position: absolute;
+      right: 12px;
+      background: transparent;
+      border: none;
+      color: var(--text-dim);
+      font-size: 1.1rem;
+      cursor: pointer;
+      display: none;
+    }
+
+    .custom-input-clear:hover {
+      color: #ffffff;
+    }
+
+    /* Middle "OR" Divider */
+    .or-divider {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .or-divider-line {
+      width: 1px;
+      height: 30px;
+      background: linear-gradient(to bottom, transparent, rgba(255, 255, 255, 0.18), transparent);
+    }
+
+    .or-pill {
+      background: rgba(30, 41, 59, 0.9);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: var(--cyan);
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 6px 14px;
+      border-radius: var(--radius-full);
+      box-shadow: 0 0 12px rgba(6, 182, 212, 0.2);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    @media (max-width: 860px) {
+      .or-divider {
+        flex-direction: row;
+        width: 100%;
+      }
+      .or-divider-line {
+        width: 40%;
+        height: 1px;
+      }
+    }
+
+    /* Main Application Select Dropdown */
+    .select-wrapper {
+      position: relative;
+    }
+
+    .main-app-select {
+      width: 100%;
+      appearance: none;
+      -webkit-appearance: none;
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: var(--radius-sm);
+      padding: 13px 44px 13px 16px;
+      color: #ffffff;
+      font-family: var(--font-main);
+      font-size: 0.92rem;
+      font-weight: 500;
+      cursor: pointer;
+      outline: none;
+      transition: var(--transition);
+    }
+
+    .main-app-select:focus {
+      border-color: var(--cyan);
+      box-shadow: 0 0 16px var(--cyan-glow);
+    }
+
+    .main-app-select option {
+      background-color: #0d1527;
+      color: #ffffff;
+      padding: 10px;
+    }
+
+    .select-arrow-icon {
+      position: absolute;
+      right: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      pointer-events: none;
+      color: var(--text-dim);
+    }
+
+    /* Active Domain Tagline Banner */
+    .domain-tagline-bar {
+      margin-top: 14px;
+      padding: 10px 16px;
+      background: rgba(6, 182, 212, 0.06);
+      border: 1px solid rgba(6, 182, 212, 0.2);
+      border-radius: var(--radius-sm);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.8rem;
+    }
+
+    .domain-tagline-bar span.active-domain-name {
+      color: var(--cyan);
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .domain-tagline-bar span.active-domain-desc {
+      color: var(--text-muted);
+    }
+
+    /* =========================================================================
+       DYNAMIC SUB-OPTIONS: 4 Boxes from Wireframe (Wireframe Box 2)
+       ========================================================================= */
+    .sub-options-container {
+      margin-top: 24px;
+    }
+
+    .sub-options-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .sub-options-label {
+      font-size: 0.86rem;
       font-weight: 700;
       color: #ffffff;
       display: flex;
@@ -282,167 +523,234 @@
       gap: 8px;
     }
 
-    .app-presets-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 12px;
+    .sub-options-badge {
+      font-size: 0.72rem;
+      background: rgba(139, 92, 246, 0.15);
+      border: 1px solid rgba(139, 92, 246, 0.35);
+      color: #c4b5fd;
+      padding: 2px 10px;
+      border-radius: var(--radius-full);
+      font-family: var(--font-mono);
     }
 
-    @media (max-width: 680px) {
-      .app-presets-grid {
+    /* The 4 Sub-Option Cards Grid */
+    .sub-options-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+
+    @media (max-width: 1024px) {
+      .sub-options-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 600px) {
+      .sub-options-grid {
         grid-template-columns: 1fr;
       }
     }
 
-    .app-card {
-      background: rgba(15, 23, 42, 0.75);
-      border: 1px solid var(--border-subtle);
+    .sub-option-box {
+      background: rgba(15, 23, 42, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.08);
       border-radius: var(--radius-md);
-      padding: 16px 14px;
-      cursor: pointer;
-      transition: var(--transition);
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      position: relative;
-      text-align: left;
-    }
-
-    .app-card:hover {
-      background: rgba(30, 41, 59, 0.85);
-      border-color: rgba(6, 182, 212, 0.4);
-      transform: translateY(-2px);
-    }
-
-    .app-card.active {
-      background: linear-gradient(145deg, rgba(6, 182, 212, 0.15), rgba(15, 23, 42, 0.9));
-      border: 1px solid var(--cyan);
-      box-shadow: 0 0 20px var(--cyan-glow);
-    }
-
-    .app-card.active::before {
-      content: 'ACTIVE PRESET';
-      position: absolute;
-      top: -9px;
-      right: 12px;
-      font-size: 0.65rem;
-      font-weight: 800;
-      letter-spacing: 0.06em;
-      background: var(--cyan);
-      color: #080c16;
-      padding: 2px 8px;
-      border-radius: var(--radius-full);
-      box-shadow: 0 0 10px var(--cyan-glow);
-    }
-
-    .app-card-top {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .app-card-icon {
-      font-size: 1.35rem;
-      line-height: 1;
-    }
-
-    .app-card-name {
-      font-size: 0.92rem;
-      font-weight: 700;
-      color: #ffffff;
-    }
-
-    .app-card-desc {
-      font-size: 0.76rem;
-      color: var(--text-muted);
-      line-height: 1.35;
-      min-height: 32px;
-    }
-
-    .app-card-specs {
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      color: var(--cyan);
-      background: rgba(6, 182, 212, 0.08);
-      border: 1px solid rgba(6, 182, 212, 0.2);
-      padding: 4px 8px;
-      border-radius: var(--radius-sm);
-      margin-top: auto;
-    }
-
-    /* Active Application Confirmation Banner */
-    .app-status-banner {
-      background: rgba(6, 182, 212, 0.08);
-      border: 1px solid rgba(6, 182, 212, 0.25);
-      border-radius: var(--radius-md);
-      padding: 12px 16px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      font-size: 0.82rem;
-      flex-wrap: wrap;
-    }
-
-    .app-status-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      font-weight: 700;
-      color: #ffffff;
-    }
-
-    .app-limits-tag {
-      font-family: var(--font-mono);
-      font-size: 0.76rem;
-      color: var(--cyan);
-      background: rgba(15, 23, 42, 0.8);
-      padding: 3px 10px;
-      border-radius: var(--radius-full);
-      border: 1px solid rgba(6, 182, 212, 0.3);
-    }
-
-    /* Segmented Filter Scope */
-    .scope-selector {
-      display: flex;
-      background: rgba(10, 15, 28, 0.8);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-md);
-      padding: 4px;
-      gap: 4px;
-    }
-
-    .scope-pill {
-      flex: 1;
-      padding: 10px 14px;
-      border: none;
-      background: transparent;
-      color: var(--text-muted);
-      font-family: var(--font-main);
-      font-size: 0.85rem;
-      font-weight: 600;
-      border-radius: var(--radius-sm);
-      cursor: pointer;
-      transition: var(--transition);
-      text-align: center;
-    }
-
-    .scope-pill:hover {
-      color: #ffffff;
-    }
-
-    .scope-pill.active {
-      background: linear-gradient(135deg, rgba(6, 182, 212, 0.25), rgba(59, 130, 246, 0.25));
-      border: 1px solid rgba(6, 182, 212, 0.4);
-      color: #ffffff;
-      box-shadow: 0 0 14px var(--cyan-glow);
-    }
-
-    /* Form Sliders with Live Value Badge */
-    .field-group {
+      padding: 18px 16px;
       display: flex;
       flex-direction: column;
       gap: 10px;
+      cursor: pointer;
+      position: relative;
+      transition: var(--transition);
+      overflow: hidden;
+    }
+
+    .sub-option-box::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: transparent;
+      transition: var(--transition);
+    }
+
+    .sub-option-box:hover {
+      background: rgba(30, 41, 59, 0.8);
+      border-color: rgba(6, 182, 212, 0.35);
+      transform: translateY(-2px);
+    }
+
+    .sub-option-box.active {
+      background: rgba(17, 28, 51, 0.95);
+      border-color: var(--cyan);
+      box-shadow: 0 0 20px rgba(6, 182, 212, 0.22);
+    }
+
+    .sub-option-box.active::before {
+      background: linear-gradient(90deg, var(--cyan), var(--violet));
+    }
+
+    .sub-box-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .sub-box-icon {
+      font-size: 1.5rem;
+      line-height: 1;
+    }
+
+    .sub-box-topology-pill {
+      font-size: 0.68rem;
+      font-weight: 700;
+      font-family: var(--font-mono);
+      padding: 2px 8px;
+      border-radius: var(--radius-full);
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text-muted);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .sub-option-box.active .sub-box-topology-pill {
+      background: rgba(6, 182, 212, 0.15);
+      color: var(--cyan);
+      border-color: rgba(6, 182, 212, 0.35);
+    }
+
+    .sub-box-title {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: #ffffff;
+      line-height: 1.25;
+    }
+
+    .sub-box-desc {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      line-height: 1.4;
+      flex: 1;
+    }
+
+    .sub-box-footer {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(255, 255, 255, 0.05);
+      font-family: var(--font-mono);
+      font-size: 0.70rem;
+    }
+
+    .sub-box-spec-row {
+      display: flex;
+      justify-content: space-between;
+      color: var(--text-dim);
+    }
+
+    .sub-box-spec-row span.val {
+      color: var(--cyan-light);
+      font-weight: 600;
+    }
+
+    /* Radio Check Indicator in Active Sub-Option */
+    .sub-box-check-indicator {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: var(--cyan);
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .sub-box-check-indicator svg {
+      width: 10px;
+      height: 10px;
+      stroke: #080c16;
+      stroke-width: 3;
+    }
+
+    .sub-option-box.active .sub-box-check-indicator {
+      display: flex;
+    }
+
+    /* =========================================================================
+       HARDWARE CONSTRAINTS: Explicitly Marked "OPTIONAL" (Wireframe Box 3)
+       ========================================================================= */
+    .constraints-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 28px 32px;
+      box-shadow: 0 16px 48px rgba(0, 0, 0, 0.4);
+    }
+
+    .constraints-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .optional-pill-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(245, 158, 11, 0.12);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      color: var(--amber);
+      padding: 5px 14px;
+      border-radius: var(--radius-full);
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      font-family: var(--font-mono);
+    }
+
+    .constraints-explainer {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-bottom: 22px;
+      line-height: 1.5;
+    }
+
+    .constraints-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+
+    @media (max-width: 768px) {
+      .constraints-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .field-group {
+      background: rgba(10, 15, 29, 0.6);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: var(--transition);
+    }
+
+    .field-group:focus-within {
+      border-color: rgba(6, 182, 212, 0.4);
+      background: rgba(15, 23, 42, 0.8);
     }
 
     .field-header {
@@ -452,269 +760,244 @@
     }
 
     .field-label {
-      font-size: 0.92rem;
+      font-size: 0.82rem;
       font-weight: 600;
       color: var(--text-main);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .field-label-opt {
+      font-size: 0.68rem;
+      color: var(--amber);
+      font-family: var(--font-mono);
+      font-weight: 400;
     }
 
     .field-value-badge {
-      display: inline-flex;
+      display: flex;
       align-items: center;
-      gap: 4px;
-      background: rgba(30, 41, 59, 0.7);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      padding: 4px 12px;
+      background: rgba(15, 23, 42, 0.95);
+      border: 1px solid rgba(255, 255, 255, 0.12);
       border-radius: var(--radius-sm);
+      padding: 4px 10px;
       font-family: var(--font-mono);
-      font-size: 0.95rem;
-      font-weight: 700;
-      color: var(--cyan);
+      font-size: 0.84rem;
+      font-weight: 600;
     }
 
     .field-value-badge input {
-      width: 70px;
       background: transparent;
       border: none;
-      color: var(--cyan);
+      color: #ffffff;
       font-family: var(--font-mono);
-      font-weight: 700;
-      font-size: 0.95rem;
+      font-size: 0.84rem;
+      font-weight: 600;
+      width: 70px;
       text-align: right;
       outline: none;
     }
 
-    .field-value-badge span.unit {
-      color: var(--text-dim);
-      font-size: 0.78rem;
+    .field-value-badge .unit {
+      color: var(--cyan);
+      margin-left: 5px;
+      font-size: 0.74rem;
     }
 
     .slider-input {
-      width: 100%;
-      height: 6px;
       -webkit-appearance: none;
-      appearance: none;
-      background: rgba(30, 41, 59, 0.8);
-      border-radius: var(--radius-full);
+      width: 100%;
+      height: 5px;
+      background: rgba(255, 255, 255, 0.12);
+      border-radius: 5px;
       outline: none;
+      cursor: pointer;
     }
 
     .slider-input::-webkit-slider-thumb {
       -webkit-appearance: none;
-      appearance: none;
-      width: 20px;
-      height: 20px;
+      width: 16px;
+      height: 16px;
       border-radius: 50%;
       background: var(--cyan);
       cursor: pointer;
-      box-shadow: 0 0 12px var(--cyan-glow);
-      transition: var(--transition);
+      box-shadow: 0 0 10px var(--cyan);
+      transition: transform 0.1s ease;
     }
 
     .slider-input::-webkit-slider-thumb:hover {
-      transform: scale(1.15);
-      box-shadow: 0 0 20px var(--cyan);
+      transform: scale(1.25);
     }
 
     .field-footer {
       display: flex;
       justify-content: space-between;
-      font-size: 0.74rem;
+      font-size: 0.70rem;
       color: var(--text-dim);
+      font-family: var(--font-mono);
     }
 
-    /* Primary Search Button */
+    /* Filter Topology Scope Pills in Constraints */
+    .topology-scope-row {
+      grid-column: 1 / -1;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding-top: 6px;
+    }
+
+    .scope-selector {
+      display: flex;
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: var(--radius-full);
+      padding: 3px;
+      gap: 3px;
+    }
+
+    .scope-pill {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      padding: 6px 16px;
+      border-radius: var(--radius-full);
+      font-size: 0.76rem;
+      font-weight: 600;
+      font-family: var(--font-mono);
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .scope-pill:hover {
+      color: #ffffff;
+    }
+
+    .scope-pill.active {
+      background: linear-gradient(135deg, var(--cyan), var(--blue));
+      color: #ffffff;
+      box-shadow: 0 0 10px var(--cyan-glow);
+    }
+
+    /* =========================================================================
+       SUBMIT ACTION BAR: High-Impact Predict Button
+       ========================================================================= */
+    .submit-action-bar {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      margin-top: 6px;
+    }
+
     .btn-solve-primary {
       width: 100%;
-      padding: 16px 24px;
-      background: linear-gradient(135deg, var(--cyan) 0%, var(--blue) 50%, var(--violet) 100%);
+      max-width: 640px;
+      padding: 18px 32px;
+      background: linear-gradient(135deg, #06b6d4 0%, #3b82f6 50%, #8b5cf6 100%);
       border: none;
       border-radius: var(--radius-md);
       color: #ffffff;
       font-family: var(--font-main);
-      font-size: 1.08rem;
+      font-size: 1.05rem;
       font-weight: 700;
       letter-spacing: -0.01em;
       cursor: pointer;
-      display: flex;
+      display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 12px;
-      box-shadow: 0 8px 30px rgba(6, 182, 212, 0.35);
+      box-shadow: 0 10px 30px rgba(6, 182, 212, 0.35);
       transition: var(--transition);
+      position: relative;
+      overflow: hidden;
     }
 
     .btn-solve-primary:hover {
+      filter: brightness(1.12);
       transform: translateY(-2px);
-      box-shadow: 0 12px 36px rgba(6, 182, 212, 0.5);
-      filter: brightness(1.08);
+      box-shadow: 0 14px 40px rgba(6, 182, 212, 0.45);
     }
 
     .btn-solve-primary:active {
       transform: translateY(0);
     }
 
-    /* Quick Preset Badges Footer */
-    .preset-row {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 10px;
-      font-size: 0.82rem;
-    }
-
-    .preset-label {
+    .btn-solve-caption {
+      font-size: 0.76rem;
       color: var(--text-dim);
-      font-weight: 600;
     }
 
-    .preset-btn {
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-full);
-      padding: 6px 14px;
-      color: var(--text-muted);
-      cursor: pointer;
-      font-family: var(--font-main);
-      font-size: 0.8rem;
-      font-weight: 500;
-      transition: var(--transition);
-    }
-
-    .preset-btn:hover {
-      background: rgba(6, 182, 212, 0.15);
-      border-color: rgba(6, 182, 212, 0.35);
-      color: #ffffff;
-      transform: translateY(-1px);
-    }
-
-    /* STAGE 2: ANSWER VIEW */
-    .stage-answer {
-      width: 100%;
-      display: none;
-      flex-direction: column;
-      gap: 20px;
-      animation: fadeIn 0.4s ease forwards;
-    }
-
+    /* =========================================================================
+       STAGE 2: THE OUTPUT DASHBOARD & PROMINENT DOWNLOAD (Wireframe Box 4)
+       ========================================================================= */
     .answer-top-bar {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      width: 100%;
-      gap: 12px;
+      gap: 14px;
       flex-wrap: wrap;
+      margin-bottom: 4px;
     }
 
     .btn-back-inputs {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid var(--border-subtle);
-      color: var(--text-muted);
-      padding: 8px 18px;
-      border-radius: var(--radius-full);
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: var(--text-main);
+      padding: 10px 18px;
+      border-radius: var(--radius-sm);
       font-size: 0.85rem;
       font-weight: 600;
       cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
       transition: var(--transition);
+      font-family: var(--font-main);
     }
 
     .btn-back-inputs:hover {
-      background: rgba(255, 255, 255, 0.1);
-      color: #ffffff;
-      transform: translateX(-2px);
-    }
-
-    /* Scope Quick-Filter on Answer Stage */
-    .answer-scope-switcher {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      background: rgba(15, 23, 42, 0.85);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-full);
-      padding: 3px 6px;
-    }
-
-    .answer-scope-label {
-      font-size: 0.74rem;
-      color: var(--text-dim);
-      font-weight: 600;
-      text-transform: uppercase;
-      padding: 0 6px;
-    }
-
-    .scope-tab-btn {
-      background: transparent;
-      border: none;
-      color: var(--text-muted);
-      font-size: 0.78rem;
-      font-weight: 600;
-      padding: 4px 12px;
-      border-radius: var(--radius-full);
-      cursor: pointer;
-      transition: var(--transition);
-    }
-
-    .scope-tab-btn:hover {
+      background: rgba(6, 182, 212, 0.15);
+      border-color: var(--cyan);
       color: #ffffff;
     }
 
-    .scope-tab-btn.active {
-      background: var(--cyan);
-      color: #080c16;
-      font-weight: 700;
-      box-shadow: 0 0 10px var(--cyan-glow);
-    }
-
-    /* Answer Hero Card */
+    /* Output Results Hero Card */
     .answer-hero-card {
-      background: linear-gradient(145deg, rgba(15, 23, 42, 0.9), rgba(24, 34, 53, 0.85));
-      backdrop-filter: blur(24px);
-      -webkit-backdrop-filter: blur(24px);
-      border: 1px solid rgba(6, 182, 212, 0.35);
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
       border-radius: var(--radius-lg);
-      padding: 32px 38px;
-      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5), 0 0 40px var(--cyan-glow);
-      position: relative;
-      overflow: hidden;
-    }
-
-    .answer-hero-card::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 3px;
-      background: linear-gradient(90deg, var(--cyan), var(--blue), var(--violet));
+      padding: 32px 36px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
     }
 
     .hero-top-flex {
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
-      margin-bottom: 22px;
-      gap: 20px;
+      gap: 24px;
+      flex-wrap: wrap;
     }
 
     .hero-details {
+      flex: 1;
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 10px;
     }
 
     .hero-winner-tag {
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
+      font-family: var(--font-mono);
       color: var(--cyan);
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
     }
 
     .hero-title {
@@ -723,6 +1006,7 @@
       font-family: var(--font-mono);
       letter-spacing: -0.02em;
       color: #ffffff;
+      line-height: 1.15;
     }
 
     .hero-pills {
@@ -733,36 +1017,39 @@
     }
 
     .pill-badge {
+      display: inline-flex;
+      align-items: center;
       padding: 4px 12px;
       border-radius: var(--radius-full);
-      font-size: 0.8rem;
+      font-size: 0.76rem;
       font-weight: 600;
+      font-family: var(--font-mono);
       background: rgba(255, 255, 255, 0.06);
       border: 1px solid rgba(255, 255, 255, 0.1);
-      color: var(--text-main);
+      color: var(--text-muted);
     }
 
     .pill-badge.cyan {
       background: rgba(6, 182, 212, 0.15);
-      border-color: rgba(6, 182, 212, 0.35);
+      border-color: rgba(6, 182, 212, 0.4);
       color: var(--cyan);
     }
 
     .pill-badge.violet {
       background: rgba(139, 92, 246, 0.15);
-      border-color: rgba(139, 92, 246, 0.35);
+      border-color: rgba(139, 92, 246, 0.4);
       color: #c4b5fd;
     }
 
     .pill-badge.emerald {
       background: rgba(16, 185, 129, 0.15);
-      border-color: rgba(16, 185, 129, 0.35);
+      border-color: rgba(16, 185, 129, 0.4);
       color: var(--emerald);
     }
 
     .pill-badge.amber {
       background: rgba(245, 158, 11, 0.15);
-      border-color: rgba(245, 158, 11, 0.35);
+      border-color: rgba(245, 158, 11, 0.4);
       color: var(--amber);
     }
 
@@ -775,8 +1062,8 @@
     }
 
     .meter-svg {
-      width: 100px;
-      height: 100px;
+      width: 104px;
+      height: 104px;
       transform: rotate(-90deg);
     }
 
@@ -798,49 +1085,49 @@
 
     .meter-label-num {
       position: absolute;
-      top: 24px;
-      font-size: 1.55rem;
+      top: 26px;
+      font-size: 1.6rem;
       font-weight: 800;
       font-family: var(--font-mono);
       color: #ffffff;
     }
 
     .meter-caption {
-      font-size: 0.72rem;
-      font-weight: 600;
+      font-size: 0.70rem;
+      font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.06em;
+      letter-spacing: 0.08em;
       color: var(--text-dim);
       margin-top: 4px;
     }
 
-    /* 4-Column Clean Silicon Metric Grid */
+    /* 4-Column Predicted Silicon Metric Grid */
     .silicon-metrics-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 14px;
-      margin-top: 20px;
+      gap: 16px;
+      margin-top: 24px;
     }
 
-    @media (max-width: 768px) {
+    @media (max-width: 860px) {
       .silicon-metrics-grid {
-        grid-template-columns: 1fr 1fr;
+        grid-template-columns: repeat(2, 1fr);
       }
     }
 
     .metric-tile {
-      background: rgba(15, 23, 42, 0.65);
-      border: 1px solid rgba(255, 255, 255, 0.07);
+      background: rgba(10, 15, 29, 0.75);
+      border: 1px solid rgba(255, 255, 255, 0.08);
       border-radius: var(--radius-md);
-      padding: 16px 18px;
+      padding: 18px 20px;
       display: flex;
       flex-direction: column;
-      gap: 4px;
+      gap: 6px;
       transition: var(--transition);
     }
 
     .metric-tile:hover {
-      border-color: rgba(6, 182, 212, 0.3);
+      border-color: rgba(6, 182, 212, 0.35);
       transform: translateY(-2px);
     }
 
@@ -851,7 +1138,7 @@
     }
 
     .metric-tile .tile-val {
-      font-size: 1.65rem;
+      font-size: 1.75rem;
       font-weight: 800;
       font-family: var(--font-mono);
       color: #ffffff;
@@ -865,78 +1152,122 @@
       line-height: 1.35;
     }
 
-    /* RTL Handoff Action Bar */
-    .handoff-action-bar {
-      margin-top: 24px;
-      padding: 16px 22px;
-      background: rgba(10, 15, 29, 0.85);
-      border: 1px solid var(--border-subtle);
+    /* =========================================================================
+       PROMINENT HARDWARE DOWNLOAD BANNER (Primary User Request Feature)
+       ========================================================================= */
+    .download-cta-banner {
+      margin-top: 26px;
+      padding: 22px 28px;
+      background: linear-gradient(135deg, rgba(6, 182, 212, 0.12) 0%, rgba(59, 130, 246, 0.12) 100%);
+      border: 1px solid rgba(6, 182, 212, 0.4);
       border-radius: var(--radius-md);
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 14px;
+      gap: 20px;
+      flex-wrap: wrap;
+      box-shadow: 0 10px 30px rgba(6, 182, 212, 0.15);
+    }
+
+    .download-file-meta {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .download-file-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: var(--radius-sm);
+      background: linear-gradient(135deg, var(--cyan), var(--blue));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 16px var(--cyan-glow);
+    }
+
+    .download-file-icon svg {
+      width: 24px;
+      height: 24px;
+      stroke: #ffffff;
+    }
+
+    .download-file-text .filename {
+      font-family: var(--font-mono);
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: #ffffff;
+      display: block;
+      margin-bottom: 3px;
+    }
+
+    .download-file-text .filestatus {
+      font-size: 0.76rem;
+      color: var(--emerald);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .download-cta-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
       flex-wrap: wrap;
     }
 
-    .handoff-file-info {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .handoff-file-info span.filename {
-      font-family: var(--font-mono);
-      font-size: 0.92rem;
-      font-weight: 600;
+    /* THE PROMINENT DOWNLOAD BUTTON */
+    .btn-download-prominent {
+      background: linear-gradient(135deg, #06b6d4 0%, #3b82f6 100%);
+      border: none;
       color: #ffffff;
-    }
-
-    .action-btn-group {
-      display: flex;
+      padding: 14px 26px;
+      border-radius: var(--radius-sm);
+      font-size: 0.95rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      cursor: pointer;
+      display: inline-flex;
       align-items: center;
       gap: 10px;
+      text-decoration: none;
+      box-shadow: 0 0 24px var(--cyan-glow);
+      transition: var(--transition);
+      font-family: var(--font-main);
     }
 
-    .btn-action {
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(255, 255, 255, 0.12);
+    .btn-download-prominent:hover {
+      filter: brightness(1.15);
+      transform: translateY(-2px);
+      box-shadow: 0 0 32px var(--cyan-glow);
+    }
+
+    .btn-action-secondary {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
       color: var(--text-main);
-      padding: 8px 16px;
+      padding: 13px 18px;
       border-radius: var(--radius-sm);
-      font-size: 0.84rem;
+      font-size: 0.86rem;
       font-weight: 600;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      text-decoration: none;
       transition: var(--transition);
       font-family: var(--font-main);
     }
 
-    .btn-action:hover {
-      background: rgba(6, 182, 212, 0.2);
-      border-color: rgba(6, 182, 212, 0.45);
+    .btn-action-secondary:hover {
+      background: rgba(255, 255, 255, 0.15);
+      border-color: rgba(255, 255, 255, 0.3);
       color: #ffffff;
-    }
-
-    .btn-action.btn-accent {
-      background: linear-gradient(135deg, var(--cyan), var(--blue));
-      border: none;
-      color: #ffffff;
-      box-shadow: 0 0 16px var(--cyan-glow);
-    }
-
-    .btn-action.btn-accent:hover {
-      filter: brightness(1.1);
-      transform: translateY(-1px);
     }
 
     /* Collapsible Verilog Code Viewer */
     .code-viewer-drawer {
       display: none;
-      margin-top: 14px;
+      margin-top: 18px;
       background: #050811;
       border: 1px solid var(--border-subtle);
       border-radius: var(--radius-md);
@@ -949,20 +1280,21 @@
     }
 
     .code-header-bar {
-      padding: 10px 18px;
-      background: rgba(15, 23, 42, 0.9);
+      padding: 12px 20px;
+      background: rgba(15, 23, 42, 0.95);
       border-bottom: 1px solid rgba(255, 255, 255, 0.06);
       font-family: var(--font-mono);
       font-size: 0.78rem;
       color: var(--text-dim);
       display: flex;
       justify-content: space-between;
+      align-items: center;
     }
 
     pre.code-block {
-      max-height: 320px;
+      max-height: 360px;
       overflow-y: auto;
-      padding: 16px 20px;
+      padding: 18px 22px;
       font-family: var(--font-mono);
       font-size: 0.82rem;
       line-height: 1.6;
@@ -980,7 +1312,7 @@
 
     .collapsible-trigger {
       width: 100%;
-      padding: 16px 20px;
+      padding: 16px 22px;
       background: transparent;
       border: none;
       color: var(--text-muted);
@@ -1001,7 +1333,7 @@
 
     .collapsible-content {
       display: none;
-      padding: 0 20px 20px;
+      padding: 0 22px 22px;
       overflow-x: auto;
     }
 
@@ -1037,7 +1369,9 @@
       background: rgba(255, 255, 255, 0.02);
     }
 
-    /* HAMBURGER SIDE DRAWER */
+    /* =========================================================================
+       HAMBURGER SLIDE-OUT DRAWER (Academic Classifier Metrics)
+       ========================================================================= */
     .drawer-overlay {
       position: fixed;
       inset: 0;
@@ -1161,6 +1495,11 @@
       from { opacity: 0; transform: translateY(10px); }
       to { opacity: 1; transform: translateY(0); }
     }
+
+    @keyframes spin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
   </style>
 </head>
 <body>
@@ -1175,7 +1514,7 @@
     </defs>
   </svg>
 
-  <!-- Navigation Bar -->
+  <!-- Top Navigation Bar -->
   <nav class="app-navbar">
     <div class="brand-link" onclick="showInputStage()">
       <div class="brand-logo-icon">
@@ -1185,14 +1524,14 @@
       </div>
       <div class="brand-text">
         <h1>AuraFPGA</h1>
-        <span>Application-Driven DSE Studio</span>
+        <span>Machine Learning HLS Prediction Studio</span>
       </div>
     </div>
 
     <div class="nav-actions">
       <div class="nav-device-pill">
         <span class="dot"></span>
-        <span>Virtex-7 690T</span>
+        <span>Virtex-7 690T FPGA</span>
       </div>
 
       <!-- Hamburger Menu Toggle Button -->
@@ -1207,180 +1546,285 @@
   <!-- Main Viewport -->
   <main class="content-wrapper">
 
-    <!-- STAGE 1: CLEAN INPUT VIEW -->
+    <!-- =======================================================================
+         STAGE 1: INPUT WORKFLOW (Exact implementation of the approved wireframe)
+         ======================================================================= -->
     <section class="stage-input" id="stageInput">
+
+      <!-- Hero Header -->
       <div class="hero-header">
-        <div class="hero-badge">Application-Driven Constraint Solver</div>
-        <h2>Find Your Optimal FPGA FIR Core</h2>
-        <p>Select your high-level application preset or enter custom limits. Our ML surrogate model evaluates 144 architectures and hands off verified RTL.</p>
+        <div class="hero-badge">AI-Powered High-Level Synthesis Architecture Selector</div>
+        <h2>Define Your Target Hardware Application</h2>
+        <p>Type your custom DSP requirements or select from predefined engineering domains. Our hybrid surrogate model instantly predicts optimal PPA parameters and generates synthesizable Verilog RTL.</p>
       </div>
 
-      <div class="input-card">
-        
-        <!-- Application Presets Selection Grid -->
-        <div class="app-presets-section">
-          <div class="app-presets-header">
-            <span class="app-presets-label">
+      <!-- WIREFRAME BOX 1 & 2: The Entry Point + Dynamic Sub-Options -->
+      <div class="wireframe-card">
+
+        <!-- Header: The Entry Point -->
+        <div class="section-title-wrap">
+          <div class="section-title">
+            <span class="section-step-num">1</span>
+            <span>Application Specification</span>
+          </div>
+          <span class="section-subtitle">Type custom requirements OR pick a predefined domain</span>
+        </div>
+
+        <!-- Wireframe Split Grid: Left Text Input | OR | Right Dropdown -->
+        <div class="entry-point-grid">
+
+          <!-- Left Option: Custom Text Input -->
+          <div class="entry-option-box">
+            <div class="entry-option-label">
+              <span>Option A: Custom Requirement</span>
+              <span class="entry-option-hint">Freeform Text</span>
+            </div>
+            <div class="custom-input-wrapper">
+              <span class="custom-input-icon">
+                <svg width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/>
+                </svg>
+              </span>
+              <input
+                type="text"
+                id="customRequirementInput"
+                class="custom-text-input"
+                placeholder='type: e.g., "5G radar filter with low latency" or "ECG sensor"'
+                autocomplete="off"
+              >
+              <button class="custom-input-clear" id="customInputClear" onclick="clearCustomInput()">&times;</button>
+            </div>
+          </div>
+
+          <!-- Middle: Stylized "OR" Divider -->
+          <div class="or-divider">
+            <div class="or-divider-line"></div>
+            <span class="or-pill">OR</span>
+            <div class="or-divider-line"></div>
+          </div>
+
+          <!-- Right Option: Main Application Dropdown -->
+          <div class="entry-option-box">
+            <div class="entry-option-label">
+              <span>Option B: Main Application</span>
+              <span class="entry-option-hint">Curated Domains</span>
+            </div>
+            <div class="select-wrapper">
+              <select id="mainAppDropdown" class="main-app-select" onchange="onMainAppDropdownChange()">
+                <option value="audio">🎧 Audio & Speech Processing</option>
+                <option value="telecom">📡 Wireless Telecom & Radar</option>
+                <option value="iot">🌿 Ultra-Low Power IoT & Sensing</option>
+                <option value="aerospace">🚀 Aerospace & Defense Electronics</option>
+              </select>
+              <div class="select-arrow-icon">
+                <svg width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+                </svg>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Active Domain Tagline Bar -->
+        <div class="domain-tagline-bar" id="domainTaglineBar">
+          <span class="active-domain-name" id="taglineDomainName">
+            🎧 Audio & Speech Processing
+          </span>
+          <span class="active-domain-desc" id="taglineDomainDesc">
+            Voice DSP, acoustic enhancement, and consumer audio signal chains
+          </span>
+        </div>
+
+        <!-- WIREFRAME BOX 2: Dynamic Sub-Options (4 Boxes) -->
+        <div class="sub-options-container">
+          <div class="sub-options-header">
+            <div class="sub-options-label">
               <svg width="18" height="18" fill="none" stroke="var(--cyan)" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/>
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/>
               </svg>
-              Select Target Application Preset
-            </span>
-            <span style="font-size: 0.74rem; color: var(--text-dim);">High-level use cases</span>
+              <span>Sub-Options: Specialized Use Cases</span>
+            </div>
+            <span class="sub-options-badge" id="subOptionsBadge">4 Specific Architectures</span>
           </div>
 
-          <div class="app-presets-grid">
-            <div class="app-card active" id="appCard-iot" onclick="selectApplication('iot')">
-              <div class="app-card-top">
-                <span class="app-card-icon">🌿</span>
-                <span class="app-card-name">Ultra-Low Power IoT</span>
+          <!-- Dynamic 4-Box Container (Injected by JS) -->
+          <div class="sub-options-grid" id="subOptionsGrid">
+            <!-- Dynamically populated by renderSubOptions() -->
+          </div>
+        </div>
+
+      </div>
+
+      <!-- WIREFRAME BOX 3: Hardware Parameters (EXPLICITLY MARKED AS OPTIONAL) -->
+      <div class="constraints-card">
+        
+        <div class="constraints-header">
+          <div class="section-title">
+            <span class="section-step-num">2</span>
+            <span>Hardware Constraints & Silicon Envelope</span>
+          </div>
+          <!-- Explicit OPTIONAL Badge as required by professor -->
+          <div class="optional-pill-badge">
+            <svg width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+            </svg>
+            Optional &mdash; Auto-populates from Sub-Option
+          </div>
+        </div>
+
+        <p class="constraints-explainer">
+          You may fine-tune target frequency, logic area, or power limits below, or leave them as-is to use the recommended application defaults.
+        </p>
+
+        <div class="constraints-grid">
+
+          <!-- 1. Target Frequency / Max Delay -->
+          <div class="field-group">
+            <div class="field-header">
+              <span class="field-label">
+                Target Operating Frequency
+                <span class="field-label-opt">(Optional)</span>
+              </span>
+              <div class="field-value-badge">
+                <input type="number" id="numTargetFreq" value="66.7" min="10" max="350" step="0.5">
+                <span class="unit">MHz</span>
               </div>
-              <div class="app-card-desc">Battery sensor nodes & remote telemetry</div>
-              <div class="app-card-specs">&le; 150 LUTs | 150 mW | 40 ns</div>
             </div>
+            <input type="range" id="sliderTargetFreq" class="slider-input" min="10" max="350" step="1" value="67">
+            <div class="field-footer">
+              <span id="labelMaxDelayEquiv">Max Delay Limit: &le; 15.0 ns</span>
+              <span>350 MHz</span>
+            </div>
+          </div>
 
-            <div class="app-card" id="appCard-audio" onclick="selectApplication('audio')">
-              <div class="app-card-top">
-                <span class="app-card-icon">🎧</span>
-                <span class="app-card-name">Consumer Audio DSP</span>
+          <!-- 2. Max Logic LUTs (Area Limit) -->
+          <div class="field-group">
+            <div class="field-header">
+              <span class="field-label">
+                Max Logic LUTs Budget (Area)
+                <span class="field-label-opt">(Optional)</span>
+              </span>
+              <div class="field-value-badge">
+                <input type="number" id="numLuts" value="350" min="10" max="2500" step="10">
+                <span class="unit">LUTs</span>
               </div>
-              <div class="app-card-desc">Balanced consumer electronics & voice DSP</div>
-              <div class="app-card-specs">&le; 400 LUTs | 350 mW | 15 ns</div>
             </div>
+            <input type="range" id="sliderLuts" class="slider-input" min="10" max="2500" step="10" value="350">
+            <div class="field-footer">
+              <span>10 LUTs</span>
+              <span>2,500 LUTs</span>
+            </div>
+          </div>
 
-            <div class="app-card" id="appCard-telecom" onclick="selectApplication('telecom')">
-              <div class="app-card-top">
-                <span class="app-card-icon">📡</span>
-                <span class="app-card-name">5G Telecom / Radar</span>
+          <!-- 3. Max Power Dissipation -->
+          <div class="field-group">
+            <div class="field-header">
+              <span class="field-label">
+                Max Power Limit
+                <span class="field-label-opt">(Optional)</span>
+              </span>
+              <div class="field-value-badge">
+                <input type="number" id="numPower" value="350" min="10" max="800" step="5">
+                <span class="unit">mW</span>
               </div>
-              <div class="app-card-desc">High-throughput 5G baseband & radar chains</div>
-              <div class="app-card-specs">&le; 800 LUTs | 600 mW | 5 ns</div>
+            </div>
+            <input type="range" id="sliderPower" class="slider-input" min="10" max="800" step="5" value="350">
+            <div class="field-footer">
+              <span id="footerPowerMode">Dynamic Switching limit (&lt; 326 mW static)</span>
+              <span>800 mW</span>
             </div>
           </div>
 
-          <!-- Active Profile Confirmation Banner -->
-          <div class="app-status-banner" id="appStatusBanner">
-            <div class="app-status-badge">
-              <span id="bannerIcon">🌿</span>
-              <span>Active Preset: <span id="bannerName" style="color:var(--cyan);">Ultra-Low Power IoT Sensor</span></span>
+          <!-- 4. Max Critical Path Delay -->
+          <div class="field-group">
+            <div class="field-header">
+              <span class="field-label">
+                Max Critical Path Delay
+                <span class="field-label-opt">(Optional)</span>
+              </span>
+              <div class="field-value-badge">
+                <input type="number" id="numDelay" value="15.0" min="2.0" max="50.0" step="0.5">
+                <span class="unit">ns</span>
+              </div>
             </div>
-            <div class="app-limits-tag" id="bannerLimits">
-              LUTs &le; 150 | Power &le; 150 mW (Dyn) | Delay &le; 40.0 ns
+            <input type="range" id="sliderDelay" class="slider-input" min="2.0" max="50.0" step="0.5" value="15.0">
+            <div class="field-footer">
+              <span id="labelMinFreq">Equivalent Min Fmax: 66.7 MHz</span>
+              <span>50.0 ns</span>
             </div>
           </div>
+
+          <!-- Topology Selector -->
+          <div class="topology-scope-row">
+            <div style="font-size:0.82rem; font-weight:600; color:var(--text-main);">
+              Filter Topology Scope:
+            </div>
+            <div class="scope-selector" id="scopeSelector">
+              <button class="scope-pill active" data-filter="AUTO" onclick="selectFilter('AUTO')">⚡ Auto (From Sub-Option)</button>
+              <button class="scope-pill" data-filter="LPF" onclick="selectFilter('LPF')">LPF</button>
+              <button class="scope-pill" data-filter="HPF" onclick="selectFilter('HPF')">HPF</button>
+              <button class="scope-pill" data-filter="BPF" onclick="selectFilter('BPF')">BPF</button>
+              <button class="scope-pill" data-filter="ALL" onclick="selectFilter('ALL')">Global (All 144)</button>
+            </div>
+          </div>
+
         </div>
 
-        <!-- Topology Selector -->
-        <div class="field-group">
-          <div class="field-label">Filter Topology Scope</div>
-          <div class="scope-selector" id="scopeSelector">
-            <button class="scope-pill active" data-filter="ALL" onclick="selectFilter('ALL')">Global (All)</button>
-            <button class="scope-pill" data-filter="LPF" onclick="selectFilter('LPF')">LPF</button>
-            <button class="scope-pill" data-filter="HPF" onclick="selectFilter('HPF')">HPF</button>
-            <button class="scope-pill" data-filter="BPF" onclick="selectFilter('BPF')">BPF</button>
-          </div>
-        </div>
+      </div>
 
-        <!-- 1. Max LUTs -->
-        <div class="field-group">
-          <div class="field-header">
-            <span class="field-label">Max Logic LUTs Budget</span>
-            <div class="field-value-badge">
-              <input type="number" id="numLuts" value="150" min="10" max="2500" step="10">
-              <span class="unit">LUTs</span>
-            </div>
-          </div>
-          <input type="range" id="sliderLuts" class="slider-input" min="10" max="2500" step="10" value="150">
-          <div class="field-footer">
-            <span>10 LUTs</span>
-            <span>2,500 LUTs</span>
-          </div>
-        </div>
-
-        <!-- 2. Max Power -->
-        <div class="field-group">
-          <div class="field-header">
-            <span class="field-label" id="labelPower">Max Power Budget</span>
-            <div class="field-value-badge">
-              <input type="number" id="numPower" value="150" min="10" max="800" step="1">
-              <span class="unit">mW</span>
-            </div>
-          </div>
-          <input type="range" id="sliderPower" class="slider-input" min="10" max="800" step="1" value="150">
-          <div class="field-footer">
-            <span id="footerPowerMode">Dynamic Switching limit (&lt; 326 mW static)</span>
-            <span>800 mW</span>
-          </div>
-        </div>
-
-        <!-- 3. Max Delay -->
-        <div class="field-group">
-          <div class="field-header">
-            <span class="field-label">Max Critical Delay</span>
-            <div class="field-value-badge">
-              <input type="number" id="numDelay" value="40.0" min="2.0" max="50.0" step="0.5">
-              <span class="unit">ns</span>
-            </div>
-          </div>
-          <input type="range" id="sliderDelay" class="slider-input" min="2.0" max="50.0" step="0.5" value="40.0">
-          <div class="field-footer">
-            <span id="labelMinFreq">Equivalent Min Freq: 25.0 MHz</span>
-            <span>50.0 ns</span>
-          </div>
-        </div>
-
-        <!-- Submit Button -->
+      <!-- Submit Action Bar -->
+      <div class="submit-action-bar">
         <button class="btn-solve-primary" id="btnSolve" onclick="executeSolver()">
-          <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <svg width="22" height="22" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
           </svg>
-          Find Winning Architecture
+          Predict ML Parameters &amp; Generate Hardware File
         </button>
+        <span class="btn-solve-caption">Evaluates 144 candidate physical FIR architectures via hybrid ML surrogate inference</span>
       </div>
 
-      <!-- Quick Preset Suggestions -->
-      <div class="preset-row">
-        <span class="preset-label">Quick Presets:</span>
-        <button class="preset-btn" onclick="selectApplicationAndRun('iot')">🌿 IoT (150 LUT | 150 mW)</button>
-        <button class="preset-btn" onclick="selectApplicationAndRun('audio')">🎧 Audio (400 LUT | 350 mW)</button>
-        <button class="preset-btn" onclick="selectApplicationAndRun('telecom')">📡 Telecom (800 LUT | 600 mW)</button>
-      </div>
     </section>
 
-    <!-- STAGE 2: CLEAN ANSWER VIEW -->
+    <!-- =======================================================================
+         STAGE 2: OUTPUT DASHBOARD & HARDWARE FILE (Wireframe Box 4)
+         ======================================================================= -->
     <section class="stage-answer" id="stageAnswer">
-      <!-- Top Action Bar -->
+
+      <!-- Navigation & Action Bar -->
       <div class="answer-top-bar">
         <button class="btn-back-inputs" onclick="showInputStage()">
           <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/>
           </svg>
-          Adjust Constraints
+          Back to Requirements &amp; Adjust Inputs
         </button>
 
-        <!-- Dynamic Scope Switcher directly on Answer Page -->
-        <div class="answer-scope-switcher">
-          <span class="answer-scope-label">Filter:</span>
-          <button class="scope-tab-btn active" id="tabScopeALL" onclick="switchAnswerScope('ALL')">All</button>
-          <button class="scope-tab-btn" id="tabScopeLPF" onclick="switchAnswerScope('LPF')">LPF</button>
-          <button class="scope-tab-btn" id="tabScopeHPF" onclick="switchAnswerScope('HPF')">HPF</button>
-          <button class="scope-tab-btn" id="tabScopeBPF" onclick="switchAnswerScope('BPF')">BPF</button>
+        <div class="scope-selector" id="answerScopeSelector">
+          <span style="font-size:0.76rem; color:var(--text-dim); margin:auto 8px auto 4px; font-family:var(--font-mono);">Topology:</span>
+          <button class="scope-pill" id="tabScopeALL" onclick="switchAnswerScope('ALL')">All</button>
+          <button class="scope-pill" id="tabScopeLPF" onclick="switchAnswerScope('LPF')">LPF</button>
+          <button class="scope-pill" id="tabScopeHPF" onclick="switchAnswerScope('HPF')">HPF</button>
+          <button class="scope-pill" id="tabScopeBPF" onclick="switchAnswerScope('BPF')">BPF</button>
         </div>
       </div>
 
-      <!-- Dynamic Answer Container -->
+      <!-- Output Results Container -->
       <div id="answerContent">
-        <!-- Injected dynamically by renderAnswer() -->
+        <!-- Dynamically injected by renderAnswer() -->
       </div>
+
     </section>
 
   </main>
 
-  <!-- HAMBURGER SLIDE-OUT DRAWER -->
+  <!-- =========================================================================
+       HAMBURGER SLIDE-OUT DRAWER (Academic Classifier Reports)
+       ========================================================================= -->
   <div class="drawer-overlay" id="drawerOverlay" onclick="closeDrawer()"></div>
   <aside class="drawer-panel" id="drawerPanel">
     <div class="drawer-header">
-      <h3>Studio Dashboard & Metrics</h3>
+      <h3>Studio Dashboard &amp; Academic Metrics</h3>
       <button class="btn-close-drawer" onclick="closeDrawer()">&times;</button>
     </div>
 
@@ -1398,26 +1842,7 @@
         </div>
       </div>
 
-      <!-- Section 2: Application Profiles -->
-      <div>
-        <div class="drawer-section-title">Application Preset Profiles</div>
-        <div style="display: flex; flex-direction: column; gap: 8px;">
-          <button class="preset-btn" style="text-align: left; padding: 12px 14px; border-radius: var(--radius-sm);" onclick="selectApplicationAndRun('iot')">
-            <strong style="color:#fff;">🌿 Ultra-Low Power IoT Sensor</strong>
-            <div style="font-size:0.75rem; color:var(--text-dim); margin-top:2px;">&le; 150 LUTs | 150 mW (Dyn) | 40.0 ns (25.0 MHz)</div>
-          </button>
-          <button class="preset-btn" style="text-align: left; padding: 12px 14px; border-radius: var(--radius-sm);" onclick="selectApplicationAndRun('audio')">
-            <strong style="color:#fff;">🎧 Consumer Audio DSP</strong>
-            <div style="font-size:0.75rem; color:var(--text-dim); margin-top:2px;">&le; 400 LUTs | 350 mW | 15.0 ns (66.7 MHz)</div>
-          </button>
-          <button class="preset-btn" style="text-align: left; padding: 12px 14px; border-radius: var(--radius-sm);" onclick="selectApplicationAndRun('telecom')">
-            <strong style="color:#fff;">📡 5G Telecom / Radar</strong>
-            <div style="font-size:0.75rem; color:var(--text-dim); margin-top:2px;">&le; 800 LUTs | 600 mW | 5.0 ns (200.0 MHz)</div>
-          </button>
-        </div>
-      </div>
-
-      <!-- Section 3: Hardware Target Specs -->
+      <!-- Section 2: Hardware Platform Specs -->
       <div>
         <div class="drawer-section-title">Hardware Platform Specs</div>
         <div class="drawer-card" style="font-size: 0.82rem; line-height: 1.6;">
@@ -1431,7 +1856,7 @@
     </div>
   </aside>
 
-  <!-- Toast Notification -->
+  <!-- Toast Notification Popup -->
   <div class="toast-box" id="toast">
     <svg width="18" height="18" fill="none" stroke="var(--emerald)" viewBox="0 0 24 24">
       <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
@@ -1439,147 +1864,251 @@
     <span id="toastMsg">Action completed</span>
   </div>
 
+  <!-- Client-side Application State & Logic -->
   <script>
-    // Application preset profiles dictionary
-    const APPLICATION_PROFILES = {
-      iot: {
-        id: 'iot',
-        name: 'Ultra-Low Power IoT Sensor',
-        badge: '🌿 Ultra-Low Power IoT',
-        icon: '🌿',
-        tagline: 'Battery-operated sensor nodes & telemetry',
-        max_luts: 150.0,
-        max_power: 150.0,
-        max_delay: 40.0,
-        limits_text: 'LUTs ≤ 150 | Power ≤ 150 mW (Dyn) | Delay ≤ 40.0 ns',
-        power_mode: 'Dynamic Switching Limit (< 326 mW static)'
-      },
-      audio: {
-        id: 'audio',
-        name: 'Consumer Audio DSP',
-        badge: '🎧 Consumer Audio DSP',
-        icon: '🎧',
-        tagline: 'Balanced consumer electronics & voice DSP',
-        max_luts: 400.0,
-        max_power: 350.0,
-        max_delay: 15.0,
-        limits_text: 'LUTs ≤ 400 | Power ≤ 350 mW | Delay ≤ 15.0 ns',
-        power_mode: 'Total On-Chip Dissipation (≥ 326 mW static)'
-      },
-      telecom: {
-        id: 'telecom',
-        name: 'High-Speed 5G Telecom / Radar',
-        badge: '📡 5G Telecom & Radar',
-        icon: '📡',
-        tagline: 'High-throughput 5G baseband & radar chains',
-        max_luts: 800.0,
-        max_power: 600.0,
-        max_delay: 5.0,
-        limits_text: 'LUTs ≤ 800 | Power ≤ 600 mW | Delay ≤ 5.0 ns',
-        power_mode: 'Total On-Chip Dissipation (≥ 326 mW static)'
-      }
-    };
-
-    let currentApplication = 'iot';
-    let currentFilter = 'ALL';
+    // Global State
+    let applicationsData = {};
+    let currentMainApp = 'audio';
+    let currentSubOption = 'speech_enhancement';
+    let currentFilter = 'AUTO';
     let currentVerilogCode = '';
     let currentWinnerName = '';
+    let customTextTimeout = null;
 
-    // Synchronize Range Sliders & Number Inputs
+    // Fetch Hierarchical Applications on Page Load
+    async function initApplications() {
+      try {
+        const res = await fetch('/api/applications');
+        applicationsData = await res.json();
+        
+        // Populate Dropdown
+        const select = document.getElementById('mainAppDropdown');
+        select.innerHTML = '';
+        Object.keys(applicationsData).forEach(key => {
+          const app = applicationsData[key];
+          const opt = document.createElement('option');
+          opt.value = key;
+          opt.textContent = `${app.icon} ${app.name}`;
+          select.appendChild(opt);
+        });
+
+        // Set initial selection
+        select.value = currentMainApp;
+        updateDomainTagline(currentMainApp);
+        renderSubOptions(currentMainApp);
+      } catch (err) {
+        console.error('Error fetching applications:', err);
+      }
+    }
+
+    // Update Domain Tagline
+    function updateDomainTagline(appKey) {
+      const app = applicationsData[appKey];
+      if (!app) return;
+      document.getElementById('taglineDomainName').textContent = `${app.icon} ${app.name}`;
+      document.getElementById('taglineDomainDesc').textContent = app.tagline;
+    }
+
+    // Render the 4 Dynamic Sub-Options for the Selected Main Application
+    function renderSubOptions(appKey) {
+      const app = applicationsData[appKey];
+      if (!app || !app.sub_options) return;
+
+      const container = document.getElementById('subOptionsGrid');
+      container.innerHTML = '';
+
+      // Default to first sub option if current is not in list
+      const hasSub = app.sub_options.some(s => s.id === currentSubOption);
+      if (!hasSub && app.sub_options.length > 0) {
+        currentSubOption = app.sub_options[0].id;
+      }
+
+      app.sub_options.forEach((sub, idx) => {
+        const isActive = sub.id === currentSubOption;
+        const box = document.createElement('div');
+        box.className = `sub-option-box ${isActive ? 'active' : ''}`;
+        box.id = `subBox-${sub.id}`;
+        box.onclick = () => selectSubOption(sub.id);
+
+        box.innerHTML = `
+          <div class="sub-box-check-indicator">
+            <svg viewBox="0 0 24 24">
+              <path fill="none" d="M5 13l4 4L19 7"/>
+            </svg>
+          </div>
+          <div class="sub-box-top">
+            <span class="sub-box-icon">${sub.icon}</span>
+            <span class="sub-box-topology-pill">${sub.filter_type}</span>
+          </div>
+          <div class="sub-box-title">${sub.name}</div>
+          <div class="sub-box-desc">${sub.description}</div>
+          <div class="sub-box-footer">
+            <div class="sub-box-spec-row">
+              <span>Target Freq:</span>
+              <span class="val">${sub.target_freq_mhz} MHz</span>
+            </div>
+            <div class="sub-box-spec-row">
+              <span>Budget:</span>
+              <span class="val">&le; ${sub.max_luts} LUT | ${sub.max_power} mW</span>
+            </div>
+          </div>
+        `;
+        container.appendChild(box);
+      });
+
+      // Apply initial sub-option parameters to optional inputs
+      applySubOptionDefaults(currentSubOption);
+    }
+
+    // Select a Sub-Option (One of the 4 Boxes)
+    function selectSubOption(subId) {
+      currentSubOption = subId;
+      document.querySelectorAll('.sub-option-box').forEach(el => {
+        el.classList.toggle('active', el.id === `subBox-${subId}`);
+      });
+      applySubOptionDefaults(subId);
+    }
+
+    // Populate Optional Hardware Constraints with Sub-Option Defaults
+    function applySubOptionDefaults(subId) {
+      const app = applicationsData[currentMainApp];
+      if (!app || !app.sub_options) return;
+      const sub = app.sub_options.find(s => s.id === subId);
+      if (!sub) return;
+
+      // Update target frequency & delay
+      document.getElementById('numTargetFreq').value = sub.target_freq_mhz;
+      document.getElementById('sliderTargetFreq').value = Math.round(sub.target_freq_mhz);
+      
+      const equivDelay = (1000.0 / sub.target_freq_mhz).toFixed(1);
+      document.getElementById('numDelay').value = equivDelay;
+      document.getElementById('sliderDelay').value = equivDelay;
+      document.getElementById('labelMaxDelayEquiv').textContent = `Max Delay Limit: ≤ ${equivDelay} ns`;
+      document.getElementById('labelMinFreq').textContent = `Equivalent Min Fmax: ${sub.target_freq_mhz} MHz`;
+
+      // Update LUTs
+      document.getElementById('numLuts').value = sub.max_luts;
+      document.getElementById('sliderLuts').value = sub.max_luts;
+
+      // Update Power
+      document.getElementById('numPower').value = sub.max_power;
+      document.getElementById('sliderPower').value = sub.max_power;
+      updatePowerModeLabel(sub.max_power);
+    }
+
+    function updatePowerModeLabel(val) {
+      const p = parseFloat(val);
+      const mode = p < 326.0
+        ? 'Dynamic Switching Limit (< 326 mW static)'
+        : 'Total On-Chip Dissipation (≥ 326 mW static)';
+      document.getElementById('footerPowerMode').textContent = mode;
+    }
+
+    // When User changes Main Application from Dropdown
+    function onMainAppDropdownChange() {
+      const dropdown = document.getElementById('mainAppDropdown');
+      currentMainApp = dropdown.value;
+      updateDomainTagline(currentMainApp);
+      renderSubOptions(currentMainApp);
+      showToast(`Selected ${applicationsData[currentMainApp].name}`);
+    }
+
+    // Custom Text Input Handler (Debounced NLP intent resolution)
+    const customInput = document.getElementById('customRequirementInput');
+    const customClearBtn = document.getElementById('customInputClear');
+
+    customInput.addEventListener('input', (e) => {
+      const val = e.target.value.trim();
+      customClearBtn.style.display = val ? 'block' : 'none';
+
+      clearTimeout(customTextTimeout);
+      if (val.length < 3) return;
+
+      customTextTimeout = setTimeout(async () => {
+        try {
+          const res = await fetch('/api/parse-requirement', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ requirement: val })
+          });
+          const parsed = await res.json();
+          if (parsed.status === 'success' && parsed.main_application) {
+            currentMainApp = parsed.main_application;
+            currentSubOption = parsed.sub_option;
+
+            const dropdown = document.getElementById('mainAppDropdown');
+            dropdown.value = currentMainApp;
+            updateDomainTagline(currentMainApp);
+            renderSubOptions(currentMainApp);
+
+            // If a specific filter type was inferred
+            if (parsed.inferred && parsed.inferred.filter_type) {
+              selectFilter(parsed.inferred.filter_type);
+            }
+
+            showToast(`Mapped: ${applicationsData[currentMainApp].name} → ${currentSubOption}`);
+          }
+        } catch (err) {
+          console.error(err);
+        }
+      }, 350);
+    });
+
+    function clearCustomInput() {
+      customInput.value = '';
+      customClearBtn.style.display = 'none';
+      customInput.focus();
+    }
+
+    // Bidirectional Slider <-> Numeric Input Binding
     function bindSync(sliderId, numId, callback) {
       const slider = document.getElementById(sliderId);
       const num = document.getElementById(numId);
 
       slider.addEventListener('input', (e) => {
         num.value = e.target.value;
-        currentApplication = null; // Mark as custom if user slides manually
-        updateAppCardActiveState();
         if (callback) callback(e.target.value);
       });
 
       num.addEventListener('input', (e) => {
         slider.value = e.target.value;
-        currentApplication = null; // Mark as custom if user types manually
-        updateAppCardActiveState();
         if (callback) callback(e.target.value);
       });
     }
 
+    bindSync('sliderTargetFreq', 'numTargetFreq', (val) => {
+      const tf = parseFloat(val);
+      if (tf > 0) {
+        const equivDelay = (1000.0 / tf).toFixed(1);
+        document.getElementById('numDelay').value = equivDelay;
+        document.getElementById('sliderDelay').value = equivDelay;
+        document.getElementById('labelMaxDelayEquiv').textContent = `Max Delay Limit: ≤ ${equivDelay} ns`;
+        document.getElementById('labelMinFreq').textContent = `Equivalent Min Fmax: ${tf.toFixed(1)} MHz`;
+      }
+    });
+
     bindSync('sliderLuts', 'numLuts');
     bindSync('sliderPower', 'numPower', (val) => {
-      const p = parseFloat(val);
-      const mode = p < 326.0
-        ? 'Dynamic Switching Limit (< 326 mW static)'
-        : 'Total On-Chip Dissipation (≥ 326 mW static)';
-      document.getElementById('footerPowerMode').textContent = mode;
+      updatePowerModeLabel(val);
     });
+
     bindSync('sliderDelay', 'numDelay', (val) => {
-      const freq = (1000.0 / parseFloat(val)).toFixed(1);
-      document.getElementById('labelMinFreq').textContent = `Equivalent Min Freq: ${freq} MHz`;
+      const dly = parseFloat(val);
+      if (dly > 0) {
+        const freq = (1000.0 / dly).toFixed(1);
+        document.getElementById('numTargetFreq').value = freq;
+        document.getElementById('sliderTargetFreq').value = Math.round(freq);
+        document.getElementById('labelMinFreq').textContent = `Equivalent Min Fmax: ${freq} MHz`;
+        document.getElementById('labelMaxDelayEquiv').textContent = `Max Delay Limit: ≤ ${dly.toFixed(1)} ns`;
+      }
     });
 
-    // Select Application Profile
-    function selectApplication(appKey) {
-      if (APPLICATION_PROFILES[appKey]) {
-        currentApplication = appKey;
-        const prof = APPLICATION_PROFILES[appKey];
-        
-        // Update input fields
-        document.getElementById('numLuts').value = prof.max_luts;
-        document.getElementById('sliderLuts').value = prof.max_luts;
-        document.getElementById('numPower').value = prof.max_power;
-        document.getElementById('sliderPower').value = prof.max_power;
-        document.getElementById('numDelay').value = prof.max_delay;
-        document.getElementById('sliderDelay').value = prof.max_delay;
-
-        // Update footer labels
-        document.getElementById('footerPowerMode').textContent = prof.power_mode;
-        const freq = (1000.0 / prof.max_delay).toFixed(1);
-        document.getElementById('labelMinFreq').textContent = `Equivalent Min Freq: ${freq} MHz`;
-
-        // Update confirmation banner
-        document.getElementById('bannerIcon').textContent = prof.icon;
-        document.getElementById('bannerName').textContent = prof.name;
-        document.getElementById('bannerLimits').textContent = prof.limits_text;
-
-        updateAppCardActiveState();
-        showToast(`Loaded ${prof.name} preset`);
-      }
-    }
-
-    function updateAppCardActiveState() {
-      ['iot', 'audio', 'telecom'].forEach(key => {
-        const card = document.getElementById('appCard-' + key);
-        if (card) {
-          card.classList.toggle('active', currentApplication === key);
-        }
-      });
-      const banner = document.getElementById('appStatusBanner');
-      if (!currentApplication) {
-        document.getElementById('bannerIcon').textContent = '⚙️';
-        document.getElementById('bannerName').textContent = 'Custom Hardware Envelope';
-        document.getElementById('bannerLimits').textContent = `LUTs ≤ ${document.getElementById('numLuts').value} | Power ≤ ${document.getElementById('numPower').value} mW | Delay ≤ ${document.getElementById('numDelay').value} ns`;
-      }
-    }
-
-    function selectApplicationAndRun(appKey) {
-      selectApplication(appKey);
-      closeDrawer();
-      executeSolver();
-    }
-
-    function switchAnswerApplication(appKey) {
-      selectApplication(appKey);
-      executeSolver();
-    }
-
-    // Filter Topology Selection (Input Stage)
+    // Filter Topology Selection
     function selectFilter(ftype) {
       currentFilter = ftype;
       syncScopeButtons(ftype);
     }
 
-    // Filter Topology Selection (Answer Stage Quick-Switch)
     function switchAnswerScope(ftype) {
       currentFilter = ftype;
       syncScopeButtons(ftype);
@@ -1587,18 +2116,16 @@
     }
 
     function syncScopeButtons(ftype) {
-      // Sync Input Stage pills
       document.querySelectorAll('#scopeSelector .scope-pill').forEach(btn => {
         btn.classList.toggle('active', btn.getAttribute('data-filter') === ftype);
       });
-      // Sync Answer Stage pills
       ['ALL', 'LPF', 'HPF', 'BPF'].forEach(t => {
         const el = document.getElementById('tabScope' + t);
         if (el) el.classList.toggle('active', t === ftype);
       });
     }
 
-    // Stage Navigation (Input vs Answer)
+    // View Switching
     function showInputStage() {
       document.getElementById('stageAnswer').style.display = 'none';
       document.getElementById('stageInput').style.display = 'flex';
@@ -1611,7 +2138,7 @@
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    // Drawer Controls
+    // Hamburger Drawer
     function toggleDrawer() {
       const drawer = document.getElementById('drawerPanel');
       const overlay = document.getElementById('drawerOverlay');
@@ -1630,27 +2157,34 @@
       document.getElementById('drawerOverlay').classList.remove('open');
     }
 
-    // Execute Solver API
+    // Execute Solver (POST /api/solve)
     async function executeSolver() {
-      const maxLuts = parseFloat(document.getElementById('numLuts').value);
-      const maxPower = parseFloat(document.getElementById('numPower').value);
-      const maxDelay = parseFloat(document.getElementById('numDelay').value);
+      const customReq = document.getElementById('customRequirementInput').value.trim();
+      const maxLuts = document.getElementById('numLuts').value;
+      const maxPower = document.getElementById('numPower').value;
+      const maxDelay = document.getElementById('numDelay').value;
+      const targetFreq = document.getElementById('numTargetFreq').value;
 
       const btn = document.getElementById('btnSolve');
-      btn.innerHTML = `<span style="display:inline-block; animation: spin 1s linear infinite;">⟳</span> Evaluating Designs...`;
+      btn.innerHTML = `<span style="display:inline-block; animation: spin 1s linear infinite;">⟳</span> Evaluating Hardware Architectures...`;
 
       try {
+        const payload = {
+          custom_requirement: customReq,
+          main_application: currentMainApp,
+          sub_option: currentSubOption,
+          max_luts: maxLuts,
+          max_power: maxPower,
+          max_delay: maxDelay,
+          target_freq_mhz: targetFreq,
+          filter_type: currentFilter,
+          clock_ns: 10.0
+        };
+
         const res = await fetch('/api/solve', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            application: currentApplication,
-            max_luts: maxLuts,
-            max_power: maxPower,
-            max_delay: maxDelay,
-            filter_type: currentFilter,
-            clock_ns: 10.0
-          })
+          body: JSON.stringify(payload)
         });
 
         const data = await res.json();
@@ -1661,15 +2195,15 @@
         showToast('Error: ' + err.message);
       } finally {
         btn.innerHTML = `
-          <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <svg width="22" height="22" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
           </svg>
-          Find Winning Architecture
+          Predict ML Parameters &amp; Generate Hardware File
         `;
       }
     }
 
-    // Render Answer Stage
+    // Render Answer Stage (Results View + Prominent Hardware File Download)
     function renderAnswer(data) {
       const container = document.getElementById('answerContent');
       syncScopeButtons(currentFilter);
@@ -1704,7 +2238,7 @@
               Needs ${c.luts} LUTs, ${c.total_power_mw} mW, ${c.delay_ns} ns.
             </div>
 
-            <button class="btn-action btn-accent" style="width: 100%; justify-content: center; padding: 14px;" onclick="applyRelaxedValues(${Math.ceil(c.luts * 1.05)}, ${Math.ceil(c.total_power_mw + 4)}, ${(c.delay_ns + 0.8).toFixed(1)})">
+            <button class="btn-download-prominent" style="width: 100%; justify-content: center; padding: 14px;" onclick="applyRelaxedValues(${Math.ceil(c.luts * 1.05)}, ${Math.ceil(c.total_power_mw + 4)}, ${(c.delay_ns + 0.8).toFixed(1)})">
               Auto-Relax Constraints to Fit ${c.design_name} (${Math.ceil(c.luts * 1.05)} LUTs, ${Math.ceil(c.total_power_mw + 4)} mW)
             </button>
           </div>
@@ -1712,7 +2246,7 @@
         return;
       }
 
-      // Successful Winner Found
+      // Successful Winner Architecture Found
       const w = data.winner;
       currentWinnerName = w.design_name;
 
@@ -1720,19 +2254,18 @@
       const circumference = 251.2;
       const progressOffset = circumference - (circumference * (w.fitness_score / 100.0));
 
-      // Timing disclosure
+      // Timing closure badge
       const timingBadge = w.timing_met
         ? `<span class="pill-badge emerald">100 MHz TIMING MET (+${w.wns_ns} ns slack)</span>`
         : `<span class="pill-badge amber">100 MHz SLACK: ${w.wns_ns} ns (Safe Fmax: ${w.fmax_mhz} MHz)</span>`;
 
-      const delayBudgetBadge = `<span class="pill-badge" style="background:rgba(6,182,212,0.1); border-color:rgba(6,182,212,0.3); color:var(--cyan);">Delay Budget Met (${w.delay_ns} &le; ${data.constraints.max_delay_ns} ns)</span>`;
+      const delayBudgetBadge = `<span class="pill-badge" style="background:rgba(6,182,212,0.1); border-color:rgba(6,182,212,0.3); color:var(--cyan);">Delay: ${w.delay_ns} &le; ${data.constraints.max_delay_ns} ns</span>`;
 
-      // Application preset pill
-      const appBadge = data.application_profile
-        ? `<span class="pill-badge violet" style="font-weight:700;">${data.application_profile.badge}</span>`
-        : `<span class="pill-badge" style="background:rgba(255,255,255,0.06);">⚙️ Custom Hardware Limits</span>`;
+      // Application metadata
+      const appName = data.application_profile ? data.application_profile.name : 'Custom Application';
+      const subName = data.sub_profile ? data.sub_profile.name : '';
 
-      // Power tile subtitle
+      // Power subtitle
       const pwrTileSub = data.is_dyn_power_budget
         ? `<span class="tile-sub">${w.power_usage_pct}% of ${data.constraints.max_power_mw} mW dyn budget (Total: ${w.total_power_mw} mW)</span>`
         : `<span class="tile-sub">${w.power_usage_pct}% of ${data.constraints.max_power_mw} mW budget (Dyn: ${w.dyn_power_mw} mW)</span>`;
@@ -1761,21 +2294,22 @@
                 <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
                 </svg>
-                #1 Optimal Architecture Recommendation (${data.search_scope})
+                #1 Recommended Hardware Architecture (${data.search_scope})
               </div>
               <h2 class="hero-title">${w.design_name}</h2>
               <div class="hero-pills">
-                ${appBadge}
-                <span class="pill-badge cyan">${w.filter_type} Topology</span>
+                <span class="pill-badge violet">${appName}</span>
+                ${subName ? `<span class="pill-badge cyan">${subName}</span>` : ''}
+                <span class="pill-badge">${w.filter_type} Topology</span>
                 <span class="pill-badge">${w.taps} Taps</span>
                 <span class="pill-badge">${w.bit_width}-Bit Signed</span>
-                <span class="pill-badge violet">Unroll Factor ${w.unroll_factor}</span>
+                <span class="pill-badge">Unroll ${w.unroll_factor}</span>
                 ${delayBudgetBadge}
                 ${timingBadge}
               </div>
             </div>
 
-            <!-- Fitness Meter -->
+            <!-- Radial Fitness Meter -->
             <div class="fitness-meter-box">
               <svg class="meter-svg" viewBox="0 0 100 100">
                 <circle class="meter-bg" cx="50" cy="50" r="40"/>
@@ -1786,7 +2320,49 @@
             </div>
           </div>
 
-          <!-- 4 Essential Silicon Metric Tiles -->
+          <!-- PROMINENT HARDWARE FILE DOWNLOAD CALL-TO-ACTION (Primary Request) -->
+          <div class="download-cta-banner">
+            <div class="download-file-meta">
+              <div class="download-file-icon">
+                <svg viewBox="0 0 24 24" fill="none">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+                </svg>
+              </div>
+              <div class="download-file-text">
+                <span class="filename">${w.verilog_filename}</span>
+                <span class="filestatus">
+                  <svg width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                  </svg>
+                  Verified Synthesizable Verilog Hardware Design Ready
+                </span>
+              </div>
+            </div>
+
+            <div class="download-cta-actions">
+              <a class="btn-download-prominent" href="${w.download_url}" download="${w.verilog_filename}">
+                <svg width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
+                </svg>
+                Download Hardware Design File (.v)
+              </a>
+              <button class="btn-action-secondary" onclick="toggleVerilogPreview('${w.design_name}')">
+                <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
+                </svg>
+                View RTL Source
+              </button>
+              <button class="btn-action-secondary" onclick="copyVerilog()">
+                <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/>
+                </svg>
+                Copy Verilog
+              </button>
+            </div>
+          </div>
+
+          <!-- 4 Predicted Silicon Metric Tiles -->
           <div class="silicon-metrics-grid">
             <div class="metric-tile">
               <span class="tile-title">Logic LUTs Allocation</span>
@@ -1795,7 +2371,7 @@
             </div>
 
             <div class="metric-tile">
-              <span class="tile-title">Registers & Multipliers</span>
+              <span class="tile-title">Registers &amp; Multipliers</span>
               <span class="tile-val">${w.alloc_ffs} <span style="font-size:0.85rem; font-weight:400; color:var(--text-dim);">FFs</span></span>
               <span class="tile-sub">${w.alloc_dsps} DSP48E1 hard blocks</span>
             </div>
@@ -1813,41 +2389,6 @@
             </div>
           </div>
 
-          <!-- RTL Handoff Bar -->
-          <div class="handoff-action-bar">
-            <div class="handoff-file-info">
-              <svg width="20" height="20" fill="none" stroke="var(--cyan)" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
-              </svg>
-              <div>
-                <span class="filename">${w.verilog_filename}</span>
-                <div style="font-size: 0.72rem; color: var(--emerald);">Verified Synthesizable RTL on Disk</div>
-              </div>
-            </div>
-
-            <div class="action-btn-group">
-              <button class="btn-action" onclick="toggleVerilogPreview('${w.design_name}')">
-                <svg width="15" height="15" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
-                </svg>
-                View RTL Code
-              </button>
-              <button class="btn-action" onclick="copyVerilog()">
-                <svg width="15" height="15" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/>
-                </svg>
-                Copy RTL
-              </button>
-              <a class="btn-action btn-accent" href="/api/verilog/${w.design_name}?download=1" download="${w.verilog_filename}">
-                <svg width="15" height="15" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
-                </svg>
-                Download .v File
-              </a>
-            </div>
-          </div>
-
           <!-- Collapsible Verilog Code Viewer -->
           <div class="code-viewer-drawer" id="codeViewerDrawer">
             <div class="code-header-bar">
@@ -1858,10 +2399,10 @@
           </div>
         </div>
 
-        <!-- Collapsible Design Space Alternatives -->
-        <div class="collapsible-card">
+        <!-- Collapsible Design Space Alternatives Table -->
+        <div class="collapsible-card" style="margin-top: 24px;">
           <button class="collapsible-trigger" onclick="toggleAlternatives()">
-            <span>Top Verified Candidates (${(data.runner_ups || []).length} of ${data.valid_count} Valid Designs)</span>
+            <span>Top Verified Candidate Architectures (${(data.runner_ups || []).length} of ${data.valid_count} Valid Designs)</span>
             <span id="altChevron">▾</span>
           </button>
           <div class="collapsible-content" id="altContent">
@@ -1899,8 +2440,6 @@
       document.getElementById('sliderPower').value = power;
       document.getElementById('numDelay').value = delay;
       document.getElementById('sliderDelay').value = delay;
-      currentApplication = null;
-      updateAppCardActiveState();
       executeSolver();
     }
 
@@ -2052,8 +2591,10 @@
       }
     });
 
-    // Initialize with IoT profile on load
-    selectApplication('iot');
+    // Initialize on page load
+    document.addEventListener('DOMContentLoaded', () => {
+      initApplications();
+    });
   </script>
 </body>
 </html>
