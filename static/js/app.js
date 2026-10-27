@@ -1,5 +1,5 @@
 /**
- * AuraFPGA - Machine Learning HLS Architecture Studio
+ * SynthiX - Machine Learning HLS Architecture Studio
  * Main JavaScript Application (static/js/app.js)
  * =============================================================================
  * Handles:
@@ -550,7 +550,7 @@
             Needs ${c.luts} LUTs, ${c.total_power_mw} mW, ${c.delay_ns} ns.
           </div>
 
-          <button class="btn-download-prominent" style="width: 100%; justify-content: center; padding: 14px;" onclick="window.AuraApp.applyRelaxedValues(${Math.ceil(c.luts * 1.05)}, ${Math.ceil(c.total_power_mw + 4)}, ${(c.delay_ns + 0.8).toFixed(1)})">
+          <button class="btn-download-prominent" style="width: 100%; justify-content: center; padding: 14px;" onclick="window.SynthiXApp.applyRelaxedValues(${Math.ceil(c.luts * 1.05)}, ${Math.ceil(c.total_power_mw + 4)}, ${(c.delay_ns + 0.8).toFixed(1)})">
             Auto-Relax Constraints to Fit ${c.design_name} (${Math.ceil(c.luts * 1.05)} LUTs, ${Math.ceil(c.total_power_mw + 4)} mW)
           </button>
         </div>
@@ -658,14 +658,14 @@
               </svg>
               Download Hardware Design File (.v)
             </a>
-            <button class="btn-action-secondary" onclick="window.AuraApp.toggleVerilogPreview('${w.design_name}')">
+            <button class="btn-action-secondary" onclick="window.SynthiXApp.toggleVerilogPreview('${w.design_name}')">
               <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
               </svg>
               View RTL Source
             </button>
-            <button class="btn-action-secondary" onclick="window.AuraApp.copyVerilog()">
+            <button class="btn-action-secondary" onclick="window.SynthiXApp.copyVerilog()">
               <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/>
               </svg>
@@ -713,7 +713,7 @@
 
       <!-- Collapsible Design Space Alternatives Table -->
       <div class="collapsible-card" style="margin-top: 24px;">
-        <button class="collapsible-trigger" onclick="window.AuraApp.toggleAlternatives()">
+        <button class="collapsible-trigger" onclick="window.SynthiXApp.toggleAlternatives()">
           <span>Top Verified Candidate Architectures (${(data.runner_ups || []).length} of ${data.valid_count} Valid Designs)</span>
           <span id="altChevron">▾</span>
         </button>
@@ -910,7 +910,7 @@
   }
 
   // Expose Public API to window for inline onclick triggers and external extensions
-  window.AuraApp = {
+  window.SynthiXApp = {
     goToStep,
     showInputStage,
     showAnswerStage,
