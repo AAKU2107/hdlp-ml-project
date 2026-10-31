@@ -16,7 +16,7 @@ module top_hardware_validation (
     // 1. Internal Power-On Reset Generator (Active-Low)
     // -------------------------------------------------------------------------
     reg [7:0] por_shift = 8'd0;
-    reg       rst_n     = 1'b0;
+    reg        rst_n      = 1'b0;
 
     always @(posedge clk) begin
         if (por_shift < 8'd64) begin
@@ -52,59 +52,49 @@ module top_hardware_validation (
     end
 
     // -------------------------------------------------------------------------
-    // 3. 16-bit Signed Square Wave Generator (+100 / -100)
+    // 3. 12-bit Noisy ADC Signal Generator
     // -------------------------------------------------------------------------
-    // Flips polarity every 64 samples (Period = 128 samples = 1.28 ms -> ~781.25 Hz)
-    localparam signed [15:0] SQUARE_VAL_POS =  16'sd100;
-    localparam signed [15:0] SQUARE_VAL_NEG = -16'sd100;
+    wire [11:0] noisy_adc_data;
 
-    reg [5:0] sample_phase_cnt = 6'd0;
-    reg       wave_sign_state  = 1'b0;
-
-    always @(posedge clk or negedge rst_n) begin
-        if (!rst_n) begin
-            sample_phase_cnt <= 6'd0;
-            wave_sign_state  <= 1'b0;
-        end else if (sample_strobe) begin
-            if (sample_phase_cnt == 6'd63) begin
-                sample_phase_cnt <= 6'd0;
-                wave_sign_state  <= ~wave_sign_state;
-            end else begin
-                sample_phase_cnt <= sample_phase_cnt + 1'b1;
-            end
-        end
-    end
+    // Advanced at the 100 kSPS sample strobe rate
+    noisy_adc_generator u_noisy_adc (
+        .clk        (sample_strobe),
+        .noisy_data (noisy_adc_data)
+    );
 
     // -------------------------------------------------------------------------
-    // 4. Probed Interconnect Wires (mark_debug removed for manual ILA)
+    // 4. Probed Interconnect Wires
     // -------------------------------------------------------------------------
-    wire signed [15:0] square_wave;
+    wire [11:0] noisy_data;
+    wire signed [15:0] filter_input;
     wire signed [15:0] filter_out;
     wire               filter_valid_out;
     wire               sample_valid;
 
-    assign square_wave  = wave_sign_state ? SQUARE_VAL_POS : SQUARE_VAL_NEG;
+    assign noisy_data   = noisy_adc_data;
+    // Format 12-bit unipolar ADC data into 16-bit signed input (zero-extended)
+    assign filter_input = {4'b0000, noisy_data};
     assign sample_valid = sample_strobe;
 
     // -------------------------------------------------------------------------
-    // 5. Device Under Test (DUT): FIR LPF 16-Tap 16-Bit signed
+    // 5. Device Under Test (DUT): FIR LPF 8-Tap 16-Bit signed (TIMING FIX)
     // -------------------------------------------------------------------------
-    FIR_LPF_16T_16B_U2 dut_fir_lpf (
+    FIR_LPF_8T_16B_U1 dut_fir_lpf (
         .clk       (clk),
         .rst_n     (rst_n),
         .valid_in  (sample_valid),
-        .data_in   (square_wave),
+        .data_in   (filter_input),
         .valid_out (filter_valid_out),
         .data_out  (filter_out)
     );
 
     // -------------------------------------------------------------------------
-    // 6. Manual ILA IP Instantiation (Bypasses BASIC License Restriction)
+    // 6. Manual ILA IP Instantiation (Probing 12-bit noisy ADC data & filtered output)
     // -------------------------------------------------------------------------
     ila_0 manual_logic_analyzer (
-        .clk(clk),             // Powered by the physical 50MHz EDGE clock
-        .probe0(square_wave),  // 16-bit unfiltered square wave
-        .probe1(filter_out)    // 16-bit filtered sine wave
+        .clk    (clk),            // Powered by the physical 50MHz EDGE clock
+        .probe0 (noisy_data),     // 12-bit noisy unipolar ADC input data
+        .probe1 (filter_out)      // 16-bit filtered output
     );
 
 endmodule
